@@ -1,0 +1,37 @@
+{
+  "bvid": "BV1PH8a6VE6M",
+  "aid": 117146642288189,
+  "title": "ここにいなくていいよ。",
+  "pic": "http://i2.hdslb.com/bfs/archive/ebb9d68a8499b7ad45dca545533e1b9ae1259805.png",
+  "desc": "夜の化け物って誰か倒せますか。",
+  "pubdate": 1787516000,
+  "ctime": 1787516000,
+  "duration": 238,
+  "cid": "41202093909",
+  "videos": 1,
+  "tname": "",
+  "copyright": 1,
+  "owner": {
+    "mid": 19206492,
+    "name": "お布団巻き",
+    "face": "https://i0.hdslb.com/bfs/face/8e3603dce4caa1dba2aea948c9faf323623175ea.jpg"
+  },
+  "stat": {
+    "view": 1186,
+    "danmaku": 0,
+    "reply": 72,
+    "favorite": 23,
+    "coin": 81,
+    "share": 7,
+    "like": 125
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "41202093909",
+      "part": "「夜の化け物って誰か倒せますか」",
+      "duration": 238
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

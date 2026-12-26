@@ -1,0 +1,37 @@
+{
+  "bvid": "BV1HmUzzWEgn",
+  "aid": 117810080516511,
+  "title": "小卷录播2026-12-19 早安今天也好冷",
+  "pic": "http://i0.hdslb.com/bfs/archive/ff19ea6fac38b16a39f5e6b7fd31c6a44b1478a1.jpg",
+  "desc": "主播：お布団巻き\nhttps://live.bilibili.com/2136976\n备用直播录像_征得同意\n天下第一可爱的卷卷",
+  "pubdate": 1797639440,
+  "ctime": null,
+  "duration": 3452,
+  "cid": "44570969559",
+  "videos": 1,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 3546956309728005,
+    "name": "陽だまりにて和む猫_",
+    "face": "https://i0.hdslb.com/bfs/face/2cf38612650414a582e9086f5c819f5063e9d4df.jpg"
+  },
+  "stat": {
+    "view": 23,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 2,
+    "coin": 0,
+    "share": 1,
+    "like": 1
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "44570969559",
+      "part": "小卷录播2026-12-19T06_57_14_720p",
+      "duration": 3452
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

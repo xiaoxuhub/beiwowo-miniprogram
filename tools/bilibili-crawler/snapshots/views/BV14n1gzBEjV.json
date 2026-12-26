@@ -1,0 +1,55 @@
+{
+  "bvid": "BV14n1gzBEjV",
+  "aid": 117695995452998,
+  "title": "【お布団巻き】夜晚也不再寂寞的魔法。-2026.11.29",
+  "pic": "http://i2.hdslb.com/bfs/archive/fdf227513aeff4d8c3795f3045f47f93770a854e.jpg",
+  "desc": "https://live.bilibili.com/2136976\n主播お布団巻き\n直播录像_征得同意\n直播间：https://live.bilibili.com/2136976",
+  "pubdate": 1795898780,
+  "ctime": null,
+  "duration": 34998,
+  "cid": "44007885810",
+  "videos": 4,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 2094570193,
+    "name": "直播留档员",
+    "face": "https://i1.hdslb.com/bfs/face/8420cf56316982427b4f6a81f40156865f8780d1.jpg"
+  },
+  "stat": {
+    "view": 214,
+    "danmaku": 0,
+    "reply": 1,
+    "favorite": 2,
+    "coin": 0,
+    "share": 0,
+    "like": 1
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "44007885810",
+      "part": "1_纯享版_1129_0019",
+      "duration": 14123
+    },
+    {
+      "page": 2,
+      "cid": "44049762426",
+      "part": "1_11260135",
+      "duration": 5769
+    },
+    {
+      "page": 3,
+      "cid": "44049762477",
+      "part": "2_11260314",
+      "duration": 3787
+    },
+    {
+      "page": 4,
+      "cid": "44049763552",
+      "part": "3_11300047",
+      "duration": 11319
+    }
+  ],
+  "_fetchedAt": 1798101191
+}

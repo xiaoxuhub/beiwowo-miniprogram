@@ -1,0 +1,16 @@
+{
+  "bvid": "BV1AMA3ztEHM",
+  "cid": "36893098015",
+  "quality": 64,
+  "qualityLabel": "720P",
+  "size": 24704613,
+  "length": 246746,
+  "segmentCount": 1,
+  "acceptQuality": [
+    64,
+    16
+  ],
+  "url": "https://cn-gdgz-fx-01-06.bilivideo.com/upgcxcode/15/80/36893098015/36893098015-1-192.mp4?e=ig8euxZM2rNcNbRVhwdVhwdlhWdVhwdVhoNvNC8BqJIzNbfq9rVEuxTEnE8L5F6VnEsSTx0vkX8fqJeYTj_lta53NCM=&oi=0x200102503029003200000000c0a87eaf&platform=html5&trid=0000b520f19793244ec4a4eeb92c274d921h&deadline=1798290036&gen=playurlv3&os=bcache&nbs=1&uipk=5&mid=0&og=hw&upsig=10c08ad83d0eda0460a2c00f8cc3855f&uparams=e,oi,platform,trid,deadline,gen,os,nbs,uipk,mid,og&cdnid=3806&bvc=vod&nettype=0&bw=803402&lrs=0&V=v3.1.8.0&build=0&dl=0&f=h_0_0&agrr=1&np=151371867&buvid=&orderid=0,1",
+  "fetchedAt": 1798282834,
+  "expireAt": 1798290036
+}

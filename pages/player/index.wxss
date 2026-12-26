@@ -1,0 +1,461 @@
+/* ========== 站内播放页：视频舞台 + 分 P 选集 + 作品信息 ========== */
+.player-page {
+  padding-top: 20rpx;
+}
+
+.player-head {
+  padding: 8rpx 4rpx 22rpx;
+}
+
+.player-title {
+  display: block;
+  margin-top: 12rpx;
+  color: #4B3324;
+  font-size: 42rpx;
+  line-height: 1.42;
+  font-weight: 800;
+  letter-spacing: 0.5rpx;
+}
+
+.player-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8rpx 12rpx;
+  margin-top: 16rpx;
+}
+
+.player-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5rpx 16rpx;
+  border-radius: 999rpx;
+  background-color: #F8E2C4;
+  color: #8A5B2D;
+  font-size: 21rpx;
+  line-height: 1.5;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.player-meta__text {
+  color: #8A6C55;
+  font-size: 22rpx;
+  line-height: 1.6;
+  word-break: break-all;
+}
+
+.player-meta__dot {
+  color: #C9AE93;
+  font-size: 20rpx;
+}
+
+/* ---------- 播放舞台 ---------- */
+.screen-card {
+  padding: 16rpx 16rpx 0;
+  overflow: hidden;
+  border-radius: 36rpx;
+}
+
+.screen {
+  position: relative;
+  width: 100%;
+  height: 394rpx;
+  overflow: hidden;
+  border-radius: 26rpx;
+  background-color: #2B1F18;
+}
+
+.screen__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: #2B1F18;
+}
+
+.screen__poster {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0.55;
+}
+
+.screen__blank {
+  width: 100%;
+  height: 100%;
+  background-color: #3A2B21;
+}
+
+.screen__mask {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24rpx 40rpx;
+  background-color: rgba(43, 31, 24, 0.68);
+  text-align: center;
+}
+
+.screen__spinner {
+  width: 56rpx;
+  height: 56rpx;
+  margin-bottom: 20rpx;
+  border: 5rpx solid rgba(255, 249, 239, 0.24);
+  border-top-color: #F3BA7D;
+  border-radius: 50%;
+  animation: player-spin 0.9s linear infinite;
+}
+
+@keyframes player-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.screen__mask-icon {
+  margin-bottom: 8rpx;
+  color: #F4C38C;
+  font-size: 48rpx;
+  line-height: 1.3;
+}
+
+.screen__mask-title {
+  color: #FFF8EC;
+  font-size: 28rpx;
+  line-height: 1.5;
+  font-weight: 700;
+}
+
+.screen__mask-sub {
+  margin-top: 8rpx;
+  color: rgba(255, 244, 229, 0.78);
+  font-size: 20rpx;
+  line-height: 1.6;
+}
+
+.screen-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+  padding: 16rpx 8rpx 18rpx;
+}
+
+.screen-caption__left {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  gap: 10rpx;
+}
+
+.screen-caption__dot {
+  flex-shrink: 0;
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  background-color: #E69A50;
+}
+
+.screen-caption__text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: #8A6C55;
+  font-size: 21rpx;
+  line-height: 1.5;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.screen-caption__expire {
+  flex-shrink: 0;
+  color: #B18E6C;
+  font-size: 20rpx;
+  line-height: 1.5;
+}
+
+/* ---------- 加载失败卡片 ---------- */
+.player-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16rpx;
+  margin-top: 20rpx;
+  padding: 24rpx;
+  border-color: #F0D9BF;
+  background-color: #FFF9EF;
+}
+
+.player-error__stamp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 68rpx;
+  height: 68rpx;
+  border-radius: 22rpx;
+  background-color: #F7E5BB;
+  color: #8A6A3E;
+  font-size: 28rpx;
+  font-weight: 800;
+}
+
+.player-error__body {
+  flex: 1;
+  min-width: 0;
+  padding-top: 2rpx;
+}
+
+.player-error__title {
+  display: block;
+  color: #5A3D2A;
+  font-size: 28rpx;
+  line-height: 1.5;
+  font-weight: 800;
+}
+
+.player-error__desc {
+  display: block;
+  margin-top: 6rpx;
+  color: #8B6E58;
+  font-size: 23rpx;
+  line-height: 1.72;
+  word-break: break-word;
+}
+
+.player-error__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+  width: 100%;
+  margin-top: 4rpx;
+}
+
+.player-error__btn {
+  flex: 1;
+  min-width: 250rpx;
+  height: 72rpx;
+  font-size: 24rpx;
+}
+
+/* ---------- 分 P 选集 ---------- */
+.part-card {
+  margin-top: 22rpx;
+  padding: 26rpx 24rpx 22rpx;
+}
+
+.part-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+}
+
+.part-title {
+  color: #51382A;
+  font-size: 28rpx;
+  line-height: 1.5;
+  font-weight: 800;
+}
+
+.part-now {
+  flex-shrink: 0;
+  padding: 4rpx 14rpx;
+  border-radius: 999rpx;
+  background-color: #F8E6CE;
+  color: #996B3D;
+  font-size: 20rpx;
+  line-height: 1.5;
+  font-weight: 700;
+}
+
+.part-name {
+  display: block;
+  margin-top: 14rpx;
+  color: #6B4D38;
+  font-size: 25rpx;
+  line-height: 1.65;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.part-duration {
+  color: #A4876F;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.part-scroll {
+  width: 100%;
+  margin-top: 18rpx;
+  white-space: nowrap;
+}
+
+.part-row {
+  display: inline-flex;
+  gap: 12rpx;
+  padding: 2rpx 2rpx 8rpx;
+}
+
+.part-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 78rpx;
+  height: 62rpx;
+  padding: 0 18rpx;
+  border-radius: 999rpx;
+  background-color: #FAF1E4;
+  border: 2rpx solid #EFE0CD;
+  color: #86674D;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 23rpx;
+  line-height: 1;
+  font-weight: 700;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.part-chip--hover {
+  opacity: 0.82;
+}
+
+.part-chip.is-active {
+  background-color: #E99A4D;
+  border-color: #E99A4D;
+  color: #FFFBF3;
+  box-shadow: 0 8rpx 18rpx rgba(209, 133, 58, 0.22);
+}
+
+.part-tip {
+  display: block;
+  margin-top: 10rpx;
+  color: #A58A73;
+  font-size: 21rpx;
+  line-height: 1.7;
+}
+
+/* ---------- 作品信息 ---------- */
+.info-card {
+  margin-top: 22rpx;
+  padding: 26rpx 24rpx 26rpx;
+}
+
+.info-summary {
+  display: block;
+  margin-top: 6rpx;
+  color: #6F543F;
+  font-size: 26rpx;
+  line-height: 1.82;
+  word-break: break-word;
+}
+
+.info-rows {
+  margin-top: 18rpx;
+  padding-top: 4rpx;
+  border-top: 2rpx dashed #EBDCC8;
+}
+
+.info-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20rpx;
+  padding: 12rpx 0;
+  border-bottom: 2rpx solid #F5EBDD;
+}
+
+.info-label {
+  flex-shrink: 0;
+  color: #A38770;
+  font-size: 23rpx;
+  line-height: 1.6;
+}
+
+.info-value {
+  flex: 1;
+  min-width: 0;
+  color: #5A3F2E;
+  font-size: 24rpx;
+  line-height: 1.6;
+  font-weight: 600;
+  text-align: right;
+  word-break: break-word;
+}
+
+.info-value--bvid {
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: 0.5rpx;
+}
+
+.info-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+  margin-top: 22rpx;
+}
+
+.info-btn {
+  flex: 1;
+  min-width: 270rpx;
+  height: 76rpx;
+  padding: 0 16rpx;
+  font-size: 24rpx;
+}
+
+.info-rights {
+  display: block;
+  margin-top: 20rpx;
+  color: #A28B78;
+  font-size: 20rpx;
+  line-height: 1.75;
+}
+
+/* ---------- 找不到作品 ---------- */
+.player-missing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 80rpx;
+  padding: 62rpx 40rpx 54rpx;
+  text-align: center;
+}
+
+.player-missing__stamp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 104rpx;
+  height: 104rpx;
+  border-radius: 34rpx;
+  background-color: #F7E5BB;
+  color: #8A6A3E;
+  font-size: 42rpx;
+  font-weight: 800;
+  transform: rotate(-4deg);
+}
+
+.player-missing__title {
+  display: block;
+  margin-top: 26rpx;
+  color: #553C2C;
+  font-size: 32rpx;
+  font-weight: 800;
+}
+
+.player-missing__desc {
+  display: block;
+  margin: 10rpx 0 28rpx;
+  color: #91755E;
+  font-size: 24rpx;
+  line-height: 1.7;
+}

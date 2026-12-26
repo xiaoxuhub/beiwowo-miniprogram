@@ -1,0 +1,67 @@
+{
+  "bvid": "BV1feSGz3EXw",
+  "aid": 117849087548167,
+  "title": "【お布団巻き】メリークリスマス。-2026.12.25",
+  "pic": "http://i2.hdslb.com/bfs/archive/fdf227513aeff4d8c3795f3045f47f93770a854e.jpg",
+  "desc": "https://live.bilibili.com/2136976\n主播お布団巻き\n直播录像_征得同意\n直播间：https://live.bilibili.com/2136976",
+  "pubdate": 1798234494,
+  "ctime": 1798234494,
+  "duration": 36304,
+  "cid": "44780687270",
+  "videos": 6,
+  "tname": "",
+  "copyright": 2,
+  "owner": {
+    "mid": 2094570193,
+    "name": "直播留档员",
+    "face": "https://i1.hdslb.com/bfs/face/8420cf56316982427b4f6a81f40156865f8780d1.jpg"
+  },
+  "stat": {
+    "view": 23,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 1,
+    "coin": 1,
+    "share": 0,
+    "like": 2
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "44780687270",
+      "part": "1_弹幕版_1225_2318メリークリスマス。",
+      "duration": 3139
+    },
+    {
+      "page": 2,
+      "cid": "44780749931",
+      "part": "2_弹幕版_1226_0011メリークリスマス。",
+      "duration": 8071
+    },
+    {
+      "page": 3,
+      "cid": "44780750268",
+      "part": "3_弹幕版_1226_0226メリークリスマス。",
+      "duration": 6942
+    },
+    {
+      "page": 4,
+      "cid": "44780685680",
+      "part": "1_纯享版_1225_2318メリークリスマス。",
+      "duration": 3139
+    },
+    {
+      "page": 5,
+      "cid": "44780814798",
+      "part": "2_纯享版_1226_0011メリークリスマス。",
+      "duration": 8071
+    },
+    {
+      "page": 6,
+      "cid": "44780814608",
+      "part": "3_纯享版_1226_0226メリークリスマス。",
+      "duration": 6942
+    }
+  ],
+  "_fetchedAt": 1798284037
+}

@@ -1,0 +1,97 @@
+{
+  "bvid": "BV1gwB4BnEsa",
+  "aid": 115764266799852,
+  "title": "【直播回放】【お布団巻き】くりかえす 2025年12月22日21点42分",
+  "pic": "http://i1.hdslb.com/bfs/archive/cf54eeb4062902b0130439211e6d9f7e894ff973.jpg",
+  "desc": "直播间: https://live.bilibili.com/2136976  稿件直播源\n直播录像_卷宝同意了！\nお布団巻き直播间：https://live.bilibili.com/2136976",
+  "pubdate": 1766423086,
+  "ctime": null,
+  "duration": 8879,
+  "cid": "34911555409",
+  "videos": 11,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 2094570193,
+    "name": "直播留档员",
+    "face": "https://i1.hdslb.com/bfs/face/8420cf56316982427b4f6a81f40156865f8780d1.jpg"
+  },
+  "stat": {
+    "view": 128,
+    "danmaku": 111,
+    "reply": 1,
+    "favorite": 2,
+    "coin": 1,
+    "share": 1,
+    "like": 2
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "34911555409",
+      "part": "P1-唱见电台-12月22日21点46分",
+      "duration": 512
+    },
+    {
+      "page": 2,
+      "cid": "34911815737",
+      "part": "P2-唱见电台-12月22日21点55分",
+      "duration": 550
+    },
+    {
+      "page": 3,
+      "cid": "34912010783",
+      "part": "P3-唱见电台-12月22日22点04分",
+      "duration": 436
+    },
+    {
+      "page": 4,
+      "cid": "34912666066",
+      "part": "P4-唱见电台-12月22日22点20分",
+      "duration": 1280
+    },
+    {
+      "page": 5,
+      "cid": "34913322833",
+      "part": "P5-唱见电台-12月22日22点42分",
+      "duration": 2232
+    },
+    {
+      "page": 6,
+      "cid": "34913518411",
+      "part": "P6-唱见电台-12月22日23点25分",
+      "duration": 290
+    },
+    {
+      "page": 7,
+      "cid": "34913848520",
+      "part": "P7-唱见电台-12月22日23点32分",
+      "duration": 1222
+    },
+    {
+      "page": 8,
+      "cid": "34914174929",
+      "part": "P8-唱见电台-12月23日00点03分",
+      "duration": 650
+    },
+    {
+      "page": 9,
+      "cid": "34914305948",
+      "part": "P9-唱见电台-12月23日00点14分",
+      "duration": 550
+    },
+    {
+      "page": 10,
+      "cid": "34914501012",
+      "part": "P10-唱见电台-12月23日00点27分",
+      "duration": 610
+    },
+    {
+      "page": 11,
+      "cid": "34914569587",
+      "part": "P11-唱见电台-12月23日00点37分",
+      "duration": 547
+    }
+  ],
+  "_fetchedAt": 1798101191
+}

@@ -1,0 +1,43 @@
+{
+  "bvid": "BV1X4bm6cEUp",
+  "aid": 117101863903019,
+  "title": "【录播】【oftmk】20260816-02时43分场-睏睏",
+  "pic": "http://i2.hdslb.com/bfs/archive/c0210998d5df9d734a7947f2d5c6ec6ca6bb4474.jpg",
+  "desc": "live.bilibili.com/2136976",
+  "pubdate": 1786832962,
+  "ctime": null,
+  "duration": 10416,
+  "cid": "40949842730",
+  "videos": 2,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 29182486,
+    "name": "゚゚゚",
+    "face": "https://i1.hdslb.com/bfs/face/7283ff0a3204eef47b6d3d8fa5a7b7fdef3c75cd.webp"
+  },
+  "stat": {
+    "view": 4,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 1,
+    "coin": 0,
+    "share": 0,
+    "like": 3
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "40949842730",
+      "part": "录制-2136976-20260816-024333-457-睏睏",
+      "duration": 2791
+    },
+    {
+      "page": 2,
+      "cid": "40949845374",
+      "part": "录制-2136976-20260816-033024-193-睏睏",
+      "duration": 7625
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

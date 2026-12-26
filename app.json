@@ -1,0 +1,22 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/replays/index",
+    "pages/videos/index",
+    "pages/creations/index",
+    "pages/about/index",
+    "pages/player/index"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#FAF3E7",
+    "navigationBarTitleText": "被窝卷的小窝",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FAF3E7",
+    "backgroundColorTop": "#FAF3E7",
+    "backgroundColorBottom": "#FAF3E7",
+    "backgroundTextStyle": "dark"
+  },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}

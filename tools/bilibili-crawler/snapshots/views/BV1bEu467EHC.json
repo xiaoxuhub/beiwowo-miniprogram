@@ -1,0 +1,37 @@
+{
+  "bvid": "BV1bEu467EHC",
+  "aid": 117052404670079,
+  "title": "銀色飛行船「お布団巻き」",
+  "pic": "http://i0.hdslb.com/bfs/archive/6fae831de500555d42f28b88f5a03ed6cfb5ebdf.jpg",
+  "desc": "お布団巻き\n主页https://space.bilibili.com/19206492\n直播间https://live.bilibili.com/2136976",
+  "pubdate": 1786078106,
+  "ctime": null,
+  "duration": 416,
+  "cid": "40675051522",
+  "videos": 1,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 37888958,
+    "name": "夜听雨0628",
+    "face": "https://i2.hdslb.com/bfs/face/a1adbd112d0723e99cd4a5191e8c5e5b64ccd988.jpg"
+  },
+  "stat": {
+    "view": 12,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 0,
+    "coin": 0,
+    "share": 0,
+    "like": 1
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "40675051522",
+      "part": "銀色飛行船「お布団巻き」",
+      "duration": 416
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

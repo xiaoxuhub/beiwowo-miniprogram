@@ -1,0 +1,43 @@
+{
+  "bvid": "BV13e8G6YE2s",
+  "aid": 117118238466045,
+  "title": "【录播】【oftmk】20260819-00时44分场-あなたにあげたい",
+  "pic": "http://i1.hdslb.com/bfs/archive/0d98e609848c793c6fdd6024f5d1a8049f985c8f.jpg",
+  "desc": "live.bilibili.com/2136976",
+  "pubdate": 1787083045,
+  "ctime": null,
+  "duration": 13151,
+  "cid": "41043101409",
+  "videos": 2,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 29182486,
+    "name": "゚゚゚",
+    "face": "https://i1.hdslb.com/bfs/face/7283ff0a3204eef47b6d3d8fa5a7b7fdef3c75cd.webp"
+  },
+  "stat": {
+    "view": 3,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 0,
+    "coin": 0,
+    "share": 0,
+    "like": 2
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "41043101409",
+      "part": "录制-2136976-20260819-004415-934-あなたにあげたい",
+      "duration": 9947
+    },
+    {
+      "page": 2,
+      "cid": "41043692277",
+      "part": "录制-2136976-20260819-033040-823-あなたにあげたい",
+      "duration": 3204
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

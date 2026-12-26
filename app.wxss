@@ -1,0 +1,303 @@
+/**
+ * 被窝卷的小窝 · 全局样式
+ * ------------------------------------------------------------
+ * 设计关键词：米白、浅褐、柔和橙黄、软乎乎、像被窝一样干净温暖。
+ * 所有尺寸使用 rpx（750rpx = 屏幕宽度），在不同手机上自动缩放。
+ * 本文件放公共色板、排版、卡片和按钮；页面专属样式在各自 index.wxss 中。
+ */
+
+page {
+  background-color: #FAF3E7;
+  color: #51382A;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  font-size: 28rpx;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+view,
+text,
+scroll-view,
+image,
+button {
+  box-sizing: border-box;
+}
+
+image {
+  display: block;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  line-height: inherit;
+}
+
+button::after {
+  border: none;
+}
+
+/* ========== 页面骨架 ========== */
+.page {
+  position: relative;
+  min-height: 100vh;
+  padding: 26rpx 32rpx 190rpx;
+  overflow-x: hidden;
+  background-image: radial-gradient(circle at 94% 2%, rgba(247, 213, 167, 0.42), rgba(250, 243, 231, 0) 36%);
+}
+
+/* ========== 通用卡片 ========== */
+.card {
+  background-color: #FFFCF6;
+  border: 2rpx solid #F0E1CD;
+  border-radius: 36rpx;
+  box-shadow: 0 14rpx 40rpx rgba(111, 77, 46, 0.06);
+}
+
+/* ========== 页头排版 ========== */
+.page-head {
+  position: relative;
+  padding: 8rpx 4rpx 26rpx;
+}
+
+.page-head-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.overline {
+  display: block;
+  color: #B08052;
+  font-size: 20rpx;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: 4rpx;
+  text-transform: uppercase;
+}
+
+.page-title {
+  display: block;
+  margin-top: 10rpx;
+  color: #4B3324;
+  font-size: 56rpx;
+  line-height: 1.28;
+  font-weight: 800;
+  letter-spacing: 1rpx;
+}
+
+.page-desc {
+  display: block;
+  margin-top: 12rpx;
+  color: #896E58;
+  font-size: 27rpx;
+  line-height: 1.7;
+}
+
+.demo-pill {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 8rpx 18rpx;
+  border-radius: 999rpx;
+  background-color: #F7E9D3;
+  border: 2rpx solid #F0DFC5;
+  color: #98734C;
+  font-size: 20rpx;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.demo-pill::before {
+  content: "";
+  width: 10rpx;
+  height: 10rpx;
+  margin-right: 8rpx;
+  border-radius: 50%;
+  background-color: #E39A4E;
+}
+
+.demo-strip {
+  display: flex;
+  align-items: flex-start;
+  padding: 16rpx 22rpx;
+  border-radius: 22rpx;
+  background-color: #FFF8EB;
+  border: 2rpx dashed #EAD5B8;
+  color: #987754;
+  font-size: 22rpx;
+  line-height: 1.6;
+}
+
+.demo-strip__mark {
+  flex-shrink: 0;
+  margin-right: 12rpx;
+  color: #D58E48;
+  font-weight: 700;
+}
+
+/* ========== 章节标题 ========== */
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  margin: 38rpx 4rpx 20rpx;
+}
+
+.section-title-wrap {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.section-mark {
+  flex-shrink: 0;
+  width: 8rpx;
+  height: 32rpx;
+  margin-right: 14rpx;
+  border-radius: 8rpx;
+  background-color: #E89A4C;
+}
+
+.section-title {
+  display: block;
+  color: #4B3324;
+  font-size: 34rpx;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.section-sub {
+  flex-shrink: 0;
+  color: #A28873;
+  font-size: 22rpx;
+  line-height: 1.4;
+}
+
+/* ========== 柔和色块（占位图 / 标签通用） ========== */
+.tone-butter {
+  background-color: #F7E5BB;
+  color: #76572B;
+}
+
+.tone-peach {
+  background-color: #F7D8BE;
+  color: #74492F;
+}
+
+.tone-rose {
+  background-color: #F1D8CF;
+  color: #784B42;
+}
+
+.tone-sage {
+  background-color: #DDE4C8;
+  color: #56603F;
+}
+
+.tone-milk {
+  background-color: #F0E5D3;
+  color: #6B523B;
+}
+
+/* ========== 链接与复制按钮 ========== */
+.link-box {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  padding: 12rpx 18rpx;
+  border-radius: 18rpx;
+  background-color: #FAF3E8;
+  border: 2rpx solid #F2E8D9;
+}
+
+.link-box__arrow {
+  flex-shrink: 0;
+  margin-right: 10rpx;
+  color: #C58B52;
+  font-size: 22rpx;
+  line-height: 1;
+}
+
+.link-box__url {
+  flex: 1;
+  min-width: 0;
+  color: #9E8269;
+  font-size: 21rpx;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  height: 64rpx;
+  padding: 0 26rpx;
+  border-radius: 999rpx;
+  background-color: #F7E8D5;
+  color: #7A5535;
+  font-size: 23rpx;
+  line-height: 1;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.copy-btn__icon {
+  margin-right: 8rpx;
+  font-size: 24rpx;
+}
+
+.copy-btn--solid {
+  background-color: #E89A4C;
+  color: #FFF9EF;
+  box-shadow: 0 8rpx 20rpx rgba(213, 137, 61, 0.22);
+}
+
+.copy-btn--ghost {
+  background-color: #FFF9EF;
+  border: 2rpx solid #EBD8BE;
+  color: #7A5535;
+}
+
+.copy-btn--hover {
+  opacity: 0.86;
+  transform: scale(0.97);
+}
+
+/* ========== 页尾小字 ========== */
+.end-note {
+  margin: 42rpx 8rpx 0;
+  text-align: center;
+  color: #AA927C;
+  font-size: 21rpx;
+  line-height: 1.9;
+}
+
+.end-note__mark {
+  margin: 0 8rpx;
+  color: #DCA05D;
+}
+
+/* ========== 通用小标签 ========== */
+.soft-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 6rpx 18rpx;
+  border-radius: 999rpx;
+  background-color: #F8EBD8;
+  color: #8B6847;
+  font-size: 21rpx;
+  line-height: 1.45;
+  font-weight: 600;
+  white-space: nowrap;
+}

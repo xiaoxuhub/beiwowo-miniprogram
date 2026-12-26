@@ -1,0 +1,180 @@
+<!-- 站内播放页：直接看回放 / 投稿 / 歌切；支持分 P 切换、直链过期自动刷新、复制当前 P 的 B 站链接 -->
+<view class="page player-page">
+
+  <!-- ===== 没找到作品 ===== -->
+  <view wx:if="{{notFound}}" class="player-missing card">
+    <view class="player-missing__stamp">空</view>
+    <text class="player-missing__title">没有找到这条作品</text>
+    <text class="player-missing__desc">{{loadError}}</text>
+    <navigator class="copy-btn copy-btn--solid" url="/pages/home/index" open-type="reLaunch" hover-class="copy-btn--hover">回小窝首页</navigator>
+  </view>
+
+  <block wx:elif="{{work}}">
+    <!-- ===== 页头：作品标题与来源信息 ===== -->
+    <view class="player-head">
+      <text class="overline">NOW PLAYING · 在小窝里听</text>
+      <text class="player-title">{{work.title}}</text>
+      <view class="player-meta">
+        <text class="player-pill">{{work.type || work.category}}</text>
+        <text class="player-meta__text">{{work.author}}</text>
+        <text class="player-meta__dot">·</text>
+        <text class="player-meta__text">{{work.date}}</text>
+        <text class="player-meta__dot">·</text>
+        <text class="player-meta__text">{{work.duration}}</text>
+      </view>
+    </view>
+
+    <!-- ===== 播放器 ===== -->
+    <view class="screen-card card">
+      <view class="screen">
+        <!-- 直链可用时：B 站 CDN 的 720P MP4，由 <video> 原生播放 -->
+        <video
+          wx:if="{{showVideo}}"
+          id="work-video"
+          class="screen__video"
+          src="{{videoUrl}}"
+          poster="{{poster}}"
+          controls="{{true}}"
+          autoplay="{{true}}"
+          show-center-play-btn="{{true}}"
+          enable-progress-gesture="{{true}}"
+          object-fit="contain"
+          binderror="handleVideoError"
+          aria-label="正在播放：{{work.title}}"
+        ></video>
+        <!-- 地址准备中 / 失败时先显示封面，避免大片空白 -->
+        <image wx:elif="{{poster}}" class="screen__poster" src="{{poster}}" mode="aspectFill" aria-label="{{work.title}}的封面" />
+        <view wx:else class="screen__blank"></view>
+
+        <view wx:if="{{isLoading}}" class="screen__mask">
+          <view class="screen__spinner"></view>
+          <text class="screen__mask-title">正在找最舒服的播放地址…</text>
+          <text class="screen__mask-sub">首次打开会用爬虫缓存，过期了会自动向 B 站刷新</text>
+        </view>
+        <view wx:elif="{{loadError}}" class="screen__mask">
+          <text class="screen__mask-icon">☁</text>
+          <text class="screen__mask-title">这条暂时没加载出来</text>
+          <text class="screen__mask-sub">下面有重试和复制链接两个出口</text>
+        </view>
+      </view>
+
+      <!-- 播放器下方的小状态条：当前画质、地址来源、到期时间 -->
+      <view class="screen-caption">
+        <view class="screen-caption__left">
+          <view class="screen-caption__dot"></view>
+          <text wx:if="{{streamMeta}}" class="screen-caption__text">{{streamMeta.metaText}}</text>
+          <text wx:else class="screen-caption__text">B 站匿名 MP4 直链 · 720P 优先</text>
+        </view>
+        <text wx:if="{{streamMeta && streamMeta.expireText}}" class="screen-caption__expire">约 {{streamMeta.expireText}} 到期</text>
+      </view>
+    </view>
+
+    <!-- ===== 加载失败：说明原因 + 重试 / 复制出口 ===== -->
+    <view wx:if="{{loadError && !isLoading}}" class="player-error card">
+      <view class="player-error__stamp">慢</view>
+      <view class="player-error__body">
+        <text class="player-error__title">这条暂时没加载出来</text>
+        <text class="player-error__desc">{{loadError}}</text>
+      </view>
+      <view class="player-error__actions">
+        <view class="copy-btn copy-btn--solid player-error__btn" bindtap="handleRetry" hover-class="copy-btn--hover" aria-role="button" aria-label="再试一次">
+          <text class="copy-btn__icon">↻</text>
+          <text>再试一次</text>
+        </view>
+        <view class="copy-btn copy-btn--ghost player-error__btn" bindtap="handleCopyLink" hover-class="copy-btn--hover" aria-role="button" aria-label="复制当前分 P 的 B 站链接">
+          <text class="copy-btn__icon">↗</text>
+          <text>复制 B 站链接</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- ===== 多 P 回放：分 P 选择 ===== -->
+    <view wx:if="{{isMulti}}" class="part-card card">
+      <view class="part-head">
+        <view class="section-title-wrap">
+          <view class="section-mark"></view>
+          <text class="part-title">选集 · 共 {{totalParts}} 个分 P</text>
+        </view>
+        <text class="part-now">正在放 P{{currentPage}}</text>
+      </view>
+      <text class="part-name">P{{currentPage}} · {{currentPartTitle}}<text wx:if="{{currentPartDuration}}" class="part-duration"> · {{currentPartDuration}}</text></text>
+
+      <!-- 多 P 作品可能有几十上百 P：横向滑动选择，切 P 自动重新解析地址 -->
+      <scroll-view class="part-scroll" scroll-x="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}" scroll-into-view="part-chip-{{currentPage}}" scroll-with-animation="{{true}}">
+        <view class="part-row">
+          <view
+            class="part-chip {{currentPage === item.page ? 'is-active' : ''}}"
+            wx:for="{{parts}}"
+            wx:key="page"
+            id="part-chip-{{item.page}}"
+            data-page="{{item.page}}"
+            bindtap="handleSwitchPart"
+            hover-class="part-chip--hover"
+            aria-role="button"
+            aria-label="切换到第{{item.page}}个分 P"
+          >
+            <text>{{item.shortLabel}}</text>
+          </view>
+        </view>
+      </scroll-view>
+      <text class="part-tip">分 P 可能是弹幕版 / 纯享版或多段留档，按标题和时间挑想听的就行。</text>
+    </view>
+
+    <!-- ===== 作品信息与操作 ===== -->
+    <view class="info-card card">
+      <view class="section-head">
+        <view class="section-title-wrap">
+          <view class="section-mark"></view>
+          <text class="section-title">关于这条作品</text>
+        </view>
+        <text class="section-sub">来自 B 站公开页面</text>
+      </view>
+
+      <text class="info-summary">{{work.summary}}</text>
+
+      <view class="info-rows">
+        <view class="info-row">
+          <text class="info-label">UP 主 / 投稿</text>
+          <text class="info-value">{{work.author}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">类型</text>
+          <text class="info-value">{{work.type || work.category}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">发布日期</text>
+          <text class="info-value">{{work.date}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">总时长</text>
+          <text class="info-value">{{work.duration}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">BV 号</text>
+          <text class="info-value info-value--bvid">{{work.bvid}}</text>
+        </view>
+      </view>
+
+      <view class="info-actions">
+        <view class="copy-btn copy-btn--solid info-btn" bindtap="handleCopyLink" hover-class="copy-btn--hover" aria-role="button" aria-label="复制当前分 P 的 B 站链接">
+          <text class="copy-btn__icon">↗</text>
+          <text>复制当前 P 的 B 站链接</text>
+        </view>
+        <view class="copy-btn copy-btn--ghost info-btn" bindtap="handleRefreshStream" hover-class="copy-btn--hover" aria-role="button" aria-label="刷新播放地址">
+          <text class="copy-btn__icon">↻</text>
+          <text>刷新播放地址</text>
+        </view>
+      </view>
+
+      <text class="info-rights">视频与封面版权归原作者及 UP 主所有。本站只整理 B 站公开页面上的元数据，不下载、不保存音视频文件；播放用的是 B 站临时签发的 CDN 地址，过期后自动重新获取。喜欢的话，请回 B 站给 TA 点赞。</text>
+    </view>
+
+    <view class="end-note">
+      <text>戴好耳机，慢慢听</text>
+      <text class="end-note__mark">·</text>
+      <text>觉得好听，就回 B 站给原作者一点回应</text>
+    </view>
+  </block>
+
+  <warm-tabbar wx:if="{{!notFound}}" current="{{fromTab}}" />
+</view>

@@ -1,0 +1,43 @@
+{
+  "bvid": "BV1qzhS6mEQD",
+  "aid": 117333506920958,
+  "title": "【お布団巻き】つぶやき-2026.09.26",
+  "pic": "http://i2.hdslb.com/bfs/archive/f7a8994b48f70bd0aadacd5fba6bf6e90b74fb0d.jpg",
+  "desc": "https://live.bilibili.com/2136976\n主播お布団巻き\n直播录像_征得同意\n直播间：https://live.bilibili.com/2136976",
+  "pubdate": 1790367720,
+  "ctime": null,
+  "duration": 16746,
+  "cid": "42204729058",
+  "videos": 2,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 2094570193,
+    "name": "直播留档员",
+    "face": "https://i1.hdslb.com/bfs/face/8420cf56316982427b4f6a81f40156865f8780d1.jpg"
+  },
+  "stat": {
+    "view": 86,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 2,
+    "coin": 0,
+    "share": 0,
+    "like": 0
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "42204729058",
+      "part": "1_弹幕版_0926_0035",
+      "duration": 8373
+    },
+    {
+      "page": 2,
+      "cid": "42204201025",
+      "part": "1_纯享版_0926_0035",
+      "duration": 8373
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

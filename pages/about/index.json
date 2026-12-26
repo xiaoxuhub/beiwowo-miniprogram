@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "关于本站",
+  "usingComponents": {
+    "warm-tabbar": "/components/warm-tabbar/index"
+  }
+}

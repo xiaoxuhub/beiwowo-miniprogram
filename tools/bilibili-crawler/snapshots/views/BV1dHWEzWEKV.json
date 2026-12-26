@@ -1,0 +1,37 @@
+{
+  "bvid": "BV1dHWEzWEKV",
+  "aid": 115388943762482,
+  "title": "10月無口な君を忘れる。",
+  "pic": "http://i0.hdslb.com/bfs/archive/36bb619fc5bf275e8965ab932912d0d77f0ed12e.jpg",
+  "desc": "好久沒有切過..!也許可能幾天就會刪。\n直播一刀切產物，沒有聲卡比較低質量請包容..!><",
+  "pubdate": 1760695691,
+  "ctime": 1760695691,
+  "duration": 335,
+  "cid": "33153288238",
+  "videos": 1,
+  "tname": "",
+  "copyright": 1,
+  "owner": {
+    "mid": 19206492,
+    "name": "お布団巻き",
+    "face": "https://i0.hdslb.com/bfs/face/8e3603dce4caa1dba2aea948c9faf323623175ea.jpg"
+  },
+  "stat": {
+    "view": 3280,
+    "danmaku": 1,
+    "reply": 64,
+    "favorite": 132,
+    "coin": 160,
+    "share": 22,
+    "like": 228
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "33153288238",
+      "part": "P1",
+      "duration": 335
+    }
+  ],
+  "_fetchedAt": 1798101191
+}

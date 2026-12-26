@@ -1,0 +1,37 @@
+{
+  "bvid": "BV1LiKm61E1v",
+  "aid": 116951623993309,
+  "title": "【お布団巻き/歌切】人マニア",
+  "pic": "http://i2.hdslb.com/bfs/archive/8a0051e4521d8617c9fed5052c8c8b73191069c4.jpg",
+  "desc": "2026.07.20:BV1n6Kk6qELs\n问了一下会不会原口沙辅的歌，就端上来力（喜）",
+  "pubdate": 1784540460,
+  "ctime": null,
+  "duration": 142,
+  "cid": "40129200762",
+  "videos": 1,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 446204827,
+    "name": "钅太",
+    "face": "https://i1.hdslb.com/bfs/face/0318dd16e4b9dc816292ee01cbe7613c30c8929e.jpg"
+  },
+  "stat": {
+    "view": 100,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 1,
+    "coin": 0,
+    "share": 0,
+    "like": 9
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "40129200762",
+      "part": "hitomania",
+      "duration": 142
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

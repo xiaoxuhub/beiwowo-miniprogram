@@ -1,0 +1,37 @@
+{
+  "bvid": "BV1gQkdzPEZP",
+  "aid": 117746696198663,
+  "title": "【お布団巻き】花束",
+  "pic": "http://i1.hdslb.com/bfs/archive/7e4f49b8318c5ec3dff1aac7cc56b5409a80fd82.jpg",
+  "desc": "直播时间：2026/12/6\nお布団巻き的个人主页：https://space.bilibili.com/19206492\nお布団巻き的直播间：https://live.bilibili.com/2136976",
+  "pubdate": 1796691900,
+  "ctime": null,
+  "duration": 316,
+  "cid": "44263672729",
+  "videos": 1,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 9553689,
+    "name": "哇英梨梨",
+    "face": "https://i0.hdslb.com/bfs/face/e05c94d6fcf5b7825916128fafa8fb43af11bf84.jpg"
+  },
+  "stat": {
+    "view": 152,
+    "danmaku": 0,
+    "reply": 6,
+    "favorite": 0,
+    "coin": 6,
+    "share": 0,
+    "like": 22
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "44263672729",
+      "part": "【お布団巻き】花束",
+      "duration": 316
+    }
+  ],
+  "_fetchedAt": 1798101191
+}

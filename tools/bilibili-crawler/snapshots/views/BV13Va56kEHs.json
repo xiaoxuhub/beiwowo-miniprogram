@@ -1,0 +1,37 @@
+{
+  "bvid": "BV13Va56kEHs",
+  "aid": 117348304422725,
+  "title": "アヤノの幸福理论",
+  "pic": "http://i1.hdslb.com/bfs/archive/1626ec6d7f659a5938d2399a8b5fbea92035d75b.jpg",
+  "desc": "自用~",
+  "pubdate": 1790593452,
+  "ctime": null,
+  "duration": 330,
+  "cid": "42277076997",
+  "videos": 1,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 545011030,
+    "name": "幽默肥绒",
+    "face": "https://i1.hdslb.com/bfs/face/a36a94b919a324c6c6aac36ce48f9aef7a909128.jpg"
+  },
+  "stat": {
+    "view": 1659,
+    "danmaku": 0,
+    "reply": 1,
+    "favorite": 6,
+    "coin": 2,
+    "share": 1,
+    "like": 16
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "42277076997",
+      "part": "アヤノの幸福理论",
+      "duration": 330
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

@@ -1,0 +1,37 @@
+{
+  "bvid": "BV1SDtS6bEKL",
+  "aid": 117202778855936,
+  "title": "【录播】【oftmk】20260902-22时00分场-丸",
+  "pic": "http://i1.hdslb.com/bfs/archive/bbb1433f13a44597b7485117b74e597bd13facbb.jpg",
+  "desc": "live.bilibili.com/2136976",
+  "pubdate": 1788373028,
+  "ctime": null,
+  "duration": 12567,
+  "cid": "41531409514",
+  "videos": 1,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 29182486,
+    "name": "゚゚゚",
+    "face": "https://i1.hdslb.com/bfs/face/7283ff0a3204eef47b6d3d8fa5a7b7fdef3c75cd.webp"
+  },
+  "stat": {
+    "view": 2,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 0,
+    "coin": 0,
+    "share": 0,
+    "like": 3
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "41531409514",
+      "part": "【录播】【oftmk】20260902-22时00分场-丸",
+      "duration": 12567
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

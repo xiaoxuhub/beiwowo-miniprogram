@@ -1,0 +1,43 @@
+{
+  "bvid": "BV1TGk3YXEAx",
+  "aid": 113662987604800,
+  "title": "【お布団巻き】好きだから。【直播切片（重混音）】",
+  "pic": "http://i0.hdslb.com/bfs/archive/ecf0b980b2757eb555e4a37b7ed6b26fc8c0f046.png",
+  "desc": "直播唱的 来源→BV1asq4YwEkR 4:43:07\n拿着直播声源嗯混了一下，其实除了替换了一下伴奏也没干什么，原声见P2二刀流切片\n\n【お布団巻き】\n个人空间：https://space.bilibili.com/19206492\n直播间：https://live.bilibili.com/2136976",
+  "pubdate": 1734359681,
+  "ctime": null,
+  "duration": 596,
+  "cid": "27376747984",
+  "videos": 2,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 163154,
+    "name": "活档",
+    "face": "https://i2.hdslb.com/bfs/face/45a217920bddb10b622857d240f17e926b877ff2.jpg"
+  },
+  "stat": {
+    "view": 6664,
+    "danmaku": 1,
+    "reply": 24,
+    "favorite": 76,
+    "coin": 20,
+    "share": 10,
+    "like": 254
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "27376747984",
+      "part": "重混音",
+      "duration": 298
+    },
+    {
+      "page": 2,
+      "cid": "27376748107",
+      "part": "原声",
+      "duration": 298
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

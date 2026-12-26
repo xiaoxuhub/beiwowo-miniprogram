@@ -1,0 +1,43 @@
+{
+  "bvid": "BV1moCDzEEYY",
+  "aid": 117782649837795,
+  "title": "【お布団巻き】在夜晚結束之前。-2026.12.14",
+  "pic": "http://i2.hdslb.com/bfs/archive/fdf227513aeff4d8c3795f3045f47f93770a854e.jpg",
+  "desc": "https://live.bilibili.com/2136976\n主播お布団巻き\n直播录像_征得同意\n直播间：https://live.bilibili.com/2136976",
+  "pubdate": 1797221104,
+  "ctime": null,
+  "duration": 13136,
+  "cid": "44437081192",
+  "videos": 2,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 2094570193,
+    "name": "直播留档员",
+    "face": "https://i1.hdslb.com/bfs/face/8420cf56316982427b4f6a81f40156865f8780d1.jpg"
+  },
+  "stat": {
+    "view": 68,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 1,
+    "coin": 0,
+    "share": 0,
+    "like": 0
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "44437081192",
+      "part": "1_纯享版_1214_0055在夜晚結束之前。",
+      "duration": 6568
+    },
+    {
+      "page": 2,
+      "cid": "44437081344",
+      "part": "1_纯享版_1214_0055在夜晚結束之前。",
+      "duration": 6568
+    }
+  ],
+  "_fetchedAt": 1798101191
+}

@@ -1,0 +1,43 @@
+{
+  "bvid": "BV13Nak6QEHV",
+  "aid": 117367178795648,
+  "title": "【お布団巻き】まるつけ-2026.10.02",
+  "pic": "http://i2.hdslb.com/bfs/archive/77f55401cddc29c04db997ee42693beacf93f418.jpg",
+  "desc": "https://live.bilibili.com/2136976\n主播お布団巻き\n直播录像_征得同意\n直播间：https://live.bilibili.com/2136976",
+  "pubdate": 1790881378,
+  "ctime": null,
+  "duration": 11262,
+  "cid": "42379839166",
+  "videos": 2,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 2094570193,
+    "name": "直播留档员",
+    "face": "https://i1.hdslb.com/bfs/face/8420cf56316982427b4f6a81f40156865f8780d1.jpg"
+  },
+  "stat": {
+    "view": 45,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 0,
+    "coin": 0,
+    "share": 0,
+    "like": 2
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "42379839166",
+      "part": "1_弹幕版_1002_0115",
+      "duration": 5631
+    },
+    {
+      "page": 2,
+      "cid": "42379379560",
+      "part": "1_纯享版_1002_0115",
+      "duration": 5631
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

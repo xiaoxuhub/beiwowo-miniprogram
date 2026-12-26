@@ -1,0 +1,37 @@
+{
+  "bvid": "BV1nB3r6mERF",
+  "aid": 117001150273097,
+  "title": "兔子先生「お布団巻き」",
+  "pic": "http://i1.hdslb.com/bfs/archive/b404d12ea233db5dc526ec0c3cc599578194bde3.jpg",
+  "desc": "お布団巻き\n主页https://space.bilibili.com/19206492\n直播间https://live.bilibili.com/2136976",
+  "pubdate": 1785295981,
+  "ctime": null,
+  "duration": 205,
+  "cid": "40395212613",
+  "videos": 1,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 37888958,
+    "name": "夜听雨0628",
+    "face": "https://i2.hdslb.com/bfs/face/a1adbd112d0723e99cd4a5191e8c5e5b64ccd988.jpg"
+  },
+  "stat": {
+    "view": 13,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 0,
+    "coin": 0,
+    "share": 0,
+    "like": 1
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "40395212613",
+      "part": "兔子先生「お布団巻き」",
+      "duration": 205
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

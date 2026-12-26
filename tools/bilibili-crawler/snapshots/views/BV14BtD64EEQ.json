@@ -1,0 +1,55 @@
+{
+  "bvid": "BV14BtD64EEQ",
+  "aid": 117202258760181,
+  "title": "【お布団巻き】丸-2026.09.02",
+  "pic": "http://i2.hdslb.com/bfs/archive/4b4791e3372c15d4753fa46686c2aa66abfc7ffa.jpg",
+  "desc": "https://live.bilibili.com/2136976\n主播お布団巻き\n直播录像_征得同意\n直播间：https://live.bilibili.com/2136976",
+  "pubdate": 1788365525,
+  "ctime": null,
+  "duration": 12537,
+  "cid": "41529312541",
+  "videos": 4,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 2094570193,
+    "name": "直播留档员",
+    "face": "https://i1.hdslb.com/bfs/face/8420cf56316982427b4f6a81f40156865f8780d1.jpg"
+  },
+  "stat": {
+    "view": 27,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 0,
+    "coin": 0,
+    "share": 0,
+    "like": 0
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "41529312541",
+      "part": "录制-2136976-20260902-215919-046-001-原画-丸",
+      "duration": 5921
+    },
+    {
+      "page": 2,
+      "cid": "41529904207",
+      "part": "录制-2136976-20260902-233804-806-001-超清-丸",
+      "duration": 1549
+    },
+    {
+      "page": 3,
+      "cid": "41530428140",
+      "part": "录制-2136976-20260903-000415-818-001-超清-丸",
+      "duration": 1163
+    },
+    {
+      "page": 4,
+      "cid": "41531146633",
+      "part": "录制-2136976-20260903-002337-069-001-超清-丸",
+      "duration": 3904
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

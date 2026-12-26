@@ -1,0 +1,43 @@
+{
+  "bvid": "BV1gT4C6rEZX",
+  "aid": 117176807723232,
+  "title": "【录播】【oftmk】20260829-02时42分场-ひそひそ話そう",
+  "pic": "http://i0.hdslb.com/bfs/archive/07ef106391eba0c50185ea90fde71a172dbb415e.jpg",
+  "desc": "live.bilibili.com/2136976",
+  "pubdate": 1787976769,
+  "ctime": null,
+  "duration": 11114,
+  "cid": "41384283737",
+  "videos": 2,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 29182486,
+    "name": "゚゚゚",
+    "face": "https://i1.hdslb.com/bfs/face/7283ff0a3204eef47b6d3d8fa5a7b7fdef3c75cd.webp"
+  },
+  "stat": {
+    "view": 25,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 0,
+    "coin": 0,
+    "share": 0,
+    "like": 3
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "41384283737",
+      "part": "录制-2136976-20260829-024233-254-ひそひそ話そう",
+      "duration": 2850
+    },
+    {
+      "page": 2,
+      "cid": "41384348919",
+      "part": "录制-2136976-20260829-033039-510-ひそひそ話そう",
+      "duration": 8264
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

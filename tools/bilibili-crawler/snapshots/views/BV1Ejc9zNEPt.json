@@ -1,0 +1,37 @@
+{
+  "bvid": "BV1Ejc9zNEPt",
+  "aid": 116206681981384,
+  "title": "啄木鳥。",
+  "pic": "http://i1.hdslb.com/bfs/archive/dd641c81a98eeb0886c56765a8f943332a3d2265.png",
+  "desc": "私の心がらんどう。",
+  "pubdate": 1773173493,
+  "ctime": 1773173493,
+  "duration": 216,
+  "cid": "36609788314",
+  "videos": 1,
+  "tname": "",
+  "copyright": 1,
+  "owner": {
+    "mid": 19206492,
+    "name": "お布団巻き",
+    "face": "https://i0.hdslb.com/bfs/face/8e3603dce4caa1dba2aea948c9faf323623175ea.jpg"
+  },
+  "stat": {
+    "view": 1581,
+    "danmaku": 0,
+    "reply": 46,
+    "favorite": 34,
+    "coin": 63,
+    "share": 4,
+    "like": 144
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "36609788314",
+      "part": "私の心がらんどう。",
+      "duration": 216
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

@@ -1,0 +1,55 @@
+{
+  "bvid": "BV1JHte6PEuN",
+  "aid": 117191403903056,
+  "title": "【录播】【oftmk】20260831-21时47分场-ありがとう",
+  "pic": "http://i0.hdslb.com/bfs/archive/679cdc6804c280292fcc1bcba7023fdf92d9c36c.jpg",
+  "desc": "live.bilibili.com/2136976",
+  "pubdate": 1788199403,
+  "ctime": null,
+  "duration": 21718,
+  "cid": "41473016542",
+  "videos": 4,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 29182486,
+    "name": "゚゚゚",
+    "face": "https://i1.hdslb.com/bfs/face/7283ff0a3204eef47b6d3d8fa5a7b7fdef3c75cd.webp"
+  },
+  "stat": {
+    "view": 2,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 0,
+    "coin": 0,
+    "share": 0,
+    "like": 4
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "41473016542",
+      "part": "录制-2136976-20260831-214751-999-ありがとう",
+      "duration": 9695
+    },
+    {
+      "page": 2,
+      "cid": "41474589464",
+      "part": "录制-2136976-20260901-003121-824-ありがとう",
+      "duration": 7323
+    },
+    {
+      "page": 3,
+      "cid": "41474982190",
+      "part": "录制-2136976-20260901-023335-723-ありがとう",
+      "duration": 3391
+    },
+    {
+      "page": 4,
+      "cid": "41474985581",
+      "part": "录制-2136976-20260901-033038-955-ありがとう",
+      "duration": 1309
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

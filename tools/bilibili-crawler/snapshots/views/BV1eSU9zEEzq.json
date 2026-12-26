@@ -1,0 +1,37 @@
+{
+  "bvid": "BV1eSU9zEEzq",
+  "aid": 117820264285103,
+  "title": "oftmk录播2026-12-21",
+  "pic": "http://i2.hdslb.com/bfs/archive/92872e47dd25d94f89708ad8233ab4f52a47dc20.jpg",
+  "desc": "主播：お布団巻き\nhttps://live.bilibili.com/2136976\n备用直播录像_征得同意\n天下第一可爱的卷卷",
+  "pubdate": 1797795060,
+  "ctime": null,
+  "duration": 11546,
+  "cid": "44625036597",
+  "videos": 1,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 3546956309728005,
+    "name": "陽だまりにて和む猫_",
+    "face": "https://i0.hdslb.com/bfs/face/2cf38612650414a582e9086f5c819f5063e9d4df.jpg"
+  },
+  "stat": {
+    "view": 8,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 0,
+    "coin": 0,
+    "share": 0,
+    "like": 2
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "44625036597",
+      "part": "小卷录播2026-12-20T21_23_50_720p",
+      "duration": 11546
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

@@ -1,0 +1,37 @@
+{
+  "bvid": "BV1b4tx6ZE4i",
+  "aid": 117187998195692,
+  "title": "【录播】【oftmk】20260830-23时12分场-ありがとう",
+  "pic": "http://i0.hdslb.com/bfs/archive/6e0fd6339380659754a7a6dd0ec47f8196af59b8.jpg",
+  "desc": "live.bilibili.com/2136976",
+  "pubdate": 1788147636,
+  "ctime": null,
+  "duration": 10586,
+  "cid": "41449293842",
+  "videos": 1,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 29182486,
+    "name": "゚゚゚",
+    "face": "https://i1.hdslb.com/bfs/face/7283ff0a3204eef47b6d3d8fa5a7b7fdef3c75cd.webp"
+  },
+  "stat": {
+    "view": 11,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 0,
+    "coin": 0,
+    "share": 0,
+    "like": 3
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "41449293842",
+      "part": "【录播】【oftmk】20260830-23时12分场-ありがとう",
+      "duration": 10586
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

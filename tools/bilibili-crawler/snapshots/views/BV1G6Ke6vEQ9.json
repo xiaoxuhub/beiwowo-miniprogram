@@ -1,0 +1,43 @@
+{
+  "bvid": "BV1G6Ke6vEQ9",
+  "aid": 116960180311619,
+  "title": "【直播回放】【お布団巻き】謝謝你找到我。 2026年07月22日01点23分",
+  "pic": "http://i2.hdslb.com/bfs/archive/e99dee7e81d49efb266a0cebcbb1bcf8c0cff997.jpg",
+  "desc": "直播间: https://live.bilibili.com/2136976  稿件直播源\n压制弹幕版本会放分p\n直播录像_卷宝同意了！\nお布団巻き直播间：https://live.bilibili.com/2136976",
+  "pubdate": 1784671130,
+  "ctime": null,
+  "duration": 15286,
+  "cid": "40173699652",
+  "videos": 2,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 2094570193,
+    "name": "直播留档员",
+    "face": "https://i1.hdslb.com/bfs/face/8420cf56316982427b4f6a81f40156865f8780d1.jpg"
+  },
+  "stat": {
+    "view": 152,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 2,
+    "coin": 0,
+    "share": 0,
+    "like": 6
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "40173699652",
+      "part": "P1-唱见电台-07月22日01点23分",
+      "duration": 2560
+    },
+    {
+      "page": 2,
+      "cid": "40175668731",
+      "part": "P2-唱见电台-07月22日02点08分",
+      "duration": 12726
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

@@ -1,0 +1,37 @@
+{
+  "bvid": "BV1qstp6aEj1",
+  "aid": 117185968086511,
+  "title": "【直播回放】【お布団巻き】ありがとう 2026年08月30日23点12分",
+  "pic": "http://i2.hdslb.com/bfs/archive/e99dee7e81d49efb266a0cebcbb1bcf8c0cff997.jpg",
+  "desc": "直播间: https://live.bilibili.com/2136976  稿件直播源\n压制弹幕版本会放分p\n直播录像_卷宝同意了！\nお布団巻き直播间：https://live.bilibili.com/2136976",
+  "pubdate": 1788116498,
+  "ctime": null,
+  "duration": 10587,
+  "cid": "41440969954",
+  "videos": 1,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 2094570193,
+    "name": "直播留档员",
+    "face": "https://i1.hdslb.com/bfs/face/8420cf56316982427b4f6a81f40156865f8780d1.jpg"
+  },
+  "stat": {
+    "view": 93,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 1,
+    "coin": 1,
+    "share": 0,
+    "like": 2
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "41440969954",
+      "part": "P1-虚拟Singer-08月30日23点12分",
+      "duration": 10587
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

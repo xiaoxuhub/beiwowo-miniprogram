@@ -1,0 +1,37 @@
+{
+  "bvid": "BV1rB3r6mEB3",
+  "aid": 117001150337302,
+  "title": "红豆「お布団巻き」",
+  "pic": "http://i0.hdslb.com/bfs/archive/4a5b043dafb8e83f3e690ffc7038476b1e13093e.jpg",
+  "desc": "お布団巻き\n主页https://space.bilibili.com/19206492\n直播间https://live.bilibili.com/2136976",
+  "pubdate": 1785295912,
+  "ctime": null,
+  "duration": 255,
+  "cid": "40395211245",
+  "videos": 1,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 37888958,
+    "name": "夜听雨0628",
+    "face": "https://i2.hdslb.com/bfs/face/a1adbd112d0723e99cd4a5191e8c5e5b64ccd988.jpg"
+  },
+  "stat": {
+    "view": 30,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 0,
+    "coin": 0,
+    "share": 0,
+    "like": 3
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "40395211245",
+      "part": "红豆「お布団巻き」",
+      "duration": 255
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

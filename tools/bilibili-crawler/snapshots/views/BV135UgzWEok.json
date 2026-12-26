@@ -1,0 +1,37 @@
+{
+  "bvid": "BV135UgzWEok",
+  "aid": 117792313442424,
+  "title": "小卷录播2026-12-16 窩在被窩裡說一會會話吧。",
+  "pic": "http://i0.hdslb.com/bfs/archive/5ceedbfbbb0fca17df8bb89cb9e8067fa1831e16.jpg",
+  "desc": "主播：お布団巻き\nhttps://live.bilibili.com/2136976\n备用直播录像_征得同意\n天下第一可爱的卷卷",
+  "pubdate": 1797368405,
+  "ctime": null,
+  "duration": 6693,
+  "cid": "44485444041",
+  "videos": 1,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 3546956309728005,
+    "name": "陽だまりにて和む猫_",
+    "face": "https://i0.hdslb.com/bfs/face/2cf38612650414a582e9086f5c819f5063e9d4df.jpg"
+  },
+  "stat": {
+    "view": 27,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 1,
+    "coin": 0,
+    "share": 0,
+    "like": 7
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "44485444041",
+      "part": "小卷录播2026-12-16T02_44_45_720p",
+      "duration": 6693
+    }
+  ],
+  "_fetchedAt": 1798101191
+}

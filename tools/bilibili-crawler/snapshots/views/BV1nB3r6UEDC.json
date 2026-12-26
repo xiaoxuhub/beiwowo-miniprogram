@@ -1,0 +1,37 @@
+{
+  "bvid": "BV1nB3r6UEDC",
+  "aid": 117001150471975,
+  "title": "金色野原「お布団巻き」",
+  "pic": "http://i2.hdslb.com/bfs/archive/76bbc43c87c60c0f2ca561f3ecf9644b576e2b11.jpg",
+  "desc": "お布団巻き\n主页https://space.bilibili.com/19206492\n直播间https://live.bilibili.com/2136976",
+  "pubdate": 1785295953,
+  "ctime": null,
+  "duration": 223,
+  "cid": "40395211647",
+  "videos": 1,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 37888958,
+    "name": "夜听雨0628",
+    "face": "https://i2.hdslb.com/bfs/face/a1adbd112d0723e99cd4a5191e8c5e5b64ccd988.jpg"
+  },
+  "stat": {
+    "view": 14,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 0,
+    "coin": 0,
+    "share": 0,
+    "like": 2
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "40395211647",
+      "part": "金色野原「お布団巻き」",
+      "duration": 223
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

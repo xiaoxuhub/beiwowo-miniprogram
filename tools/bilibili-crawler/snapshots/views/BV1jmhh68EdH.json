@@ -1,0 +1,43 @@
+{
+  "bvid": "BV1jmhh68EdH",
+  "aid": 117304633332066,
+  "title": "【お布団巻き】眠たい夜。-2026.09.20",
+  "pic": "http://i2.hdslb.com/bfs/archive/f7a8994b48f70bd0aadacd5fba6bf6e90b74fb0d.jpg",
+  "desc": "https://live.bilibili.com/2136976\n主播お布団巻き\n直播录像_征得同意\n直播间：https://live.bilibili.com/2136976",
+  "pubdate": 1789927157,
+  "ctime": null,
+  "duration": 22010,
+  "cid": "42063495311",
+  "videos": 2,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 2094570193,
+    "name": "直播留档员",
+    "face": "https://i1.hdslb.com/bfs/face/8420cf56316982427b4f6a81f40156865f8780d1.jpg"
+  },
+  "stat": {
+    "view": 91,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 0,
+    "coin": 0,
+    "share": 0,
+    "like": 1
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "42063495311",
+      "part": "1_弹幕版_0920_2215",
+      "duration": 11005
+    },
+    {
+      "page": 2,
+      "cid": "42063300143",
+      "part": "1_纯享版_0920_2215",
+      "duration": 11005
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

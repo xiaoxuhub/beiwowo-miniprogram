@@ -1,0 +1,116 @@
+[
+  {
+    "file": "01-home.html",
+    "page": "home",
+    "title": "被窝卷的小窝",
+    "state": {}
+  },
+  {
+    "file": "02-replays.html",
+    "page": "replays",
+    "title": "直播回放",
+    "state": {}
+  },
+  {
+    "file": "03-replays-filter-toast.html",
+    "page": "replays",
+    "title": "直播回放",
+    "state": {
+      "type": "长档回放",
+      "toast": "链接已复制，去 B 站看看吧"
+    }
+  },
+  {
+    "file": "04-videos.html",
+    "page": "videos",
+    "title": "投稿视频",
+    "state": {}
+  },
+  {
+    "file": "05-videos-filter-toast.html",
+    "page": "videos",
+    "title": "投稿视频",
+    "state": {
+      "type": "翻唱",
+      "toast": "链接已复制，去 B 站看看吧"
+    }
+  },
+  {
+    "file": "06-creations.html",
+    "page": "creations",
+    "title": "歌切 · 二创",
+    "state": {
+      "pick": 0
+    }
+  },
+  {
+    "file": "07-creations-initial.html",
+    "page": "creations",
+    "title": "歌切 · 二创",
+    "state": {}
+  },
+  {
+    "file": "08-creations-fanart.html",
+    "page": "creations",
+    "title": "歌切 · 二创",
+    "state": {
+      "pick": 0
+    }
+  },
+  {
+    "file": "09-player-replay.html",
+    "page": "player",
+    "title": "正在播放",
+    "state": {
+      "id": "replay-BV1S3SWzdEoM",
+      "from": "replays",
+      "mode": "playing"
+    }
+  },
+  {
+    "file": "10-player-video.html",
+    "page": "player",
+    "title": "正在播放",
+    "state": {
+      "id": "video-BV177SszrEy8",
+      "from": "videos",
+      "mode": "playing"
+    }
+  },
+  {
+    "file": "11-player-parts.html",
+    "page": "player",
+    "title": "正在播放",
+    "state": {
+      "id": "replay-BV1S3SWzdEoM",
+      "from": "replays",
+      "mode": "playing",
+      "extra_style": ".player-page { padding-bottom: 360px; }"
+    }
+  },
+  {
+    "file": "12-player-error.html",
+    "page": "player",
+    "title": "正在播放",
+    "state": {
+      "id": "video-BV177SszrEy8",
+      "from": "videos",
+      "mode": "error",
+      "extra_style": ".player-page { padding-bottom: 400px; }"
+    }
+  },
+  {
+    "file": "13-about.html",
+    "page": "about",
+    "title": "关于本站",
+    "state": {}
+  },
+  {
+    "file": "14-about-contact.html",
+    "page": "about",
+    "title": "关于本站",
+    "state": {
+      "extra_style": ".about-page { padding-bottom: 420px; }"
+    }
+  }
+]

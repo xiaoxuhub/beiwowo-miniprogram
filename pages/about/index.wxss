@@ -1,0 +1,493 @@
+/* ========== 关于本站专属样式：非官方声明 + 数据来源 + 站长联系卡 ========== */
+.about-page {
+  padding-top: 20rpx;
+}
+
+/* ---------- 非官方声明：带印章的暖橙便签 ---------- */
+.disclaimer-card {
+  position: relative;
+  margin-top: 8rpx;
+  padding: 34rpx 30rpx 28rpx;
+  overflow: hidden;
+  border-radius: 36rpx;
+  background-image: linear-gradient(140deg, #FFF2DA 0%, #FADFB9 100%);
+  border: 2rpx solid #F0D2AA;
+  box-shadow: 0 16rpx 38rpx rgba(167, 110, 56, 0.1);
+}
+
+.disclaimer-card::after {
+  content: "";
+  position: absolute;
+  right: -70rpx;
+  bottom: -88rpx;
+  width: 240rpx;
+  height: 240rpx;
+  border-radius: 50%;
+  background-color: rgba(255, 251, 243, 0.32);
+}
+
+.disclaimer-stamp {
+  position: absolute;
+  top: 26rpx;
+  right: 24rpx;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(196, 122, 66, 0.58);
+  background-color: rgba(255, 251, 243, 0.25);
+  color: #B46B32;
+  font-size: 25rpx;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: 2rpx;
+  transform: rotate(10deg);
+}
+
+.disclaimer-kicker {
+  position: relative;
+  z-index: 1;
+  display: block;
+  color: #A77849;
+  font-size: 18rpx;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: 2.5rpx;
+}
+
+.disclaimer-title {
+  position: relative;
+  z-index: 1;
+  display: block;
+  max-width: 430rpx;
+  margin-top: 12rpx;
+  color: #543A27;
+  font-size: 38rpx;
+  line-height: 1.38;
+  font-weight: 800;
+  letter-spacing: 1rpx;
+}
+
+.disclaimer-body {
+  position: relative;
+  z-index: 1;
+  display: block;
+  margin-top: 16rpx;
+  color: #73563D;
+  font-size: 25rpx;
+  line-height: 1.82;
+}
+
+.disclaimer-tags {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  margin-top: 20rpx;
+}
+
+.disclaimer-tag {
+  padding: 5rpx 18rpx;
+  border-radius: 999rpx;
+  background-color: rgba(255, 251, 243, 0.6);
+  border: 2rpx solid rgba(255, 251, 243, 0.75);
+  color: #8B623D;
+  font-size: 21rpx;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+.disclaimer-sign {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  margin-top: 22rpx;
+  color: #9B7652;
+  font-size: 21rpx;
+  line-height: 1.5;
+  letter-spacing: 1rpx;
+}
+
+.disclaimer-sign__line {
+  width: 36rpx;
+  height: 2rpx;
+  margin-right: 12rpx;
+  background-color: #C69D74;
+}
+
+/* ---------- 数据来源卡片 ---------- */
+.source-card {
+  padding: 30rpx 28rpx 28rpx;
+}
+
+.source-head {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+}
+
+.source-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 78rpx;
+  height: 78rpx;
+  border-radius: 24rpx;
+  background-color: #F7E5BB;
+  color: #7A5A2D;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 36rpx;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.source-head__copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.source-title {
+  display: block;
+  color: #503829;
+  font-size: 31rpx;
+  line-height: 1.4;
+  font-weight: 800;
+}
+
+.source-tag {
+  display: block;
+  margin-top: 3rpx;
+  color: #A58669;
+  font-size: 21rpx;
+  line-height: 1.5;
+  letter-spacing: 0.5rpx;
+}
+
+.source-body {
+  display: block;
+  margin-top: 20rpx;
+  color: #7C624D;
+  font-size: 25rpx;
+  line-height: 1.8;
+}
+
+.rule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 2rpx dashed #EBDCC7;
+}
+
+.rule-item {
+  display: flex;
+  align-items: flex-start;
+}
+
+.rule-check {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32rpx;
+  height: 32rpx;
+  margin-top: 6rpx;
+  margin-right: 12rpx;
+  border-radius: 50%;
+  background-color: #F8E9D4;
+  color: #B27C46;
+  font-size: 18rpx;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.rule-text {
+  flex: 1;
+  color: #816750;
+  font-size: 23rpx;
+  line-height: 1.7;
+}
+
+/* ---------- 站长联系卡：深可可暖色 ---------- */
+.contact-card {
+  position: relative;
+  padding: 32rpx 28rpx 28rpx;
+  overflow: hidden;
+  border-radius: 36rpx;
+  background-image: linear-gradient(140deg, #60422F 0%, #805B3D 100%);
+  box-shadow: 0 18rpx 38rpx rgba(95, 64, 40, 0.18);
+}
+
+.contact-glow {
+  position: absolute;
+  top: -86rpx;
+  right: -64rpx;
+  width: 240rpx;
+  height: 240rpx;
+  border-radius: 50%;
+  background-color: rgba(255, 233, 197, 0.08);
+}
+
+.contact-head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.contact-avatar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 86rpx;
+  height: 86rpx;
+  border-radius: 28rpx;
+  background-color: rgba(255, 247, 232, 0.14);
+  border: 2rpx solid rgba(255, 235, 200, 0.23);
+  color: #FFE9C8;
+  font-size: 38rpx;
+  line-height: 1;
+  font-weight: 800;
+}
+
+.contact-head__copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.contact-role {
+  display: block;
+  color: #FFF8EC;
+  font-size: 32rpx;
+  line-height: 1.35;
+  font-weight: 800;
+  letter-spacing: 0.5rpx;
+}
+
+.contact-sub {
+  display: block;
+  margin-top: 4rpx;
+  color: #EACB9F;
+  font-size: 21rpx;
+  line-height: 1.5;
+  letter-spacing: 0.5rpx;
+}
+
+.contact-email-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-top: 24rpx;
+}
+
+.email-box {
+  flex: 1;
+  min-width: 0;
+  padding: 14rpx 20rpx;
+  border-radius: 22rpx;
+  background-color: rgba(255, 248, 234, 0.1);
+  border: 2rpx solid rgba(255, 236, 206, 0.17);
+}
+
+.email-label {
+  display: block;
+  color: #D9B991;
+  font-size: 19rpx;
+  line-height: 1.4;
+  letter-spacing: 1rpx;
+}
+
+.email-value {
+  display: block;
+  margin-top: 4rpx;
+  color: #FFF5E3;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 27rpx;
+  line-height: 1.4;
+  letter-spacing: 0.5rpx;
+  word-break: break-all;
+}
+
+.email-copy {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  height: 86rpx;
+  padding: 0 24rpx;
+  border-radius: 24rpx;
+  background-color: #F1B770;
+  color: #4C3322;
+  font-size: 24rpx;
+  line-height: 1;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 8rpx 18rpx rgba(58, 38, 24, 0.18);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.email-copy--hover {
+  opacity: 0.86;
+  transform: scale(0.97);
+}
+
+.email-copy__arrow {
+  margin-left: 7rpx;
+  font-size: 22rpx;
+}
+
+.contact-note {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  margin-top: 20rpx;
+}
+
+.contact-note__mark {
+  flex-shrink: 0;
+  margin-right: 10rpx;
+  color: #F5C386;
+  font-size: 24rpx;
+  line-height: 1.7;
+}
+
+.contact-note__text {
+  flex: 1;
+  color: #F3DFC5;
+  font-size: 23rpx;
+  line-height: 1.75;
+}
+
+.contact-placeholder {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  margin-top: 16rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 999rpx;
+  background-color: rgba(255, 246, 230, 0.1);
+  color: #F1D3A8;
+  font-size: 20rpx;
+  line-height: 1.55;
+}
+
+/* ---------- 小窝档案 ---------- */
+.archive-card {
+  padding: 8rpx 28rpx 28rpx;
+}
+
+.credit-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20rpx;
+  padding: 22rpx 0;
+  border-bottom: 2rpx dashed #EDE0CE;
+}
+
+.credit-row:last-of-type {
+  border-bottom: none;
+}
+
+.credit-label {
+  flex-shrink: 0;
+  color: #A1856C;
+  font-size: 23rpx;
+  line-height: 1.65;
+  letter-spacing: 0.5rpx;
+}
+
+.credit-value {
+  flex: 1;
+  color: #5B4230;
+  font-size: 24rpx;
+  line-height: 1.65;
+  font-weight: 600;
+  text-align: right;
+}
+
+.version-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16rpx;
+  margin-top: 4rpx;
+  padding-top: 22rpx;
+  border-top: 2rpx dashed #EDE0CE;
+}
+
+.version-pill {
+  flex-shrink: 0;
+  padding: 4rpx 16rpx;
+  border-radius: 999rpx;
+  background-color: #F7E5BB;
+  color: #7A5A2D;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 21rpx;
+  line-height: 1.5;
+  font-weight: 700;
+}
+
+.version-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.version-date {
+  display: block;
+  color: #A1856C;
+  font-size: 21rpx;
+  line-height: 1.5;
+  letter-spacing: 1rpx;
+}
+
+.version-text {
+  display: block;
+  margin-top: 2rpx;
+  color: #7B614C;
+  font-size: 23rpx;
+  line-height: 1.65;
+}
+
+/* ---------- 页尾 ---------- */
+.about-footer {
+  margin-top: 46rpx;
+  padding: 0 16rpx;
+  text-align: center;
+}
+
+.about-footer__heart {
+  display: block;
+  color: #DDA068;
+  font-size: 34rpx;
+  line-height: 1.2;
+}
+
+.about-footer__name {
+  display: block;
+  margin-top: 8rpx;
+  color: #856851;
+  font-size: 24rpx;
+  line-height: 1.65;
+  font-weight: 600;
+  letter-spacing: 0.5rpx;
+}
+
+.about-footer__legal {
+  display: block;
+  margin-top: 12rpx;
+  color: #AC957F;
+  font-size: 20rpx;
+  line-height: 1.7;
+}

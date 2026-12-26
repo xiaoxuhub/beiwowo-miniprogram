@@ -1,0 +1,43 @@
+{
+  "bvid": "BV1Y1gJ6zEef",
+  "aid": 117085204127000,
+  "title": "【录播】【oftmk】20260813-02时26分场-混亂的電波。",
+  "pic": "http://i1.hdslb.com/bfs/archive/7ba973abec192a1573e9650229ad0d4dcf02b1de.jpg",
+  "desc": "live.bilibili.com/2136976",
+  "pubdate": 1786578725,
+  "ctime": null,
+  "duration": 10167,
+  "cid": "40856784256",
+  "videos": 2,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 29182486,
+    "name": "゚゚゚",
+    "face": "https://i1.hdslb.com/bfs/face/7283ff0a3204eef47b6d3d8fa5a7b7fdef3c75cd.webp"
+  },
+  "stat": {
+    "view": 23,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 0,
+    "coin": 0,
+    "share": 0,
+    "like": 4
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "40856784256",
+      "part": "录制-2136976-20260813-022641-872-混亂的電波。",
+      "duration": 2425
+    },
+    {
+      "page": 2,
+      "cid": "40856784599",
+      "part": "录制-2136976-20260813-030726-537-混亂的電波。",
+      "duration": 7742
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

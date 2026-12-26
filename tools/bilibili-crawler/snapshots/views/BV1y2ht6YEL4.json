@@ -1,0 +1,43 @@
+{
+  "bvid": "BV1y2ht6YEL4",
+  "aid": 117319296619751,
+  "title": "【录播】【oftmk】20260922-23时12分场-となりに",
+  "pic": "http://i1.hdslb.com/bfs/archive/63f5058f0c275937711097cfc2efaec9bb1da7d7.jpg",
+  "desc": "live.bilibili.com/2136976",
+  "pubdate": 1790150873,
+  "ctime": null,
+  "duration": 11723,
+  "cid": "42128049943",
+  "videos": 2,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 29182486,
+    "name": "゚゚゚",
+    "face": "https://i1.hdslb.com/bfs/face/7283ff0a3204eef47b6d3d8fa5a7b7fdef3c75cd.webp"
+  },
+  "stat": {
+    "view": 10,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 0,
+    "coin": 0,
+    "share": 0,
+    "like": 8
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "42128049943",
+      "part": "录制-2136976-20260922-231225-362-となりに",
+      "duration": 2866
+    },
+    {
+      "page": 2,
+      "cid": "42128051762",
+      "part": "录制-2136976-20260923-000004-451-となりに",
+      "duration": 8857
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

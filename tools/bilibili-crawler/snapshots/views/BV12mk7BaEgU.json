@@ -1,0 +1,61 @@
+{
+  "bvid": "BV12mk7BaEgU",
+  "aid": 115926703806212,
+  "title": "【直播回放】【お布団巻き】バイ・マイ・サイ 2026年01月20日02点56分",
+  "pic": "http://i1.hdslb.com/bfs/archive/ffcc6e1ced84dc6d938fa37286da85caed232815.jpg",
+  "desc": "直播间: https://live.bilibili.com/2136976  稿件直播源\n直播录像_卷宝同意了！\nお布団巻き直播间：https://live.bilibili.com/2136976",
+  "pubdate": 1768901626,
+  "ctime": null,
+  "duration": 7195,
+  "cid": "35503738706",
+  "videos": 5,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 2094570193,
+    "name": "直播留档员",
+    "face": "https://i1.hdslb.com/bfs/face/8420cf56316982427b4f6a81f40156865f8780d1.jpg"
+  },
+  "stat": {
+    "view": 126,
+    "danmaku": 132,
+    "reply": 2,
+    "favorite": 2,
+    "coin": 0,
+    "share": 0,
+    "like": 1
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "35503738706",
+      "part": "P1-唱见电台-01月20日02点59分",
+      "duration": 884
+    },
+    {
+      "page": 2,
+      "cid": "35492922414",
+      "part": "P2-唱见电台-01月20日03点13分",
+      "duration": 480
+    },
+    {
+      "page": 3,
+      "cid": "35493119697",
+      "part": "P3-唱见电台-01月20日03点21分",
+      "duration": 2663
+    },
+    {
+      "page": 4,
+      "cid": "35493249156",
+      "part": "P4-唱见电台-01月20日04点26分",
+      "duration": 314
+    },
+    {
+      "page": 5,
+      "cid": "35493382531",
+      "part": "P5-唱见电台-01月20日04点32分",
+      "duration": 2854
+    }
+  ],
+  "_fetchedAt": 1798101191
+}

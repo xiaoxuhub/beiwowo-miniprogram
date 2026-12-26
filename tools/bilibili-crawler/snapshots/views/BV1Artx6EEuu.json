@@ -1,0 +1,37 @@
+{
+  "bvid": "BV1Artx6EEuu",
+  "aid": 117188115568500,
+  "title": "約束「お布団巻き」",
+  "pic": "http://i2.hdslb.com/bfs/archive/e633e66321f602aff7b5205bb1d26ea0a1696350.jpg",
+  "desc": "お布団巻き\n主页https://space.bilibili.com/19206492\n直播间https://live.bilibili.com/2136976",
+  "pubdate": 1788148893,
+  "ctime": null,
+  "duration": 288,
+  "cid": "41450471618",
+  "videos": 1,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 37888958,
+    "name": "夜听雨0628",
+    "face": "https://i2.hdslb.com/bfs/face/a1adbd112d0723e99cd4a5191e8c5e5b64ccd988.jpg"
+  },
+  "stat": {
+    "view": 18,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 1,
+    "coin": 0,
+    "share": 0,
+    "like": 0
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "41450471618",
+      "part": "約束「お布団巻き」",
+      "duration": 288
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

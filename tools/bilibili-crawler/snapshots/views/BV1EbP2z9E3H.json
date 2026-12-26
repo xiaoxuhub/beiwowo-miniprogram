@@ -1,0 +1,37 @@
+{
+  "bvid": "BV1EbP2z9E3H",
+  "aid": 116178462709952,
+  "title": "花人局【お布団巻き】",
+  "pic": "http://i0.hdslb.com/bfs/archive/4d149eace4a4d5bad405ff38844c4eb5cb287042.jpg",
+  "desc": "2026.3.6\n【お布団巻き】\n个人主页：https://space.bilibili.com/19206492\n直播间：https://live.bilibili.com/2136976",
+  "pubdate": 1772742934,
+  "ctime": null,
+  "duration": 312,
+  "cid": "36484616150",
+  "videos": 1,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 777317,
+    "name": "物述有栖_Official",
+    "face": "https://i2.hdslb.com/bfs/face/fd67fc733801c47db800cc08a61033a76b264a64.jpg"
+  },
+  "stat": {
+    "view": 477,
+    "danmaku": 0,
+    "reply": 1,
+    "favorite": 4,
+    "coin": 0,
+    "share": 1,
+    "like": 7
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "36484616150",
+      "part": "lv_0_20260306042839",
+      "duration": 312
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

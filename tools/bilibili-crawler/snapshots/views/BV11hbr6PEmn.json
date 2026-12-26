@@ -1,0 +1,43 @@
+{
+  "bvid": "BV11hbr6PEmn",
+  "aid": 117114614584427,
+  "title": "「お布団巻き」小卷可爱小连招：嘟嘟嘟嘟嘟",
+  "pic": "http://i0.hdslb.com/bfs/archive/800eb93e60408f2fe3375d0472545935ad71a9b9.jpg",
+  "desc": "お布団巻き\n主页https://space.bilibili.com/19206492\n直播间https://live.bilibili.com/2136976",
+  "pubdate": 1787027331,
+  "ctime": null,
+  "duration": 88,
+  "cid": "41016428312",
+  "videos": 2,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 37888958,
+    "name": "夜听雨0628",
+    "face": "https://i2.hdslb.com/bfs/face/a1adbd112d0723e99cd4a5191e8c5e5b64ccd988.jpg"
+  },
+  "stat": {
+    "view": 19,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 0,
+    "coin": 0,
+    "share": 0,
+    "like": 2
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "41016428312",
+      "part": "嘟嘟嘟",
+      "duration": 22
+    },
+    {
+      "page": 2,
+      "cid": "41016429711",
+      "part": "1分钟纯享",
+      "duration": 66
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

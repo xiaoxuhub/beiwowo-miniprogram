@@ -1,0 +1,55 @@
+{
+  "bvid": "BV1QzWa6uESW",
+  "aid": 117604979121596,
+  "title": "【お布団巻き】做測試!然後小小玩一下:P-2026.11.12",
+  "pic": "http://i2.hdslb.com/bfs/archive/77f55401cddc29c04db997ee42693beacf93f418.jpg",
+  "desc": "https://live.bilibili.com/2136976\n主播お布団巻き\n直播录像_征得同意\n直播间：https://live.bilibili.com/2136976",
+  "pubdate": 1794510152,
+  "ctime": null,
+  "duration": 31774,
+  "cid": "43554705054",
+  "videos": 4,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 2094570193,
+    "name": "直播留档员",
+    "face": "https://i1.hdslb.com/bfs/face/8420cf56316982427b4f6a81f40156865f8780d1.jpg"
+  },
+  "stat": {
+    "view": 32,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 1,
+    "coin": 0,
+    "share": 0,
+    "like": 1
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "43554705054",
+      "part": "1_弹幕版_1112_2111",
+      "duration": 12601
+    },
+    {
+      "page": 2,
+      "cid": "43555032518",
+      "part": "2_弹幕版_1113_0041",
+      "duration": 3286
+    },
+    {
+      "page": 3,
+      "cid": "43553851346",
+      "part": "1_纯享版_1112_2111",
+      "duration": 12601
+    },
+    {
+      "page": 4,
+      "cid": "43554767307",
+      "part": "2_纯享版_1113_0041",
+      "duration": 3286
+    }
+  ],
+  "_fetchedAt": 1798101191
+}

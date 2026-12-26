@@ -1,0 +1,37 @@
+{
+  "bvid": "BV1bYr8BqEHC",
+  "aid": 115879744439495,
+  "title": "泣くなよ。",
+  "pic": "http://i2.hdslb.com/bfs/archive/2a816a34a22af3133f80aa007f80d16d4436f3f7.png",
+  "desc": "-",
+  "pubdate": 1768184820,
+  "ctime": 1768184820,
+  "duration": 104,
+  "cid": "35331572611",
+  "videos": 1,
+  "tname": "",
+  "copyright": 1,
+  "owner": {
+    "mid": 19206492,
+    "name": "お布団巻き",
+    "face": "https://i0.hdslb.com/bfs/face/8e3603dce4caa1dba2aea948c9faf323623175ea.jpg"
+  },
+  "stat": {
+    "view": 1344,
+    "danmaku": 0,
+    "reply": 30,
+    "favorite": 31,
+    "coin": 83,
+    "share": 3,
+    "like": 115
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "35331572611",
+      "part": "泣くなよ。",
+      "duration": 104
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

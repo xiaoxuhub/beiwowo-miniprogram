@@ -1,0 +1,37 @@
+{
+  "bvid": "BV1Hh8R6vEQf",
+  "aid": 117162161215306,
+  "title": "GALLOWS BELL「お布団巻き」",
+  "pic": "http://i0.hdslb.com/bfs/archive/8d805d6a695f8387a05dc4671e852bf0004ad409.jpg",
+  "desc": "お布団巻き\n主页https://space.bilibili.com/19206492\n直播间https://live.bilibili.com/2136976",
+  "pubdate": 1787752799,
+  "ctime": null,
+  "duration": 226,
+  "cid": "41295547628",
+  "videos": 1,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 37888958,
+    "name": "夜听雨0628",
+    "face": "https://i2.hdslb.com/bfs/face/a1adbd112d0723e99cd4a5191e8c5e5b64ccd988.jpg"
+  },
+  "stat": {
+    "view": 18,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 0,
+    "coin": 2,
+    "share": 0,
+    "like": 2
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "41295547628",
+      "part": "GALLOWS BELL「お布団巻き」",
+      "duration": 226
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

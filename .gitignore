@@ -1,0 +1,18 @@
+# Local crawler runtime outputs (not part of the miniprogram package)
+tools/bilibili-crawler/_vendor/
+tools/bilibili-crawler/logs/
+tools/bilibili-crawler/__pycache__/
+tools/bilibili-crawler/**/__pycache__/
+tools/bilibili-crawler/**/*.pyc
+
+# Local secrets / temporary files (never commit cookies or tokens)
+.env
+.env.*
+*.local.json
+
+# WeChat Developer Tools per-machine settings (project.config.json is the shared config)
+project.private.config.json
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

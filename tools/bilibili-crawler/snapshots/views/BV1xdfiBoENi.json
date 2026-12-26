@@ -1,0 +1,37 @@
+{
+  "bvid": "BV1xdfiBoENi",
+  "aid": 116119323022778,
+  "title": "【录播】【oftmk】20260222-23时38分场-hrin",
+  "pic": "http://i0.hdslb.com/bfs/archive/836d6e719d6e8b974527e500097bc9a9d3a5cfad.jpg",
+  "desc": "live.bilibili.com/2136976",
+  "pubdate": 1771841213,
+  "ctime": 1771841213,
+  "duration": 12290,
+  "cid": "36232102085",
+  "videos": 1,
+  "tname": "",
+  "copyright": 2,
+  "owner": {
+    "mid": 29182486,
+    "name": "゚゚゚",
+    "face": "https://i1.hdslb.com/bfs/face/7283ff0a3204eef47b6d3d8fa5a7b7fdef3c75cd.webp"
+  },
+  "stat": {
+    "view": 7,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 0,
+    "coin": 0,
+    "share": 0,
+    "like": 0
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "36232102085",
+      "part": "【录播】【oftmk】20260222-23时38分场-hrin",
+      "duration": 12290
+    }
+  ],
+  "_fetchedAt": 1798284044
+}

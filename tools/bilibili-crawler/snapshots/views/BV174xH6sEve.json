@@ -1,0 +1,55 @@
+{
+  "bvid": "BV174xH6sEve",
+  "aid": 117537618530466,
+  "title": "【お布団巻き】...-2026.10.31",
+  "pic": "http://i2.hdslb.com/bfs/archive/77f55401cddc29c04db997ee42693beacf93f418.jpg",
+  "desc": "https://live.bilibili.com/2136976\n主播お布団巻き\n直播录像_征得同意\n直播间：https://live.bilibili.com/2136976",
+  "pubdate": 1793482151,
+  "ctime": null,
+  "duration": 29032,
+  "cid": "43221716743",
+  "videos": 4,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 2094570193,
+    "name": "直播留档员",
+    "face": "https://i1.hdslb.com/bfs/face/8420cf56316982427b4f6a81f40156865f8780d1.jpg"
+  },
+  "stat": {
+    "view": 79,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 3,
+    "coin": 0,
+    "share": 0,
+    "like": 2
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "43221716743",
+      "part": "1_弹幕版_1031_2248",
+      "duration": 12601
+    },
+    {
+      "page": 2,
+      "cid": "43221780035",
+      "part": "2_弹幕版_1101_0218",
+      "duration": 1915
+    },
+    {
+      "page": 3,
+      "cid": "43220992401",
+      "part": "1_纯享版_1031_2248",
+      "duration": 12601
+    },
+    {
+      "page": 4,
+      "cid": "43221780155",
+      "part": "2_纯享版_1101_0218",
+      "duration": 1915
+    }
+  ],
+  "_fetchedAt": 1798101191
+}

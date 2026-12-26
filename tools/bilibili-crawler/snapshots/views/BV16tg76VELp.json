@@ -1,0 +1,37 @@
+{
+  "bvid": "BV16tg76VELp",
+  "aid": 117084767919755,
+  "title": "【录播】【oftmk】20260812-01时20分场-工",
+  "pic": "http://i0.hdslb.com/bfs/archive/7e1c18ac4257ae600f9f1b16ad05cb0b0ddfd33b.jpg",
+  "desc": "live.bilibili.com/2136976",
+  "pubdate": 1786572334,
+  "ctime": null,
+  "duration": 12992,
+  "cid": "40856781464",
+  "videos": 1,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 29182486,
+    "name": "゚゚゚",
+    "face": "https://i1.hdslb.com/bfs/face/7283ff0a3204eef47b6d3d8fa5a7b7fdef3c75cd.webp"
+  },
+  "stat": {
+    "view": 13,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 0,
+    "coin": 0,
+    "share": 0,
+    "like": 3
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "40856781464",
+      "part": "【录播】【oftmk】20260812-01时20分场-工",
+      "duration": 12992
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

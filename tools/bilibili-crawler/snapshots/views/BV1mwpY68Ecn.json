@@ -1,0 +1,55 @@
+{
+  "bvid": "BV1mwpY68Ecn",
+  "aid": 117412678671029,
+  "title": "【お布団巻き】テレパス-2026.10.10",
+  "pic": "http://i2.hdslb.com/bfs/archive/77f55401cddc29c04db997ee42693beacf93f418.jpg",
+  "desc": "https://live.bilibili.com/2136976\n主播お布団巻き\n直播录像_征得同意\n直播间：https://live.bilibili.com/2136976",
+  "pubdate": 1791576001,
+  "ctime": null,
+  "duration": 24820,
+  "cid": "42607247441",
+  "videos": 4,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 2094570193,
+    "name": "直播留档员",
+    "face": "https://i1.hdslb.com/bfs/face/8420cf56316982427b4f6a81f40156865f8780d1.jpg"
+  },
+  "stat": {
+    "view": 79,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 0,
+    "coin": 0,
+    "share": 0,
+    "like": 0
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "42607247441",
+      "part": "1_弹幕版_1010_0058",
+      "duration": 8762
+    },
+    {
+      "page": 2,
+      "cid": "42610134084",
+      "part": "2_弹幕版_1010_0326",
+      "duration": 3648
+    },
+    {
+      "page": 3,
+      "cid": "42606788957",
+      "part": "1_纯享版_1010_0058",
+      "duration": 8762
+    },
+    {
+      "page": 4,
+      "cid": "42607248489",
+      "part": "2_纯享版_1010_0326",
+      "duration": 3648
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

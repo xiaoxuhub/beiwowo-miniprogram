@@ -1,0 +1,16 @@
+{
+  "bvid": "BV1TCH465ESD",
+  "cid": "42496297550",
+  "quality": 64,
+  "qualityLabel": "720P",
+  "size": 1516198627,
+  "length": 13634399,
+  "segmentCount": 1,
+  "acceptQuality": [
+    64,
+    16
+  ],
+  "url": "https://cn-gdgz-fx-01-04.bilivideo.com/upgcxcode/50/75/42496297550/42496297550-1-192.mp4?e=ig8euxZM2rNcNbR1hWdVhwdlhWR1hwdVhoNvNC8BqJIzNbfq9rVEuxTEnE8L5F6VnEsSTx0vkX8fqJeYTj_lta53NCM=&uipk=5&platform=html5&deadline=1798289973&gen=playurlv3&og=hw&trid=00003f48d5c8ec8f462f8b3560d9166d5e0h&mid=0&oi=0x200102503029003200000000c0a87eaf&os=bcache&nbs=1&upsig=5fc547ad8811f2e45faf4d3b006e8d15&uparams=e,uipk,platform,deadline,gen,og,trid,mid,oi,os,nbs&cdnid=3804&bvc=vod&nettype=0&bw=889657&lrs=0&V=v3.1.8&np=151371867&build=0&dl=0&f=h_0_0&agrr=1&buvid=&orderid=0,1",
+  "fetchedAt": 1798282771,
+  "expireAt": 1798289973
+}

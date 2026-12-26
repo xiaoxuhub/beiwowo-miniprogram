@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "歌切 · 二创",
+  "usingComponents": {
+    "warm-tabbar": "/components/warm-tabbar/index"
+  }
+}

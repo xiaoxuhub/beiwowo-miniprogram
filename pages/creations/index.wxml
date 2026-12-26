@@ -1,0 +1,215 @@
+<!-- 歌切 / 二创：真实歌切封面 + 随机推荐 + 两列卡片网格 + 粉丝约稿展示位 -->
+<view class="page creations-page">
+
+  <!-- ===== 页头 ===== -->
+  <view class="page-head">
+    <view class="page-head-row">
+      <view>
+        <text class="overline">SONG CUTS &amp; FAN CREATIONS</text>
+        <text class="page-title">歌切 · 二创</text>
+      </view>
+      <view class="demo-pill">真实歌切</view>
+    </view>
+    <text class="page-desc">把喜欢的声音与画，都收进这间小屋。</text>
+  </view>
+
+  <view class="demo-strip">
+    <text class="demo-strip__mark">✎</text>
+    <text>歌切由仓库爬虫自动发现并抓取 B 站公开视频页面；点封面或「站内播放」直接听，约稿位使用图片前请确认授权。</text>
+  </view>
+
+  <!-- ===== 随机推荐卡片：点击按钮后出现推荐内容 ===== -->
+  <view class="random-card">
+    <view class="random-card__glow"></view>
+    <view class="random-card__inner">
+      <view class="random-head">
+        <view class="random-head__copy">
+          <text class="random-eyebrow">A LITTLE PICK FOR TONIGHT</text>
+          <text class="random-heading">今晚的被窝推荐</text>
+        </view>
+        <view class="random-seal" aria-hidden="true">✦</view>
+      </view>
+
+      <!-- 已抽取：显示推荐内容；点整张推荐卡直接进入播放页 -->
+      <view
+        class="random-pick"
+        wx:if="{{randomPick}}"
+        bindtap="handlePlay"
+        data-id="{{randomPick.id}}"
+        hover-class="random-pick--hover"
+        aria-role="button"
+        aria-label="播放随机推荐：{{randomPick.title}}"
+      >
+        <view class="random-meta">
+          <text class="random-cat">{{randomPick.category}}</text>
+          <text class="random-duration">{{randomPick.duration}}</text>
+          <text class="random-no">NO. {{randomPick.no}}</text>
+        </view>
+        <text class="random-title">{{randomPick.title}}</text>
+        <text class="random-note">{{randomPick.note}}</text>
+        <text class="random-author">投稿 · {{randomPick.author}} · {{randomPick.bvid}}</text>
+        <view class="random-pick__play">
+          <text class="random-pick__play-icon">▶</text>
+          <text>点这张卡，直接在小窝里听</text>
+        </view>
+      </view>
+
+      <!-- 未抽取：邀请访客点一下按钮 -->
+      <view class="random-empty" wx:if="{{!randomPick}}">
+        <text class="random-empty__title">不知道先看哪一条？</text>
+        <text class="random-empty__desc">让小被子帮你翻一张牌，今天先从歌切听起。</text>
+      </view>
+
+      <view class="random-actions">
+        <view
+          class="random-btn"
+          bindtap="handleRandom"
+          hover-class="random-btn--hover"
+          aria-role="button"
+          aria-label="随机推荐一条"
+        >
+          <text class="random-btn__star">✦</text>
+          <text>随机推荐一条</text>
+        </view>
+        <view
+          class="random-copy"
+          wx:if="{{randomPick}}"
+          bindtap="handleCopyLink"
+          data-url="{{randomPick.url}}"
+          hover-class="copy-btn--hover"
+          aria-role="button"
+          aria-label="复制随机推荐作品的B站链接"
+        >
+          <text>复制链接 ↗</text>
+        </view>
+      </view>
+      <text class="random-hint">每次随机一条，不会和上一条重复；点推荐卡直接播放，不满意就再点一次。</text>
+    </view>
+  </view>
+
+  <!-- ===== 歌切 / 二创网格【数据：data.js → creations，自动抓取的真实元数据】 ===== -->
+  <view class="section-head">
+    <view class="section-title-wrap">
+      <view class="section-mark"></view>
+      <text class="section-title">歌切与二创</text>
+    </view>
+    <text class="section-sub">共 {{creations.length}} 条 · 真实封面</text>
+  </view>
+
+  <view class="creation-grid">
+    <view class="creation-card" wx:for="{{creations}}" wx:key="id">
+      <!-- 封面：有真实封面时用 B 站外链图片；没有 cover 时自动退回纯色块 + 文字；点封面直接播放 -->
+      <view
+        class="creation-cover tone-{{item.tone}} {{item.cover ? 'creation-cover--photo' : ''}}"
+        bindtap="handlePlay"
+        data-id="{{item.id}}"
+        hover-class="creation-cover--hover"
+        aria-role="button"
+        aria-label="播放歌切：{{item.title}}"
+      >
+        <image wx:if="{{item.cover}}" class="creation-cover__img" src="{{item.cover}}" mode="aspectFill" lazy-load="{{true}}" aria-label="{{item.title}}的封面" />
+        <view wx:if="{{item.cover}}" class="creation-cover__shade"></view>
+        <view class="creation-cover__top">
+          <text class="creation-cover__tag">{{item.category}}</text>
+          <text class="creation-cover__no">NO.{{item.no}}</text>
+        </view>
+        <view class="creation-cover__center" wx:if="{{!item.cover}}">
+          <text class="creation-cover__glyph">{{item.glyph}}</text>
+          <text class="creation-cover__cat">{{item.category}}</text>
+        </view>
+        <view class="creation-cover__ring" wx:if="{{!item.cover}}"></view>
+        <view class="creation-cover__foot">
+          <text>{{item.bvid}}</text>
+          <text wx:if="{{item.cover}}">{{item.duration}}</text>
+        </view>
+        <view class="creation-cover__play" wx:if="{{item.cover}}">
+          <text class="creation-cover__play-icon">▶</text>
+        </view>
+      </view>
+
+      <view class="creation-body">
+        <view class="creation-meta">
+          <text class="creation-cat">{{item.category}}</text>
+          <text class="creation-duration">{{item.duration}}</text>
+        </view>
+        <text class="creation-title">{{item.title}}</text>
+        <text class="creation-author">{{item.author}}</text>
+        <view class="creation-foot">
+          <view
+            class="creation-play"
+            bindtap="handlePlay"
+            data-id="{{item.id}}"
+            hover-class="mini-copy--hover"
+            aria-role="button"
+            aria-label="站内播放：{{item.title}}"
+          >
+            <text class="creation-play__icon">▶</text>
+            <text>站内播放</text>
+          </view>
+          <view
+            class="mini-copy"
+            bindtap="handleCopyLink"
+            data-url="{{item.url}}"
+            hover-class="mini-copy--hover"
+            aria-role="button"
+            aria-label="复制B站原视频链接：{{item.title}}"
+          >
+            <text>复制</text>
+            <text class="mini-copy__arrow">↗</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 粉丝约稿展示位【可替换数据区：data.js → fanarts】 ===== -->
+  <view class="section-head fanart-head">
+    <view class="section-title-wrap">
+      <view class="section-mark section-mark--rose"></view>
+      <text class="section-title">粉丝约稿展示位</text>
+    </view>
+    <text class="section-sub">预留 {{fanartCount}} 格</text>
+  </view>
+
+  <view class="fanart-guide">
+    <view class="fanart-guide__pin">✎</view>
+    <text class="fanart-guide__text">留给被窝卷的画。在 data.js 的 fanarts[].image 填公开图片外链，或把已授权图片放进 assets/fanarts/，就能点亮这里的色块。</text>
+  </view>
+
+  <view class="fanart-grid">
+    <view
+      class="fanart-card"
+      wx:for="{{fanarts}}"
+      wx:key="id"
+      data-index="{{index}}"
+      bindtap="handleFanartTap"
+      hover-class="fanart-card--hover"
+      aria-role="button"
+      aria-label="{{item.title}}，{{item.caption}}"
+    >
+      <view class="fanart-frame tone-{{item.tone}}">
+        <!-- 配置了外链或本地图片时显示约稿图；否则用纯色块 + 文字占位 -->
+        <image wx:if="{{item.image}}" class="fanart-img" src="{{item.image}}" mode="aspectFill" />
+        <view wx:if="{{!item.image}}" class="fanart-placeholder">
+          <text class="fanart-placeholder__kicker">FAN ART · 0{{index + 1}}</text>
+          <text class="fanart-placeholder__flower">✿</text>
+          <text class="fanart-placeholder__main">约稿位 0{{index + 1}}</text>
+          <text class="fanart-placeholder__sub">等待被窝卷投喂</text>
+        </view>
+        <text class="fanart-status" wx:if="{{!item.image}}">待补充</text>
+      </view>
+      <view class="fanart-caption">
+        <text class="fanart-name">{{item.title}}</text>
+        <text class="fanart-sub">{{item.caption}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="end-note">
+    <text>每一份喜欢，都值得被好好收起来</text>
+    <text class="end-note__mark">·</text>
+    <text>作品与封面版权归原作者，喜欢就回 B 站支持 TA</text>
+  </view>
+
+  <warm-tabbar current="creations" />
+</view>

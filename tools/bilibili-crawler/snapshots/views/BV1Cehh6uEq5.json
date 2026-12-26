@@ -1,0 +1,37 @@
+{
+  "bvid": "BV1Cehh6uEq5",
+  "aid": 117304851502733,
+  "title": "【录播】【oftmk】20260920-22时17分场-眠たい夜。",
+  "pic": "http://i1.hdslb.com/bfs/archive/c23ec8bda63e7a8abfb2a85c8d057635da3188bb.jpg",
+  "desc": "live.bilibili.com/2136976",
+  "pubdate": 1789930473,
+  "ctime": null,
+  "duration": 11005,
+  "cid": "42063891183",
+  "videos": 1,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 29182486,
+    "name": "゚゚゚",
+    "face": "https://i1.hdslb.com/bfs/face/7283ff0a3204eef47b6d3d8fa5a7b7fdef3c75cd.webp"
+  },
+  "stat": {
+    "view": 9,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 0,
+    "coin": 0,
+    "share": 0,
+    "like": 5
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "42063891183",
+      "part": "【录播】【oftmk】20260920-22时17分场-眠たい夜。",
+      "duration": 11005
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

@@ -1,0 +1,135 @@
+<!-- 投稿视频：按翻唱 / 翻唱 MV / 投稿筛选，展示 B 站真实封面与公开元数据，可站内播放或复制链接 -->
+<view class="page videos-page">
+
+  <!-- ===== 页头 ===== -->
+  <view class="page-head">
+    <view class="page-head-row">
+      <view>
+        <text class="overline">VIDEO UPLOADS · 投稿放映室</text>
+        <text class="page-title">投稿视频</text>
+      </view>
+      <view class="demo-pill">真实投稿</view>
+    </view>
+    <text class="page-desc">把认真做的视频，一条条摆进小窝的放映架。</text>
+  </view>
+
+  <view class="demo-strip">
+    <text class="demo-strip__mark">✎</text>
+    <text>投稿由仓库爬虫自动发现并抓取 B 站公开视频页面；点封面或「站内播放」直接看，也可以复制链接去 B 站支持原作者。</text>
+  </view>
+
+  <!-- ===== 类型筛选【数据：data.js → videoTypes；由 tools/bilibili-crawler/works.json 生成】 ===== -->
+  <scroll-view class="filter-scroll" scroll-x="{{true}}" show-scrollbar="{{false}}" enhanced="{{true}}">
+    <view class="filter-row">
+      <view
+        class="filter-chip {{activeType === item.label ? 'is-active' : ''}}"
+        wx:for="{{filters}}"
+        wx:key="label"
+        data-type="{{item.label}}"
+        bindtap="handleFilter"
+        hover-class="filter-chip--hover"
+        aria-role="button"
+        aria-label="筛选{{item.label}}，共{{item.count}}条"
+      >
+        <text class="filter-chip__label">{{item.label}}</text>
+        <text class="filter-chip__count">{{item.count}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="section-head">
+    <view class="section-title-wrap">
+      <view class="section-mark"></view>
+      <text class="section-title">放映清单</text>
+    </view>
+    <text class="section-sub">共 {{filteredVideos.length}} 条 · 站内直接播放</text>
+  </view>
+
+  <!-- ===== 投稿卡片列表【数据：data.js → videos，自动抓取的真实元数据】 ===== -->
+  <view class="replay-list">
+    <view class="replay-card card" wx:for="{{filteredVideos}}" wx:key="id">
+      <!-- 真实封面：B 站公开封面外链；点封面进入播放页 -->
+      <view
+        class="replay-cover"
+        bindtap="handlePlay"
+        data-id="{{item.id}}"
+        hover-class="replay-cover--hover"
+        aria-role="button"
+        aria-label="播放投稿：{{item.title}}"
+      >
+        <image class="replay-cover__img" src="{{item.cover}}" mode="aspectFill" lazy-load="{{true}}" aria-label="{{item.title}}的封面" />
+        <view class="replay-cover__shade"></view>
+        <view class="replay-cover__top">
+          <text class="cover-pill">{{item.type}}</text>
+          <text class="cover-bvid">{{item.bvid}}</text>
+        </view>
+        <view class="replay-cover__bottom">
+          <text class="cover-author">{{item.author}}</text>
+          <text class="cover-duration">{{item.duration}}</text>
+        </view>
+        <view class="replay-cover__play">
+          <text class="replay-cover__play-icon">▶</text>
+        </view>
+      </view>
+
+      <view class="replay-main">
+        <!-- 日期色块：月.日 + 星期 + 年份 -->
+        <view class="date-tile tone-{{item.tone}}">
+          <text class="date-tile__md">{{item.monthDay}}</text>
+          <text class="date-tile__wd">{{item.weekday}}</text>
+          <text class="date-tile__yr">{{item.year}}</text>
+        </view>
+
+        <view class="replay-info">
+          <view class="replay-meta">
+            <text class="replay-source">投稿 · {{item.author}}</text>
+            <text class="meta-badge" wx:if="{{item.partCount > 1}}">{{item.partCount}} 个分 P</text>
+          </view>
+          <text class="replay-title">{{item.title}}</text>
+          <text class="replay-summary">{{item.summary}}</text>
+        </view>
+      </view>
+
+      <view class="replay-foot">
+        <view
+          class="copy-btn copy-btn--solid replay-play-btn"
+          bindtap="handlePlay"
+          data-id="{{item.id}}"
+          hover-class="copy-btn--hover"
+          aria-role="button"
+          aria-label="站内播放：{{item.title}}"
+        >
+          <text class="copy-btn__icon">▶</text>
+          <text>站内播放</text>
+        </view>
+        <view
+          class="copy-btn copy-btn--ghost"
+          bindtap="handleCopyLink"
+          data-url="{{item.url}}"
+          hover-class="copy-btn--hover"
+          aria-role="button"
+          aria-label="复制投稿链接：{{item.title}}"
+        >
+          <text class="copy-btn__icon">↗</text>
+          <text>复制链接</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态：如果改了类型/数据导致某栏没有内容，给出返回全部的出口 -->
+    <view class="empty-card card" wx:if="{{filteredVideos.length === 0}}">
+      <view class="empty-card__stamp">空</view>
+      <text class="empty-card__title">这一栏还没有内容</text>
+      <text class="empty-card__desc">换个类型看看，或者让站长运行一次爬虫补充新投稿。</text>
+      <view class="copy-btn copy-btn--solid" bindtap="handleResetFilter" hover-class="copy-btn--hover">看全部投稿</view>
+    </view>
+  </view>
+
+  <view class="end-note">
+    <text>投稿是 UP 主认真做的内容</text>
+    <text class="end-note__mark">·</text>
+    <text>点开就能看；喜欢的话，记得去 B 站点个赞</text>
+  </view>
+
+  <warm-tabbar current="videos" />
+</view>

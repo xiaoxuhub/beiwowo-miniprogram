@@ -1,0 +1,49 @@
+{
+  "bvid": "BV1rk8S6QEmA",
+  "aid": 117159141316340,
+  "title": "【录播】【oftmk】20260826-01时39分场-ここにいなくていいよ",
+  "pic": "http://i1.hdslb.com/bfs/archive/c4e80e8fb54477ccc39ee0587af00a872c2e3364.jpg",
+  "desc": "live.bilibili.com/2136976",
+  "pubdate": 1787707264,
+  "ctime": null,
+  "duration": 13831,
+  "cid": "41269330791",
+  "videos": 3,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 29182486,
+    "name": "゚゚゚",
+    "face": "https://i1.hdslb.com/bfs/face/7283ff0a3204eef47b6d3d8fa5a7b7fdef3c75cd.webp"
+  },
+  "stat": {
+    "view": 11,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 0,
+    "coin": 0,
+    "share": 0,
+    "like": 4
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "41269330791",
+      "part": "录制-2136976-20260826-013942-278-ここにいなくていいよ",
+      "duration": 6621
+    },
+    {
+      "page": 2,
+      "cid": "41269398280",
+      "part": "录制-2136976-20260826-033022-550-ここにいなくていいよ",
+      "duration": 7047
+    },
+    {
+      "page": 3,
+      "cid": "41269528597",
+      "part": "录制-2136976-20260826-052922-421-ここにいなくていいよ",
+      "duration": 163
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

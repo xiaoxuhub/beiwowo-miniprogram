@@ -1,0 +1,37 @@
+{
+  "bvid": "BV1i4421f78n",
+  "aid": 1756572513,
+  "title": "雜音。",
+  "pic": "http://i0.hdslb.com/bfs/archive/56714569e57a8e5a757b6ba00bbab88c119c935b.png",
+  "desc": "最近いつも思う、もう歌えないならどうしようって。\n全然声に、歌にならないけど。\nまだ声が出せて、良かった。",
+  "pubdate": 1748038994,
+  "ctime": 1748038994,
+  "duration": 168,
+  "cid": "30117662498",
+  "videos": 1,
+  "tname": "",
+  "copyright": 1,
+  "owner": {
+    "mid": 19206492,
+    "name": "お布団巻き",
+    "face": "https://i0.hdslb.com/bfs/face/8e3603dce4caa1dba2aea948c9faf323623175ea.jpg"
+  },
+  "stat": {
+    "view": 930,
+    "danmaku": 0,
+    "reply": 29,
+    "favorite": 27,
+    "coin": 67,
+    "share": 1,
+    "like": 102
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "30117662498",
+      "part": "雜音。",
+      "duration": 168
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

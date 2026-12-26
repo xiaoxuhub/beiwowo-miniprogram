@@ -1,0 +1,134 @@
+<!-- 关于本站：非官方声明、数据来源、站长联系方式与站点档案 -->
+<view class="page about-page">
+
+  <!-- ===== 页头 ===== -->
+  <view class="page-head">
+    <view class="page-head-row">
+      <view>
+        <text class="overline">ABOUT THIS LITTLE CORNER</text>
+        <text class="page-title">关于本站</text>
+      </view>
+      <view class="demo-pill">非官方 · 粉丝站</view>
+    </view>
+    <text class="page-desc">{{about.intro}}</text>
+  </view>
+
+  <!-- ===== 非官方声明【可替换数据区：data.js → about.disclaimer】 ===== -->
+  <view class="disclaimer-card">
+    <view class="disclaimer-stamp">{{about.disclaimer.stamp}}</view>
+    <text class="disclaimer-kicker">PLEASE READ FIRST</text>
+    <text class="disclaimer-title">{{about.disclaimer.title}}</text>
+    <text class="disclaimer-body">{{about.disclaimer.body}}</text>
+    <view class="disclaimer-tags">
+      <text class="disclaimer-tag" wx:for="{{about.disclaimer.tags}}" wx:key="*this">{{item}}</text>
+    </view>
+    <view class="disclaimer-sign">
+      <view class="disclaimer-sign__line"></view>
+      <text>不是官方，但很认真</text>
+    </view>
+  </view>
+
+  <!-- ===== 数据来源与边界【可替换数据区：data.js → about.source】 ===== -->
+  <view class="section-head">
+    <view class="section-title-wrap">
+      <view class="section-mark"></view>
+      <text class="section-title">数据从哪里来</text>
+    </view>
+    <text class="section-sub">SOURCES &amp; BOUNDARIES</text>
+  </view>
+
+  <view class="source-card card">
+    <view class="source-head">
+      <view class="source-icon">B</view>
+      <view class="source-head__copy">
+        <text class="source-title">{{about.source.title}}</text>
+        <text class="source-tag">来源 · {{about.source.tag}}</text>
+      </view>
+    </view>
+    <text class="source-body">{{about.source.body}}</text>
+    <view class="rule-list">
+      <view class="rule-item" wx:for="{{about.source.rules}}" wx:key="*this">
+        <view class="rule-check">✓</view>
+        <text class="rule-text">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 站长联系方式【可替换数据区：data.js → about.contact】 ===== -->
+  <view class="section-head">
+    <view class="section-title-wrap">
+      <view class="section-mark"></view>
+      <text class="section-title">找站长说说话</text>
+    </view>
+    <text class="section-sub">SAY HELLO</text>
+  </view>
+
+  <view class="contact-card">
+    <view class="contact-glow"></view>
+    <view class="contact-head">
+      <view class="contact-avatar">站</view>
+      <view class="contact-head__copy">
+        <text class="contact-role">{{about.contact.role}}</text>
+        <text class="contact-sub">值班中 · 看到就会回，慢一点也别着急</text>
+      </view>
+    </view>
+
+    <view class="contact-email-row">
+      <view class="email-box">
+        <text class="email-label">站长邮箱</text>
+        <text class="email-value">{{about.contact.email}}</text>
+      </view>
+      <view
+        class="email-copy"
+        bindtap="handleCopyEmail"
+        hover-class="email-copy--hover"
+        aria-role="button"
+        aria-label="复制站长邮箱"
+      >
+        <text>复制邮箱</text>
+        <text class="email-copy__arrow">↗</text>
+      </view>
+    </view>
+
+    <view class="contact-note">
+      <text class="contact-note__mark">✎</text>
+      <text class="contact-note__text">{{about.contact.note}}</text>
+    </view>
+
+    <view class="contact-placeholder" wx:if="{{emailIsPlaceholder}}">
+      <text>占位提示 · 这是示例邮箱，发布前请替换为站长常用邮箱</text>
+    </view>
+  </view>
+
+  <!-- ===== 小窝档案【可替换数据区：data.js → about.credits / updateLog】 ===== -->
+  <view class="section-head">
+    <view class="section-title-wrap">
+      <view class="section-mark"></view>
+      <text class="section-title">小窝档案</text>
+    </view>
+    <text class="section-sub">LITTLE ARCHIVE</text>
+  </view>
+
+  <view class="archive-card card">
+    <view class="credit-row" wx:for="{{about.credits}}" wx:key="label">
+      <text class="credit-label">{{item.label}}</text>
+      <text class="credit-value">{{item.value}}</text>
+    </view>
+    <view class="version-row">
+      <view class="version-pill">{{about.updateLog.version}}</view>
+      <view class="version-copy">
+        <text class="version-date">{{about.updateLog.date}}</text>
+        <text class="version-text">{{about.updateLog.text}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 页尾 ===== -->
+  <view class="about-footer">
+    <text class="about-footer__heart">♡</text>
+    <text class="about-footer__name">{{site.name}} · {{site.slogan}}</text>
+    <text class="about-footer__legal">{{about.footer}}</text>
+  </view>
+
+  <warm-tabbar current="about" />
+</view>

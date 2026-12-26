@@ -1,0 +1,49 @@
+{
+  "bvid": "BV1pbNa63EPF",
+  "aid": 116920166650947,
+  "title": "【直播回放】【お布団巻き】見つけてくれてありがとう。 2026年07月15日01点01分",
+  "pic": "http://i2.hdslb.com/bfs/archive/e99dee7e81d49efb266a0cebcbb1bcf8c0cff997.jpg",
+  "desc": "直播间: https://live.bilibili.com/2136976  稿件直播源\n压制弹幕版本会放分p\n直播录像_卷宝同意了！\nお布団巻き直播间：https://live.bilibili.com/2136976",
+  "pubdate": 1784060343,
+  "ctime": null,
+  "duration": 10776,
+  "cid": "39953239003",
+  "videos": 3,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 2094570193,
+    "name": "直播留档员",
+    "face": "https://i1.hdslb.com/bfs/face/8420cf56316982427b4f6a81f40156865f8780d1.jpg"
+  },
+  "stat": {
+    "view": 174,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 2,
+    "coin": 0,
+    "share": 1,
+    "like": 6
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "39953239003",
+      "part": "P1-唱见电台-07月15日01点02分",
+      "duration": 1331
+    },
+    {
+      "page": 2,
+      "cid": "39954287865",
+      "part": "P2-唱见电台-07月15日01点27分",
+      "duration": 4858
+    },
+    {
+      "page": 3,
+      "cid": "39955071209",
+      "part": "P3-唱见电台-07月15日02点49分",
+      "duration": 4587
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

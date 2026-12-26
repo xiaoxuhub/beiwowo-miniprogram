@@ -1,0 +1,37 @@
+{
+  "bvid": "BV12YM6zhEqJ",
+  "aid": 114677170308164,
+  "title": "ふわふわ",
+  "pic": "http://i0.hdslb.com/bfs/archive/56714569e57a8e5a757b6ba00bbab88c119c935b.png",
+  "desc": "誰又發超低質小視頻..",
+  "pubdate": 1749834958,
+  "ctime": 1749834958,
+  "duration": 121,
+  "cid": "30482040867",
+  "videos": 1,
+  "tname": "",
+  "copyright": 1,
+  "owner": {
+    "mid": 19206492,
+    "name": "お布団巻き",
+    "face": "https://i0.hdslb.com/bfs/face/8e3603dce4caa1dba2aea948c9faf323623175ea.jpg"
+  },
+  "stat": {
+    "view": 1721,
+    "danmaku": 0,
+    "reply": 66,
+    "favorite": 28,
+    "coin": 78,
+    "share": 4,
+    "like": 103
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "30482040867",
+      "part": "ふわふわ",
+      "duration": 121
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

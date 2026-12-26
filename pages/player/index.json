@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "正在播放",
+  "usingComponents": {
+    "warm-tabbar": "/components/warm-tabbar/index"
+  }
+}

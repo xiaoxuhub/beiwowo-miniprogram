@@ -1,0 +1,49 @@
+{
+  "bvid": "BV12Kte65Evh",
+  "aid": 117191907286349,
+  "title": "【直播回放】【お布団巻き】ありがとう 2026年08月31日21点50分",
+  "pic": "http://i2.hdslb.com/bfs/archive/4b4791e3372c15d4753fa46686c2aa66abfc7ffa.jpg",
+  "desc": "直播间: https://live.bilibili.com/2136976  稿件直播源\n压制弹幕版本会放分p\n直播录像_卷宝同意了！\nお布団巻き直播间：https://live.bilibili.com/2136976",
+  "pubdate": 1788206927,
+  "ctime": null,
+  "duration": 21670,
+  "cid": "41471378198",
+  "videos": 3,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 2094570193,
+    "name": "直播留档员",
+    "face": "https://i1.hdslb.com/bfs/face/8420cf56316982427b4f6a81f40156865f8780d1.jpg"
+  },
+  "stat": {
+    "view": 111,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 2,
+    "coin": 1,
+    "share": 0,
+    "like": 3
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "41471378198",
+      "part": "P1-虚拟日常-08月31日21点50分",
+      "duration": 8550
+    },
+    {
+      "page": 2,
+      "cid": "41473802882",
+      "part": "P2-虚拟日常-09月01日00点13分",
+      "duration": 8406
+    },
+    {
+      "page": 3,
+      "cid": "41474852572",
+      "part": "P3-虚拟日常-09月01日02点34分",
+      "duration": 4714
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

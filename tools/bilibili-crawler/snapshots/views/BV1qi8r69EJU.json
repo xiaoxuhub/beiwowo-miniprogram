@@ -1,0 +1,43 @@
+{
+  "bvid": "BV1qi8r69EJU",
+  "aid": 117136609514566,
+  "title": "【录播】【oftmk】20260822-00时52分场-眠いzzZ",
+  "pic": "http://i1.hdslb.com/bfs/archive/43b7d9b0ee69c9372f33802f0170b7c74b70b0b6.jpg",
+  "desc": "live.bilibili.com/2136976",
+  "pubdate": 1787363267,
+  "ctime": null,
+  "duration": 11932,
+  "cid": "41145339423",
+  "videos": 2,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 29182486,
+    "name": "゚゚゚",
+    "face": "https://i1.hdslb.com/bfs/face/7283ff0a3204eef47b6d3d8fa5a7b7fdef3c75cd.webp"
+  },
+  "stat": {
+    "view": 6,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 0,
+    "coin": 0,
+    "share": 0,
+    "like": 3
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "41145339423",
+      "part": "录制-2136976-20260822-005227-046-眠いzzZ",
+      "duration": 9458
+    },
+    {
+      "page": 2,
+      "cid": "41145532534",
+      "part": "录制-2136976-20260822-033026-397-眠いzzZ",
+      "duration": 2474
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

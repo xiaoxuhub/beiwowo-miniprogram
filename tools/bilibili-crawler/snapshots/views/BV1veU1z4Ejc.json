@@ -1,0 +1,55 @@
+{
+  "bvid": "BV1veU1z4Ejc",
+  "aid": 117832125782802,
+  "title": "【お布団巻き】屬於夜晚柔軟的時間。-2026.12.22",
+  "pic": "http://i2.hdslb.com/bfs/archive/fdf227513aeff4d8c3795f3045f47f93770a854e.jpg",
+  "desc": "https://live.bilibili.com/2136976\n主播お布団巻き\n直播录像_征得同意\n直播间：https://live.bilibili.com/2136976",
+  "pubdate": 1797976682,
+  "ctime": null,
+  "duration": 36978,
+  "cid": "44684021734",
+  "videos": 4,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 2094570193,
+    "name": "直播留档员",
+    "face": "https://i1.hdslb.com/bfs/face/8420cf56316982427b4f6a81f40156865f8780d1.jpg"
+  },
+  "stat": {
+    "view": 23,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 1,
+    "coin": 0,
+    "share": 0,
+    "like": 0
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "44684021734",
+      "part": "1_弹幕版_1222_2301屬於夜晚柔軟的時間。",
+      "duration": 10939
+    },
+    {
+      "page": 2,
+      "cid": "44684083358",
+      "part": "2_弹幕版_1223_0204屬於夜晚柔軟的時間。",
+      "duration": 7550
+    },
+    {
+      "page": 3,
+      "cid": "44684017757",
+      "part": "1_纯享版_1222_2301屬於夜晚柔軟的時間。",
+      "duration": 10939
+    },
+    {
+      "page": 4,
+      "cid": "44684085594",
+      "part": "2_纯享版_1223_0204屬於夜晚柔軟的時間。",
+      "duration": 7550
+    }
+  ],
+  "_fetchedAt": 1798101191
+}

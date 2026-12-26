@@ -1,0 +1,135 @@
+<!-- 首页：真实头像照片背景 + UP 主简介卡片 + 最新公告 -->
+<view class="page home-page">
+
+  <!-- ===== 页面背景：布团卷的 B 站真实头像（外链图片，来源见 data.js → profile.avatarUrl） ===== -->
+  <view class="home-avatar-bg" aria-hidden="true">
+    <image class="home-avatar-bg__img" src="{{profile.avatarUrl}}" mode="aspectFill" />
+    <view class="home-avatar-bg__wash"></view>
+  </view>
+
+  <!-- ===== 顶部问候：品牌名、真实头像小卡与“被窝营业中”标签 ===== -->
+  <view class="home-hero">
+    <view class="home-hero__top">
+      <text class="overline">{{site.englishName}}</text>
+      <view class="demo-pill">非官方 · 真实数据</view>
+    </view>
+    <view class="home-hero__main">
+      <view class="home-hero__copy">
+        <view class="hero-title">被窝卷的<text class="hero-title__accent">小窝</text></view>
+        <text class="hero-slogan">{{site.slogan}}</text>
+      </view>
+      <!-- 拍立得式真实头像：与页面背景使用同一张 B 站公开头像 -->
+      <view class="hero-portrait">
+        <view class="hero-portrait__tape"></view>
+        <view class="hero-portrait__frame">
+          <image class="hero-portrait__img" src="{{profile.avatarUrl}}" mode="aspectFill" />
+        </view>
+        <view class="hero-portrait__pill">
+          <view class="hero-portrait__dot"></view>
+          <text>被窝营业中</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== UP 主简介卡片【可替换数据区：data.js → profile】 ===== -->
+  <view class="profile-card card">
+    <view class="profile-top">
+      <!-- 真实头像：来自 B 站公开头像外链，显示时由微信小程序加载 -->
+      <view class="avatar">
+        <image class="avatar__img" src="{{profile.avatarUrl}}" mode="aspectFill" />
+        <view class="avatar__ring"></view>
+        <text class="avatar__tag">{{profile.avatarTag}}</text>
+      </view>
+
+      <view class="profile-identity">
+        <view class="profile-name-row">
+          <text class="profile-name">{{profile.name}}</text>
+          <view class="fan-badge">
+            <view class="fan-badge__dot"></view>
+            <text>粉丝名 · {{profile.fanName}}</text>
+          </view>
+        </view>
+        <text class="profile-role">{{profile.role}}</text>
+        <view class="tag-row">
+          <text class="hashtag" wx:for="{{profile.tags}}" wx:key="*this"># {{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="profile-bio">
+      <text class="profile-bio__quote">“</text>
+      <text class="profile-bio__text">{{profile.intro}}</text>
+    </view>
+
+    <!-- B站主页 / 直播间：真实链接，点击复制到剪贴板 -->
+    <view class="home-link-row">
+      <view
+        class="home-link home-link--primary"
+        bindtap="handleCopyLink"
+        data-url="{{profile.bilibiliUrl}}"
+        hover-class="home-link--hover"
+        aria-role="button"
+        aria-label="复制布团卷的B站主页真实链接"
+      >
+        <view class="home-link__icon">B</view>
+        <text class="home-link__label">{{profile.bilibiliLabel}}</text>
+        <text class="home-link__badge">真实</text>
+        <text class="home-link__arrow">↗</text>
+      </view>
+      <view
+        class="home-link"
+        bindtap="handleCopyLink"
+        data-url="{{profile.liveUrl}}"
+        hover-class="home-link--hover"
+        aria-role="button"
+        aria-label="复制布团卷的直播间真实链接"
+      >
+        <view class="home-link__icon">播</view>
+        <text class="home-link__label">{{profile.liveLabel}}</text>
+        <text class="home-link__badge">真实</text>
+        <text class="home-link__arrow">↗</text>
+      </view>
+    </view>
+
+    <view class="profile-foot">
+      <text class="profile-foot__pen">✎</text>
+      <text>{{profile.linkNote}}</text>
+    </view>
+  </view>
+
+  <!-- ===== 最新公告【可替换数据区：data.js → announcement】 ===== -->
+  <view class="section-head">
+    <view class="section-title-wrap">
+      <view class="section-mark"></view>
+      <text class="section-title">小窝广播</text>
+    </view>
+    <text class="section-sub">LATEST NOTICE</text>
+  </view>
+
+  <view class="notice-card">
+    <view class="notice-tape"></view>
+    <view class="notice-head">
+      <view class="notice-label">
+        <view class="notice-label__dot"></view>
+        <text>最新公告</text>
+      </view>
+      <text class="notice-date">{{announcement.date}}</text>
+    </view>
+    <text class="notice-title">{{announcement.title}}</text>
+    <text class="notice-content">{{announcement.content}}</text>
+    <view class="notice-foot">
+      <text class="notice-foot__hint">{{announcement.footnote}}</text>
+      <text class="notice-foot__sign">— 被窝广播站</text>
+    </view>
+  </view>
+
+  <!-- ===== 温柔收尾 ===== -->
+  <view class="home-ending">
+    <text class="home-ending__line">慢慢来，被窝一直都在。</text>
+    <text class="home-ending__small">今天也要好好吃饭、好好睡觉呀 ♡</text>
+  </view>
+
+  <!-- 自定义底部导航：5 个入口收进同一个暖色组件，切页由 wx.reLaunch 完成 -->
+  <warm-tabbar current="home" />
+</view>

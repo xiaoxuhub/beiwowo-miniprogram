@@ -1,0 +1,37 @@
+{
+  "bvid": "BV1aCND6CEPR",
+  "aid": 116914428844754,
+  "title": "不是因为寂寞才想你「お布団巻き」",
+  "pic": "http://i1.hdslb.com/bfs/archive/eec8ac550626d97b9082b3cc50ab0d796bd30980.jpg",
+  "desc": "お布団巻き\n主页https://space.bilibili.com/19206492\n直播间https://live.bilibili.com/2136976",
+  "pubdate": 1783972832,
+  "ctime": null,
+  "duration": 253,
+  "cid": "39924141619",
+  "videos": 1,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 37888958,
+    "name": "夜听雨0628",
+    "face": "https://i2.hdslb.com/bfs/face/a1adbd112d0723e99cd4a5191e8c5e5b64ccd988.jpg"
+  },
+  "stat": {
+    "view": 98,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 1,
+    "coin": 2,
+    "share": 0,
+    "like": 32
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "39924141619",
+      "part": "不是因为寂寞才想你「お布団巻き」",
+      "duration": 253
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

@@ -1,0 +1,22 @@
+<!-- 自定义底部导航：5 个入口，视觉上像一条软乎乎的小被子搭在屏幕底部 -->
+<view class="tabbar">
+  <view class="tabbar__inner">
+    <view
+      wx:for="{{items}}"
+      wx:key="key"
+      class="tab-item {{current === item.key ? 'is-active' : ''}}"
+      data-key="{{item.key}}"
+      data-url="{{item.url}}"
+      bindtap="handleTap"
+      hover-class="tab-item--hover"
+      hover-stay-time="{{60}}"
+      aria-role="button"
+      aria-label="切换到{{item.label}}"
+    >
+      <view class="tab-icon">
+        <text class="tab-icon__char">{{item.glyph}}</text>
+      </view>
+      <text class="tab-label">{{item.label}}</text>
+    </view>
+  </view>
+</view>

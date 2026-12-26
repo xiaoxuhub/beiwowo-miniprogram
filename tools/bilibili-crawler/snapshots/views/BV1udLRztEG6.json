@@ -1,0 +1,37 @@
+{
+  "bvid": "BV1udLRztEG6",
+  "aid": 114403198376256,
+  "title": "【お布団巻き切片/可爱】麦当劳汉堡~",
+  "pic": "http://i0.hdslb.com/bfs/archive/09a5dbfb4ceeb1255875199f015335a4a9b183f2.jpg",
+  "desc": "录播来源:北辰寂寒\n@お布団巻き 直播间:https://live.bilibili.com/2136976\n@お布団巻き 个人主页:https://space.bilibili.com/19206492?spm_id_from=333.337.0.0\n\n关注お布団巻き喵，关注お布団巻き谢谢喵",
+  "pubdate": 1745654368,
+  "ctime": null,
+  "duration": 56,
+  "cid": "29621945967",
+  "videos": 1,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 646354362,
+    "name": "雨の歌Ame",
+    "face": "https://i0.hdslb.com/bfs/face/555f183bd50e8dba0380db9d2dee9f53ad364202.jpg"
+  },
+  "stat": {
+    "view": 270,
+    "danmaku": 0,
+    "reply": 3,
+    "favorite": 5,
+    "coin": 2,
+    "share": 1,
+    "like": 9
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "29621945967",
+      "part": "studio_video_1745654142799",
+      "duration": 56
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

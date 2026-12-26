@@ -1,0 +1,926 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=375, initial-scale=1, maximum-scale=1">
+<title>投稿视频 · 被窝卷的小窝（本地预览）</title>
+<style>
+
+
+.page-root {
+  background-color: #FAF3E7;
+  color: #51382A;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  font-size: 14px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+view,
+text,
+scroll-view,
+image,
+button {
+  box-sizing: border-box;
+}
+
+image {
+  display: block;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  line-height: inherit;
+}
+
+button::after {
+  border: none;
+}
+
+
+.page {
+  position: relative;
+  min-height: 100vh;
+  padding: 13px 16px 95px;
+  overflow-x: hidden;
+  background-image: radial-gradient(circle at 94% 2%, rgba(247, 213, 167, 0.42), rgba(250, 243, 231, 0) 36%);
+}
+
+
+.card {
+  background-color: #FFFCF6;
+  border: 1px solid #F0E1CD;
+  border-radius: 18px;
+  box-shadow: 0 7px 20px rgba(111, 77, 46, 0.06);
+}
+
+
+.page-head {
+  position: relative;
+  padding: 4px 2px 13px;
+}
+
+.page-head-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.overline {
+  display: block;
+  color: #B08052;
+  font-size: 10px;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.page-title {
+  display: block;
+  margin-top: 5px;
+  color: #4B3324;
+  font-size: 28px;
+  line-height: 1.28;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.page-desc {
+  display: block;
+  margin-top: 6px;
+  color: #896E58;
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+.demo-pill {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 4px 9px;
+  border-radius: 499.5px;
+  background-color: #F7E9D3;
+  border: 1px solid #F0DFC5;
+  color: #98734C;
+  font-size: 10px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.demo-pill::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background-color: #E39A4E;
+}
+
+.demo-strip {
+  display: flex;
+  align-items: flex-start;
+  padding: 8px 11px;
+  border-radius: 11px;
+  background-color: #FFF8EB;
+  border: 1px dashed #EAD5B8;
+  color: #987754;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.demo-strip__mark {
+  flex-shrink: 0;
+  margin-right: 6px;
+  color: #D58E48;
+  font-weight: 700;
+}
+
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 19px 2px 10px;
+}
+
+.section-title-wrap {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.section-mark {
+  flex-shrink: 0;
+  width: 4px;
+  height: 16px;
+  margin-right: 7px;
+  border-radius: 4px;
+  background-color: #E89A4C;
+}
+
+.section-title {
+  display: block;
+  color: #4B3324;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.section-sub {
+  flex-shrink: 0;
+  color: #A28873;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+
+.tone-butter {
+  background-color: #F7E5BB;
+  color: #76572B;
+}
+
+.tone-peach {
+  background-color: #F7D8BE;
+  color: #74492F;
+}
+
+.tone-rose {
+  background-color: #F1D8CF;
+  color: #784B42;
+}
+
+.tone-sage {
+  background-color: #DDE4C8;
+  color: #56603F;
+}
+
+.tone-milk {
+  background-color: #F0E5D3;
+  color: #6B523B;
+}
+
+
+.link-box {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  padding: 6px 9px;
+  border-radius: 9px;
+  background-color: #FAF3E8;
+  border: 1px solid #F2E8D9;
+}
+
+.link-box__arrow {
+  flex-shrink: 0;
+  margin-right: 5px;
+  color: #C58B52;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.link-box__url {
+  flex: 1;
+  min-width: 0;
+  color: #9E8269;
+  font-size: 10.5px;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  height: 32px;
+  padding: 0 13px;
+  border-radius: 499.5px;
+  background-color: #F7E8D5;
+  color: #7A5535;
+  font-size: 11.5px;
+  line-height: 1;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.copy-btn__icon {
+  margin-right: 4px;
+  font-size: 12px;
+}
+
+.copy-btn--solid {
+  background-color: #E89A4C;
+  color: #FFF9EF;
+  box-shadow: 0 4px 10px rgba(213, 137, 61, 0.22);
+}
+
+.copy-btn--ghost {
+  background-color: #FFF9EF;
+  border: 1px solid #EBD8BE;
+  color: #7A5535;
+}
+
+.copy-btn--hover {
+  opacity: 0.86;
+  transform: scale(0.97);
+}
+
+
+.end-note {
+  margin: 21px 4px 0;
+  text-align: center;
+  color: #AA927C;
+  font-size: 10.5px;
+  line-height: 1.9;
+}
+
+.end-note__mark {
+  margin: 0 4px;
+  color: #DCA05D;
+}
+
+
+.soft-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 499.5px;
+  background-color: #F8EBD8;
+  color: #8B6847;
+  font-size: 10.5px;
+  line-height: 1.45;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+
+.videos-page {
+  padding-top: 10px;
+}
+
+
+.filter-scroll {
+  width: 100%;
+  margin-top: 14px;
+  white-space: nowrap;
+}
+
+.filter-scroll ::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.filter-row {
+  display: inline-flex;
+  gap: 7px;
+  padding: 0 2px 4px;
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 10px 0 13px;
+  border-radius: 499.5px;
+  background-color: #FFF9EF;
+  border: 1px solid #EEDCC3;
+  color: #8B6A4D;
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 600;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.filter-chip--hover {
+  opacity: 0.8;
+}
+
+.filter-chip__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 17px;
+  height: 17px;
+  margin-left: 5px;
+  padding: 0 4px;
+  border-radius: 499.5px;
+  background-color: #F5E8D5;
+  color: #A07D59;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 10px;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.filter-chip.is-active {
+  background-color: #E99A4D;
+  border-color: #E99A4D;
+  color: #FFFBF3;
+  box-shadow: 0 4px 9px rgba(209, 133, 58, 0.22);
+}
+
+.filter-chip.is-active .filter-chip__count {
+  background-color: rgba(255, 249, 239, 0.24);
+  color: #FFFBF3;
+}
+
+
+.replay-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.replay-card {
+  padding: 11px;
+  overflow: hidden;
+}
+
+
+.replay-cover {
+  position: relative;
+  width: 100%;
+  height: 165px;
+  overflow: hidden;
+  border-radius: 14px;
+  background-color: #F3DFC9;
+}
+
+.replay-cover__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: #F3DFC9;
+}
+
+.replay-cover--hover {
+  opacity: 0.94;
+}
+
+
+.replay-cover__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 47px;
+  height: 47px;
+  margin-top: -23.5px;
+  margin-left: -23.5px;
+  border-radius: 50%;
+  background-color: rgba(255, 249, 239, 0.92);
+  color: #6B442B;
+  box-shadow: 0 5px 13px rgba(36, 21, 12, 0.28);
+}
+
+.replay-cover__play-icon {
+  margin-left: 3.5px;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.replay-cover__shade {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-image: linear-gradient(180deg, rgba(48, 30, 20, 0.46) 0%, rgba(48, 30, 20, 0.04) 34%, rgba(48, 30, 20, 0) 54%, rgba(48, 30, 20, 0.66) 100%);
+  pointer-events: none;
+}
+
+.replay-cover__top,
+.replay-cover__bottom {
+  position: absolute;
+  right: 10px;
+  left: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.replay-cover__top {
+  top: 9px;
+}
+
+.replay-cover__bottom {
+  bottom: 8px;
+}
+
+.cover-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2.5px 8px;
+  border-radius: 499.5px;
+  background-color: rgba(255, 248, 235, 0.94);
+  color: #80592F;
+  font-size: 10.5px;
+  line-height: 1.5;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 2px 5px rgba(50, 30, 15, 0.12);
+}
+
+.cover-bvid {
+  color: rgba(255, 249, 237, 0.94);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 10px;
+  line-height: 1.5;
+  letter-spacing: 0.5px;
+  text-shadow: 0 1px 3px rgba(36, 21, 12, 0.42);
+}
+
+.cover-author {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: #FFF9EF;
+  font-size: 11px;
+  line-height: 1.5;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px rgba(36, 21, 12, 0.5);
+}
+
+.cover-duration {
+  flex-shrink: 0;
+  padding: 2px 7px;
+  border-radius: 499.5px;
+  background-color: rgba(45, 29, 19, 0.6);
+  color: #FFF9EF;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 10.5px;
+  line-height: 1.5;
+  letter-spacing: 0.25px;
+}
+
+.replay-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 11px;
+}
+
+
+.date-tile {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 59px;
+  height: 72px;
+  overflow: hidden;
+  border-radius: 13px;
+}
+
+.date-tile::after {
+  content: "";
+  position: absolute;
+  right: -11px;
+  bottom: -11px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: rgba(255, 251, 243, 0.35);
+}
+
+.date-tile__md {
+  position: relative;
+  z-index: 1;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: 0.25px;
+}
+
+.date-tile__wd {
+  position: relative;
+  z-index: 1;
+  margin-top: 4px;
+  font-size: 10.5px;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.date-tile__yr {
+  position: relative;
+  z-index: 1;
+  margin-top: 3px;
+  font-size: 8.5px;
+  line-height: 1.2;
+  letter-spacing: 0.5px;
+  opacity: 0.62;
+}
+
+.replay-info {
+  flex: 1;
+  min-width: 0;
+  padding-top: 1px;
+}
+
+.replay-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 7px;
+}
+
+.replay-source {
+  display: inline-flex;
+  align-items: center;
+  color: #9A7652;
+  font-size: 11px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+
+.meta-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1.5px 6.5px;
+  border-radius: 499.5px;
+  background-color: #F8E9D3;
+  color: #A1764B;
+  font-size: 10px;
+  line-height: 1.5;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.replay-title {
+  display: block;
+  margin-top: 5px;
+  color: #503829;
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 800;
+}
+
+.replay-summary {
+  display: block;
+  margin-top: 4px;
+  color: #866C57;
+  font-size: 12px;
+  line-height: 1.68;
+}
+
+.replay-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 11px;
+  padding-top: 9px;
+  border-top: 1px dashed #EDE0CE;
+}
+
+
+.replay-foot .copy-btn {
+  flex: 1;
+  height: 39px;
+  padding: 0 9px;
+  font-size: 12.5px;
+}
+
+.replay-foot .replay-play-btn {
+  flex: 1.12;
+  background-color: #5B3F31;
+  color: #FFF9EF;
+  box-shadow: 0 5px 11px rgba(91, 63, 49, 0.22);
+}
+
+.replay-foot .replay-play-btn .copy-btn__icon {
+  font-size: 10.5px;
+}
+
+.replay-foot .copy-btn--ghost {
+  flex: 0.88;
+}
+
+
+.empty-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 29px 18px 26px;
+  text-align: center;
+}
+
+.empty-card__stamp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 17px;
+  background-color: #F7E5BB;
+  color: #8A6A3E;
+  font-size: 21px;
+  font-weight: 800;
+  transform: rotate(-4deg);
+}
+
+.empty-card__title {
+  display: block;
+  margin-top: 12px;
+  color: #553C2C;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.empty-card__desc {
+  display: block;
+  margin: 5px 0 13px;
+  color: #91755E;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 900;
+  padding: 5px 11px calc(7px + env(safe-area-inset-bottom));
+  background-image: linear-gradient(180deg, rgba(250, 243, 231, 0) 0%, rgba(250, 243, 231, 0.94) 32%, #FAF3E7 100%);
+  pointer-events: none;
+}
+
+.tabbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 53px;
+  padding: 4px 5px;
+  background-color: rgba(255, 252, 246, 0.98);
+  border: 1px solid #EBDAC4;
+  border-radius: 22px;
+  box-shadow: 0 8px 22px rgba(103, 72, 42, 0.14);
+  pointer-events: auto;
+}
+
+.tab-item {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  border-radius: 14px;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.tab-item--hover {
+  opacity: 0.82;
+}
+
+.tab-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 7px;
+  background-color: #F8EFE3;
+  color: #A68B74;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.tab-icon__char {
+  font-size: 11.5px;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.tab-label {
+  margin-top: 2.5px;
+  color: #9B816C;
+  font-size: 10px;
+  line-height: 1.25;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.tab-item.is-active {
+  background-color: #FBF0DF;
+}
+
+.tab-item.is-active .tab-icon {
+  background-color: #E99A4D;
+  color: #FFFBF3;
+  box-shadow: 0 3px 7px rgba(208, 133, 58, 0.25);
+}
+
+.tab-item.is-active .tab-label {
+  color: #5A3F2D;
+  font-weight: 700;
+}
+
+
+/* ===== 本地预览外壳：模拟微信导航栏、状态栏、胶囊与固定底部导航（非小程序源码） ===== */
+html, body { margin: 0; padding: 0; }
+* { box-sizing: border-box; }
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #E7D8C2;
+  font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.preview-stage { width: 375px; height: 844px; }
+.phone {
+  position: relative;
+  width: 375px;
+  height: 844px;
+  overflow: hidden;
+  border-radius: 38px;
+  background: #FAF3E7;
+  box-shadow: 0 26px 70px rgba(74, 50, 31, 0.28);
+}
+.system-top { position: relative; z-index: 6; background: #FAF3E7; }
+.statusbar {
+  height: 30px;
+  padding: 0 18px 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #4B3324;
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+}
+.statusbar__right { display: flex; align-items: center; gap: 5px; }
+.signal { display: flex; align-items: flex-end; gap: 2px; height: 10px; }
+.signal i { display: block; width: 2.5px; background: #4B3324; border-radius: 1px; }
+.signal i:nth-child(1) { height: 4px; }
+.signal i:nth-child(2) { height: 6px; }
+.signal i:nth-child(3) { height: 8px; }
+.signal i:nth-child(4) { height: 10px; }
+.net { font-size: 9px; font-weight: 800; letter-spacing: 0; }
+.battery { position: relative; width: 21px; height: 10px; border: 1.3px solid #4B3324; border-radius: 3px; padding: 1.4px; }
+.battery::after { content: ""; position: absolute; right: -3.2px; top: 2.3px; width: 1.6px; height: 4px; border-radius: 0 1px 1px 0; background: #4B3324; }
+.battery i { display: block; width: 76%; height: 100%; border-radius: 1px; background: #4B3324; }
+.navbar { position: relative; height: 44px; display: flex; align-items: center; justify-content: center; background: #FAF3E7; }
+.nav-title { color: #4B3324; font-size: 17px; line-height: 1; font-weight: 600; letter-spacing: 0.2px; font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+.capsule {
+  position: absolute; right: 7px; top: 6px; width: 87px; height: 31px;
+  display: flex; align-items: center; justify-content: space-evenly;
+  border-radius: 16px; border: 1px solid rgba(100, 72, 46, 0.16);
+  background: rgba(255, 252, 246, 0.58);
+}
+.capsule__dots { display: flex; align-items: center; gap: 3px; }
+.capsule__dots i { width: 4px; height: 4px; border-radius: 50%; background: #4B3324; }
+.capsule__divider { width: 1px; height: 15px; background: rgba(100, 72, 46, 0.18); }
+.capsule__ring { width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid #4B3324; display: flex; align-items: center; justify-content: center; }
+.capsule__ring i { width: 5px; height: 5px; border-radius: 50%; background: #4B3324; }
+.phone-screen {
+  position: absolute; top: 74px; left: 0; right: 0; bottom: 0;
+  overflow-y: auto; overflow-x: hidden;
+  scrollbar-width: none;
+  background: #FAF3E7;
+  color: #51382A;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  font-size: 14px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+.phone-screen::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.phone-screen .page { min-height: 100%; }
+.phone .tabbar { position: absolute; left: 0; right: 0; bottom: 0; }
+.preview-toast {
+  position: absolute; left: 50%; bottom: 92px; z-index: 1000;
+  max-width: 310px; padding: 10px 18px;
+  transform: translateX(-50%);
+  border-radius: 12px;
+  background: rgba(57, 40, 30, 0.92);
+  color: #FFF9EF;
+  font-size: 13px; line-height: 1.5; text-align: center;
+  box-shadow: 0 10px 26px rgba(46, 30, 20, 0.22);
+  white-space: nowrap;
+  font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+}
+/* ===== 预览专用：用真实封面模拟播放器外观，真实小程序里这里是原生 <video> ===== */
+.screen .preview-video {
+  position: absolute; inset: 0; overflow: hidden; border-radius: 26rpx; background: #2B1F18;
+}
+.preview-video > img { display: block; width: 100%; height: 100%; object-fit: contain; opacity: 0.94; }
+.preview-video__scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(30,20,14,0.12) 0%, rgba(30,20,14,0) 45%, rgba(30,20,14,0.78) 100%); }
+.preview-video__play {
+  position: absolute; left: 50%; top: 47%; transform: translate(-50%, -50%);
+  width: 48px; height: 48px; border-radius: 50%; background: rgba(255, 249, 239, 0.92);
+  display: flex; align-items: center; justify-content: center; padding-left: 3px;
+  color: #4B3324; font-size: 19px; box-shadow: 0 6px 21px rgba(0,0,0,.25);
+}
+.preview-video__bar {
+  position: absolute; left: 13px; right: 13px; bottom: 10px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  color: #FFF7EC; font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+}
+.preview-video__time { font-size: 10px; font-variant-numeric: tabular-nums; letter-spacing: .2px; }
+.preview-video__tag { font-size: 9px; padding: 3px 7px; border-radius: 7px; background: rgba(30,20,14,.52); white-space: nowrap; }
+.preview-video__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (max-width: 420px) {
+  html, body { background: #FAF3E7; }
+  body { align-items: flex-start; justify-content: flex-start; }
+  .preview-stage { width: 375px; height: 844px; }
+  .phone { border-radius: 0; box-shadow: none; }
+}
+
+</style>
+</head>
+<body>
+<div class="preview-stage">
+  <div class="phone">
+    <div class="system-top">
+      <div class="statusbar">
+        <span>21:30</span>
+        <span class="statusbar__right">
+          <span class="signal"><i></i><i></i><i></i><i></i></span>
+          <span class="net">5G</span>
+          <span class="battery"><i></i></span>
+        </span>
+      </div>
+      <div class="navbar">
+        <span class="nav-title">投稿视频</span>
+        <div class="capsule" aria-hidden="true">
+          <span class="capsule__dots"><i></i><i></i><i></i></span>
+          <span class="capsule__divider"></span>
+          <span class="capsule__ring"><i></i></span>
+        </div>
+      </div>
+    </div>
+    <main class="phone-screen page-root">
+<div class="page videos-page"><div class="page-head"><div class="page-head-row"><div><span class="overline">VIDEO UPLOADS · 投稿放映室</span><span class="page-title">投稿视频</span></div><div class="demo-pill">真实投稿</div></div><span class="page-desc">把认真做的视频，一条条摆进小窝的放映架。</span></div><div class="demo-strip"><span class="demo-strip__mark">✎</span><span>投稿由仓库爬虫自动发现并抓取 B 站公开视频页面；点封面或「站内播放」直接看，也可以复制链接去 B 站支持原作者。</span></div><div class="filter-scroll"><div class="filter-row"><div class="filter-chip is-active" role="button" aria-label="筛选全部，共100条"><span class="filter-chip__label">全部</span><span class="filter-chip__count">100</span></div><div class="filter-chip " role="button" aria-label="筛选翻唱，共97条"><span class="filter-chip__label">翻唱</span><span class="filter-chip__count">97</span></div><div class="filter-chip " role="button" aria-label="筛选翻唱 MV，共2条"><span class="filter-chip__label">翻唱 MV</span><span class="filter-chip__count">2</span></div><div class="filter-chip " role="button" aria-label="筛选投稿，共1条"><span class="filter-chip__label">投稿</span><span class="filter-chip__count">1</span></div></div></div><div class="section-head"><div class="section-title-wrap"><div class="section-mark"></div><span class="section-title">放映清单</span></div><span class="section-sub">共 100 条 · 站内直接播放</span></div><div class="replay-list"><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：【お布団巻き】未来へ"><img class="replay-cover__img" src="https://i2.hdslb.com/bfs/archive/3b7a18dd79af24956272cbacdcc4541d495283c2.jpg" aria-label="【お布団巻き】未来へ的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV177SszrEy8</span></div><div class="replay-cover__bottom"><span class="cover-author">哇英梨梨</span><span class="cover-duration">05:18</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-peach"><span class="date-tile__md">12.24</span><span class="date-tile__wd">周四</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 哇英梨梨</span></div><span class="replay-title">【お布団巻き】未来へ</span><span class="replay-summary">不知道是不是深夜听歌的原因 每次都很有感触 2026/12/23 お布団巻き的 お布団巻き的</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：【お布団巻き】未来へ"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：【お布団巻き】未来へ"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：【お布団巻き】花束"><img class="replay-cover__img" src="https://i1.hdslb.com/bfs/archive/7e4f49b8318c5ec3dff1aac7cc56b5409a80fd82.jpg" aria-label="【お布団巻き】花束的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1gQkdzPEZP</span></div><div class="replay-cover__bottom"><span class="cover-author">哇英梨梨</span><span class="cover-duration">05:16</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-peach"><span class="date-tile__md">12.08</span><span class="date-tile__wd">周二</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 哇英梨梨</span></div><span class="replay-title">【お布団巻き】花束</span><span class="replay-summary">「哇英梨梨」发布的翻唱投稿，时长 05:16。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：【お布団巻き】花束"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：【お布団巻き】花束"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：「お布団巻き」《猫》 2026.12.7"><img class="replay-cover__img" src="https://i1.hdslb.com/bfs/archive/ffea2f285cf67cb231235539a46f9b81d5519841.jpg" aria-label="「お布団巻き」《猫》 2026.12.7的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1pJk9z7EfZ</span></div><div class="replay-cover__bottom"><span class="cover-author">漓梦い清玥</span><span class="cover-duration">04:00</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-peach"><span class="date-tile__md">12.08</span><span class="date-tile__wd">周二</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 漓梦い清玥</span></div><span class="replay-title">「お布団巻き」《猫》 2026.12.7</span><span class="replay-summary">直播翻唱： 2026.12.7 深夜台 ▶お布団巻き的 ▶お布団巻き的</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：「お布団巻き」《猫》 2026.12.7"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：「お布団巻き」《猫》 2026.12.7"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：【お布団巻き】深夜卷宝妈妈温柔喊你宝贝|宝贝翻唱"><img class="replay-cover__img" src="https://i1.hdslb.com/bfs/archive/68dc0d790b9a145b746b20f9a156259693d4c384.jpg" aria-label="【お布団巻き】深夜卷宝妈妈温柔喊你宝贝|宝贝翻唱的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1cqC3zfEUU</span></div><div class="replay-cover__bottom"><span class="cover-author">久而山流海</span><span class="cover-duration">02:24</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-sage"><span class="date-tile__md">12.07</span><span class="date-tile__wd">周一</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 久而山流海</span></div><span class="replay-title">【お布団巻き】深夜卷宝妈妈温柔喊你宝贝|宝贝翻唱</span><span class="replay-summary">说了一些很降辈分的话 布団缠身萌态满 软声入梦 卷萌时光 可爱小卷的 以及</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：【お布団巻き】深夜卷宝妈妈温柔喊你宝贝|宝贝翻唱"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：【お布団巻き】深夜卷宝妈妈温柔喊你宝贝|宝贝翻唱"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：【お布団巻き】あの夏が飽和する"><img class="replay-cover__img" src="https://i0.hdslb.com/bfs/archive/2d1b7efc7f00edec264cce855ce9a23ff8ec8c91.jpg" aria-label="【お布団巻き】あの夏が飽和する的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1swk1zoEfB</span></div><div class="replay-cover__bottom"><span class="cover-author">哇英梨梨</span><span class="cover-duration">06:01</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-rose"><span class="date-tile__md">12.04</span><span class="date-tile__wd">周五</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 哇英梨梨</span></div><span class="replay-title">【お布団巻き】あの夏が飽和する</span><span class="replay-summary">2026/11/29 当时半夜听到 莫名的感动 心情又很复杂 想到今年发生的很多事情 お布団巻き的 お布団巻き的</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：【お布団巻き】あの夏が飽和する"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：【お布団巻き】あの夏が飽和する"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：【お布団巻き】ソナーレ - TOMOO"><img class="replay-cover__img" src="https://i2.hdslb.com/bfs/archive/bd759bbf143377988d116af1d8736fce03a2a215.jpg" aria-label="【お布団巻き】ソナーレ - TOMOO的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1vHy2zSEgn</span></div><div class="replay-cover__bottom"><span class="cover-author">ほしまちすいせい</span><span class="cover-duration">03:24</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-peach"><span class="date-tile__md">11.26</span><span class="date-tile__wd">周四</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · ほしまちすいせい</span></div><span class="replay-title">【お布団巻き】ソナーレ - TOMOO</span><span class="replay-summary">「ほしまちすいせい」发布的翻唱投稿，时长 03:24。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：【お布団巻き】ソナーレ - TOMOO"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：【お布団巻き】ソナーレ - TOMOO"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：「お布団巻き」 可是 她叫我《宝贝》欸… 2026.11.23"><img class="replay-cover__img" src="https://i0.hdslb.com/bfs/archive/d54b6e400f04b4f214a845972c0bcbfbd8ce9c66.jpg" aria-label="「お布団巻き」 可是 她叫我《宝贝》欸… 2026.11.23的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1bTyRzAEqx</span></div><div class="replay-cover__bottom"><span class="cover-author">漓梦い清玥</span><span class="cover-duration">02:21</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-peach"><span class="date-tile__md">11.24</span><span class="date-tile__wd">周二</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 漓梦い清玥</span></div><span class="replay-title">「お布団巻き」 可是 她叫我《宝贝》欸… 2026.11.23</span><span class="replay-summary">直播翻唱： 2026.11.23 深夜台 ▶お布団巻き的 ▶お布団巻き的</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：「お布団巻き」 可是 她叫我《宝贝》欸… 2026.11.23"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：「お布団巻き」 可是 她叫我《宝贝》欸… 2026.11.23"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：【お布団巻き】《绿色》"><img class="replay-cover__img" src="https://i1.hdslb.com/bfs/archive/0454fd2f81b71a3cb9e6b92711ced435662906ec.jpg" aria-label="【お布団巻き】《绿色》的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1dfsn6SE9n</span></div><div class="replay-cover__bottom"><span class="cover-author">久而山流海</span><span class="cover-duration">04:39</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-rose"><span class="date-tile__md">11.15</span><span class="date-tile__wd">周日</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 久而山流海</span></div><span class="replay-title">【お布団巻き】《绿色》</span><span class="replay-summary">若不是卷突然闯进我生活~ 布団缠身萌态满 软声入梦 卷萌时光 可爱小卷的 以及</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：【お布団巻き】《绿色》"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：【お布団巻き】《绿色》"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：温柔的低声唱了『銀色飛行船』 - お布団巻き"><img class="replay-cover__img" src="https://i1.hdslb.com/bfs/archive/c43f072be9a6c0b227be6e1ae7491f59f55866f3.jpg" aria-label="温柔的低声唱了『銀色飛行船』 - お布団巻き的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1BJxk6SEgJ</span></div><div class="replay-cover__bottom"><span class="cover-author">海蓝时不见神海</span><span class="cover-duration">06:42</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-rose"><span class="date-tile__md">10.31</span><span class="date-tile__wd">周六</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 海蓝时不见神海</span></div><span class="replay-title">温柔的低声唱了『銀色飛行船』 - お布団巻き</span><span class="replay-summary">「海蓝时不见神海」发布的翻唱投稿，时长 06:42。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：温柔的低声唱了『銀色飛行船』 - お布団巻き"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：温柔的低声唱了『銀色飛行船』 - お布団巻き"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：温柔的低声唱了『几分之几』 - お布団巻き"><img class="replay-cover__img" src="https://i2.hdslb.com/bfs/archive/6b953f8995b38ef3e74e632a6426af2e84bd3c04.jpg" aria-label="温柔的低声唱了『几分之几』 - お布団巻き的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV16Lxk6pEiw</span></div><div class="replay-cover__bottom"><span class="cover-author">海蓝时不见神海</span><span class="cover-duration">03:44</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-rose"><span class="date-tile__md">10.31</span><span class="date-tile__wd">周六</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 海蓝时不见神海</span></div><span class="replay-title">温柔的低声唱了『几分之几』 - お布団巻き</span><span class="replay-summary">海蓝时不见神海投稿的低声翻唱，原曲《几分之几》；简介里写着「喜欢请关注お布団巻き」。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：温柔的低声唱了『几分之几』 - お布団巻き"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：温柔的低声唱了『几分之几』 - お布団巻き"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：【Opus5.5 MV】【僕が死のうと思ったのは/曾经我也想过一了百了】“ 只因有像你这样的人存在、我才会对这世界稍有期待” | お布団巻き Cover"><img class="replay-cover__img" src="https://i0.hdslb.com/bfs/archive/48a3e819291605de3db7bd93d6a59ac1027d5c5e.jpg" aria-label="【Opus5.5 MV】【僕が死のうと思ったのは/曾经我也想过一了百了】“ 只因有像你这样的人存在、我才会对这世界稍有期待” | お布団巻き Cover的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱 MV</span><span class="cover-bvid">BV1pRno6sE6m</span></div><div class="replay-cover__bottom"><span class="cover-author">夕涼見三</span><span class="cover-duration">06:23</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-butter"><span class="date-tile__md">10.26</span><span class="date-tile__wd">周一</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夕涼見三</span></div><span class="replay-title">【Opus5.5 MV】【僕が死のうと思ったのは/曾经我也想过一了百了】“ 只因有像你这样的人存在、我才会对这世界稍有期待” | お布団巻き Cover</span><span class="replay-summary">「夕涼見三」发布的翻唱投稿，时长 06:23。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：【Opus5.5 MV】【僕が死のうと思ったのは/曾经我也想过一了百了】“ 只因有像你这样的人存在、我才会对这世界稍有期待” | お布団巻き Cover"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：【Opus5.5 MV】【僕が死のうと思ったのは/曾经我也想过一了百了】“ 只因有像你这样的人存在、我才会对这世界稍有期待” | お布団巻き Cover"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：【Opus5.5 MV】“因你为我、留下了一枝花”「花人局」| 【お布団巻き】 cover"><img class="replay-cover__img" src="https://i1.hdslb.com/bfs/archive/7de6e5d359b840c9db16877edc7d022bacee260a.jpg" aria-label="【Opus5.5 MV】“因你为我、留下了一枝花”「花人局」| 【お布団巻き】 cover的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱 MV</span><span class="cover-bvid">BV1pknN6rEgv</span></div><div class="replay-cover__bottom"><span class="cover-author">夕涼見三</span><span class="cover-duration">05:32</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-sage"><span class="date-tile__md">10.20</span><span class="date-tile__wd">周二</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夕涼見三</span></div><span class="replay-title">【Opus5.5 MV】“因你为我、留下了一枝花”「花人局」| 【お布団巻き】 cover</span><span class="replay-summary">「夕涼見三」发布的翻唱投稿，时长 05:32。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：【Opus5.5 MV】“因你为我、留下了一枝花”「花人局」| 【お布団巻き】 cover"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：【Opus5.5 MV】“因你为我、留下了一枝花”「花人局」| 【お布団巻き】 cover"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：【お布団巻き】肾虚萌音卷妈妈的超甜翻唱《这么可爱真是抱歉》"><img class="replay-cover__img" src="https://i2.hdslb.com/bfs/archive/2f5997681ff405bb5dc91f3294a61017e1a938dd.jpg" aria-label="【お布団巻き】肾虚萌音卷妈妈的超甜翻唱《这么可爱真是抱歉》的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1nKnA6bEPB</span></div><div class="replay-cover__bottom"><span class="cover-author">久而山流海</span><span class="cover-duration">04:15</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-peach"><span class="date-tile__md">10.20</span><span class="date-tile__wd">周二</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 久而山流海</span></div><span class="replay-title">【お布団巻き】肾虚萌音卷妈妈的超甜翻唱《这么可爱真是抱歉》</span><span class="replay-summary">被萌音卷妈妈萌化了 布団缠身萌态满 软声入梦 卷萌时光 可爱小卷的 以及</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：【お布団巻き】肾虚萌音卷妈妈的超甜翻唱《这么可爱真是抱歉》"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：【お布団巻き】肾虚萌音卷妈妈的超甜翻唱《这么可爱真是抱歉》"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：【お布団巻き】“那种日子，即使是叹息也一直持续着”|《小夜子》翻唱"><img class="replay-cover__img" src="https://i2.hdslb.com/bfs/archive/ad6a503ef5a463e5a2871dd64af7febf8a78e983.jpg" aria-label="【お布団巻き】“那种日子，即使是叹息也一直持续着”|《小夜子》翻唱的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1MpnG6BEra</span></div><div class="replay-cover__bottom"><span class="cover-author">夕涼見三</span><span class="cover-duration">04:23</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-butter"><span class="date-tile__md">10.18</span><span class="date-tile__wd">周日</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夕涼見三</span></div><span class="replay-title">【お布団巻き】“那种日子，即使是叹息也一直持续着”|《小夜子》翻唱</span><span class="replay-summary">「夕涼見三」发布的翻唱投稿，时长 04:23。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：【お布団巻き】“那种日子，即使是叹息也一直持续着”|《小夜子》翻唱"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：【お布団巻き】“那种日子，即使是叹息也一直持续着”|《小夜子》翻唱"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：【お布団巻き】ゆうべは俺が悪かった"><img class="replay-cover__img" src="https://i2.hdslb.com/bfs/archive/b4eb6db258b05913e366060318f3159039f102f4.jpg" aria-label="【お布団巻き】ゆうべは俺が悪かった的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1K7p86XEQe</span></div><div class="replay-cover__bottom"><span class="cover-author">unyako</span><span class="cover-duration">03:12</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-peach"><span class="date-tile__md">10.10</span><span class="date-tile__wd">周六</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · unyako</span></div><span class="replay-title">【お布団巻き】ゆうべは俺が悪かった</span><span class="replay-summary">很不得劲的一天听到卷宝的歌声逐渐平静下来 非常好深夜治愈卷 喜欢请关注お布団巻き</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：【お布団巻き】ゆうべは俺が悪かった"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：【お布団巻き】ゆうべは俺が悪かった"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：アヤノの幸福理论"><img class="replay-cover__img" src="https://i1.hdslb.com/bfs/archive/1626ec6d7f659a5938d2399a8b5fbea92035d75b.jpg" aria-label="アヤノの幸福理论的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV13Va56kEHs</span></div><div class="replay-cover__bottom"><span class="cover-author">幽默肥绒</span><span class="cover-duration">05:30</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-peach"><span class="date-tile__md">09.28</span><span class="date-tile__wd">周一</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 幽默肥绒</span></div><span class="replay-title">アヤノの幸福理论</span><span class="replay-summary">「幽默肥绒」发布的翻唱投稿，时长 05:30。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：アヤノの幸福理论"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：アヤノの幸福理论"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：サマータイムレコード"><img class="replay-cover__img" src="https://i1.hdslb.com/bfs/archive/6ccd87228c77307503c58cdcff671592a5ad647a.jpg" aria-label="サマータイムレコード的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1gVa56kEr4</span></div><div class="replay-cover__bottom"><span class="cover-author">幽默肥绒</span><span class="cover-duration">06:14</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-rose"><span class="date-tile__md">09.28</span><span class="date-tile__wd">周一</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 幽默肥绒</span></div><span class="replay-title">サマータイムレコード</span><span class="replay-summary">「幽默肥绒」发布的翻唱投稿，时长 06:14。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：サマータイムレコード"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：サマータイムレコード"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：【お布団巻き】因为一直自我麻痹，才会相信一抹微光|ソラゴト（虚言）"><img class="replay-cover__img" src="https://i2.hdslb.com/bfs/archive/90e36c5563d94cabd29ab4552e0827f5c0ef01b1.jpg" aria-label="【お布団巻き】因为一直自我麻痹，才会相信一抹微光|ソラゴト（虚言）的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1zraq6QEev</span></div><div class="replay-cover__bottom"><span class="cover-author">久而山流海</span><span class="cover-duration">03:25</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-peach"><span class="date-tile__md">09.28</span><span class="date-tile__wd">周一</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 久而山流海</span></div><span class="replay-title">【お布団巻き】因为一直自我麻痹，才会相信一抹微光|ソラゴト（虚言）</span><span class="replay-summary">很难不听哭了TT 布団缠身萌态满 软声入梦 卷萌时光 可爱小卷的 以及</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：【お布団巻き】因为一直自我麻痹，才会相信一抹微光|ソラゴト（虚言）"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：【お布団巻き】因为一直自我麻痹，才会相信一抹微光|ソラゴト（虚言）"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：【お布団巻き】𓆟︎︎▸😴夜长梦多🌙，⌈你就不要想起我⌋◂𓆟︎︎🕸️"><img class="replay-cover__img" src="https://i1.hdslb.com/bfs/archive/3389df15aa9c731a4a4f33244005b1bd9a7ca058.jpg" aria-label="【お布団巻き】𓆟︎︎▸😴夜长梦多🌙，⌈你就不要想起我⌋◂𓆟︎︎🕸️的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV14WeS6zE6D</span></div><div class="replay-cover__bottom"><span class="cover-author">久而山流海</span><span class="cover-duration">04:15</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-peach"><span class="date-tile__md">09.19</span><span class="date-tile__wd">周六</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 久而山流海</span></div><span class="replay-title">【お布団巻き】𓆟︎︎▸😴夜长梦多🌙，⌈你就不要想起我⌋◂𓆟︎︎🕸️</span><span class="replay-summary">隐藏歌单+1 完全听哭了；； 布団缠身萌态满 软声入梦 卷萌时光 可爱小卷的 以及</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：【お布団巻き】𓆟︎︎▸😴夜长梦多🌙，⌈你就不要想起我⌋◂𓆟︎︎🕸️"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：【お布団巻き】𓆟︎︎▸😴夜长梦多🌙，⌈你就不要想起我⌋◂𓆟︎︎🕸️"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：【お布団巻き】260913《天狼星的心脏》"><img class="replay-cover__img" src="https://i2.hdslb.com/bfs/archive/c1659dd4628f48a65544b0412187e36e8c9c97d0.jpg" aria-label="【お布団巻き】260913《天狼星的心脏》的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1C6Yi64Ewz</span></div><div class="replay-cover__bottom"><span class="cover-author">失眠小狗Suki</span><span class="cover-duration">04:52</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-peach"><span class="date-tile__md">09.13</span><span class="date-tile__wd">周日</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 失眠小狗Suki</span></div><span class="replay-title">【お布団巻き】260913《天狼星的心脏》</span><span class="replay-summary">「失眠小狗Suki」发布的翻唱投稿，时长 04:52。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：【お布団巻き】260913《天狼星的心脏》"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：【お布団巻き】260913《天狼星的心脏》"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：【お布団巻き】birthday"><img class="replay-cover__img" src="https://i2.hdslb.com/bfs/archive/503c9ac2e91f4977e5b62f84ced17f093f48ec6a.jpg" aria-label="【お布団巻き】birthday的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1XTY86RECr</span></div><div class="replay-cover__bottom"><span class="cover-author">unyako</span><span class="cover-duration">05:30</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-rose"><span class="date-tile__md">09.10</span><span class="date-tile__wd">周四</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · unyako</span></div><span class="replay-title">【お布団巻き】birthday</span><span class="replay-summary">birthday for me 对我意义很深的一首歌切 非常好深夜治愈卷 喜欢请关注お布団巻き</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：【お布団巻き】birthday"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：【お布団巻き】birthday"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：【お布団巻き】8月31日"><img class="replay-cover__img" src="https://i2.hdslb.com/bfs/archive/503c9ac2e91f4977e5b62f84ced17f093f48ec6a.jpg" aria-label="【お布団巻き】8月31日的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1XTY86REZe</span></div><div class="replay-cover__bottom"><span class="cover-author">unyako</span><span class="cover-duration">03:18</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-sage"><span class="date-tile__md">09.10</span><span class="date-tile__wd">周四</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · unyako</span></div><span class="replay-title">【お布団巻き】8月31日</span><span class="replay-summary">卷宝生日当天唱的很有意义的一版！ 非常好深夜治愈卷 喜欢请关注お布団巻き</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：【お布団巻き】8月31日"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：【お布団巻き】8月31日"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：【お布団巻き】🌠牵了手就算约定，但 |亲爱的，那不是爱情|✨💫"><img class="replay-cover__img" src="https://i1.hdslb.com/bfs/archive/43b603ab08fc3ea31fbaf43454b5cae1487f6a0c.jpg" aria-label="【お布団巻き】🌠牵了手就算约定，但 |亲爱的，那不是爱情|✨💫的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1Sxbu67E4L</span></div><div class="replay-cover__bottom"><span class="cover-author">久而山流海</span><span class="cover-duration">04:16</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-peach"><span class="date-tile__md">09.08</span><span class="date-tile__wd">周二</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 久而山流海</span></div><span class="replay-title">【お布団巻き】🌠牵了手就算约定，但 |亲爱的，那不是爱情|✨💫</span><span class="replay-summary">隐藏歌单；；听得泪汪汪的 布団缠身萌态满 软声入梦 卷萌时光 可爱小卷的 以及</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：【お布団巻き】🌠牵了手就算约定，但 |亲爱的，那不是爱情|✨💫"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：【お布団巻き】🌠牵了手就算约定，但 |亲爱的，那不是爱情|✨💫"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：恋音と雨空「お布団巻き」"><img class="replay-cover__img" src="https://i0.hdslb.com/bfs/archive/a50ca59ab22009b400cc0e87007a5e11aa456ca5.jpg" aria-label="恋音と雨空「お布団巻き」的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1prtx6EEN8</span></div><div class="replay-cover__bottom"><span class="cover-author">夜听雨0628</span><span class="cover-duration">05:14</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-sage"><span class="date-tile__md">08.31</span><span class="date-tile__wd">周一</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夜听雨0628</span></div><span class="replay-title">恋音と雨空「お布団巻き」</span><span class="replay-summary">「夜听雨0628」发布的翻唱投稿，时长 05:14。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：恋音と雨空「お布団巻き」"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：恋音と雨空「お布団巻き」"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：優しい恋人「お布団巻き」"><img class="replay-cover__img" src="https://i0.hdslb.com/bfs/archive/4c625a4b1bd6e86bf401df830b4fbd1df642b727.jpg" aria-label="優しい恋人「お布団巻き」的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1Crtx6EE3b</span></div><div class="replay-cover__bottom"><span class="cover-author">夜听雨0628</span><span class="cover-duration">05:37</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-rose"><span class="date-tile__md">08.31</span><span class="date-tile__wd">周一</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夜听雨0628</span></div><span class="replay-title">優しい恋人「お布団巻き」</span><span class="replay-summary">「夜听雨0628」发布的翻唱投稿，时长 05:37。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：優しい恋人「お布団巻き」"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：優しい恋人「お布団巻き」"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：約束「お布団巻き」"><img class="replay-cover__img" src="https://i2.hdslb.com/bfs/archive/e633e66321f602aff7b5205bb1d26ea0a1696350.jpg" aria-label="約束「お布団巻き」的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1Artx6EEuu</span></div><div class="replay-cover__bottom"><span class="cover-author">夜听雨0628</span><span class="cover-duration">04:48</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-rose"><span class="date-tile__md">08.31</span><span class="date-tile__wd">周一</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夜听雨0628</span></div><span class="replay-title">約束「お布団巻き」</span><span class="replay-summary">「夜听雨0628」发布的翻唱投稿，时长 04:48。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：約束「お布団巻き」"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：約束「お布団巻き」"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：向日葵「お布団巻き」"><img class="replay-cover__img" src="https://i2.hdslb.com/bfs/archive/387c2707b47a32057f2d7041b62138d769958c01.jpg" aria-label="向日葵「お布団巻き」的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1prtx6EELV</span></div><div class="replay-cover__bottom"><span class="cover-author">夜听雨0628</span><span class="cover-duration">03:59</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-rose"><span class="date-tile__md">08.31</span><span class="date-tile__wd">周一</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夜听雨0628</span></div><span class="replay-title">向日葵「お布団巻き」</span><span class="replay-summary">「夜听雨0628」发布的翻唱投稿，时长 03:59。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：向日葵「お布団巻き」"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：向日葵「お布団巻き」"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：サリシノハラ（离去之原）「お布団巻き」"><img class="replay-cover__img" src="https://i1.hdslb.com/bfs/archive/d6ac0ddfc856c08a86540cf5e74c2ea695ccf1f3.jpg" aria-label="サリシノハラ（离去之原）「お布団巻き」的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1Crtx6EEKn</span></div><div class="replay-cover__bottom"><span class="cover-author">夜听雨0628</span><span class="cover-duration">04:25</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-butter"><span class="date-tile__md">08.31</span><span class="date-tile__wd">周一</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夜听雨0628</span></div><span class="replay-title">サリシノハラ（离去之原）「お布団巻き」</span><span class="replay-summary">「夜听雨0628」发布的翻唱投稿，时长 04:25。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：サリシノハラ（离去之原）「お布団巻き」"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：サリシノハラ（离去之原）「お布団巻き」"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：君が好きです「お布団巻き」"><img class="replay-cover__img" src="https://i0.hdslb.com/bfs/archive/a1209a0c3db154652e17e6ba9c450070157120df.jpg" aria-label="君が好きです「お布団巻き」的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1wrtx6EEpL</span></div><div class="replay-cover__bottom"><span class="cover-author">夜听雨0628</span><span class="cover-duration">03:08</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-rose"><span class="date-tile__md">08.31</span><span class="date-tile__wd">周一</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夜听雨0628</span></div><span class="replay-title">君が好きです「お布団巻き」</span><span class="replay-summary">「夜听雨0628」发布的翻唱投稿，时长 03:08。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：君が好きです「お布団巻き」"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：君が好きです「お布団巻き」"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：致最重要之人的一份禮物."><img class="replay-cover__img" src="https://i1.hdslb.com/bfs/archive/bf97a5b95847bb4603791dec86304dcfa0e70a1f.jpg" aria-label="致最重要之人的一份禮物.的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1rr8S6pE7H</span></div><div class="replay-cover__bottom"><span class="cover-author">花束をあげたい</span><span class="cover-duration">03:37</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-butter"><span class="date-tile__md">08.31</span><span class="date-tile__wd">周一</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 花束をあげたい</span></div><span class="replay-title">致最重要之人的一份禮物.</span><span class="replay-summary">原詞、曲：DATEKEN covervocal：花束をあげたい Mix： 剪輯： Art by： 出演： 誕生日おめでとう、お布団巻き。一番大切な友達</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：致最重要之人的一份禮物."><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：致最重要之人的一份禮物."><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：【お布団巻き】“你给的爱要丢向何处才好？”《天之弱》"><img class="replay-cover__img" src="https://i2.hdslb.com/bfs/archive/f324e7d30d0c500d638dc9ae47f15116c32a7424.jpg" aria-label="【お布団巻き】“你给的爱要丢向何处才好？”《天之弱》的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1ny4k64EdX</span></div><div class="replay-cover__bottom"><span class="cover-author">久而山流海</span><span class="cover-duration">04:26</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-rose"><span class="date-tile__md">08.29</span><span class="date-tile__wd">周六</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 久而山流海</span></div><span class="replay-title">【お布団巻き】“你给的爱要丢向何处才好？”《天之弱》</span><span class="replay-summary">天性の弱虫さ 布団缠身萌态满 软声入梦 卷萌时光 可爱小卷的 以及</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：【お布団巻き】“你给的爱要丢向何处才好？”《天之弱》"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：【お布団巻き】“你给的爱要丢向何处才好？”《天之弱》"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：天ノ弱（天之弱）「お布団巻き」"><img class="replay-cover__img" src="https://i2.hdslb.com/bfs/archive/cdcebcec7738d9d7050e0a44f671a036ff7cd63f.jpg" aria-label="天ノ弱（天之弱）「お布団巻き」的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1Hh8R6vEZP</span></div><div class="replay-cover__bottom"><span class="cover-author">夜听雨0628</span><span class="cover-duration">04:29</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-rose"><span class="date-tile__md">08.27</span><span class="date-tile__wd">周四</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夜听雨0628</span></div><span class="replay-title">天ノ弱（天之弱）「お布団巻き」</span><span class="replay-summary">「夜听雨0628」发布的翻唱投稿，时长 04:29。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：天ノ弱（天之弱）「お布団巻き」"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：天ノ弱（天之弱）「お布団巻き」"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：me me she「お布団巻き」"><img class="replay-cover__img" src="https://i0.hdslb.com/bfs/archive/1695c74d47bb67dee7cc93931b7f9b9fbdf61c72.jpg" aria-label="me me she「お布団巻き」的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1ph8R6iEEQ</span></div><div class="replay-cover__bottom"><span class="cover-author">夜听雨0628</span><span class="cover-duration">04:41</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-rose"><span class="date-tile__md">08.27</span><span class="date-tile__wd">周四</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夜听雨0628</span></div><span class="replay-title">me me she「お布団巻き」</span><span class="replay-summary">「夜听雨0628」发布的翻唱投稿，时长 04:41。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：me me she「お布団巻き」"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：me me she「お布団巻き」"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：打上花火「お布団巻き」"><img class="replay-cover__img" src="https://i0.hdslb.com/bfs/archive/1d215aece32cc928b8c737786f0a37a3d6ccb303.jpg" aria-label="打上花火「お布団巻き」的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1Hh8R6vEQC</span></div><div class="replay-cover__bottom"><span class="cover-author">夜听雨0628</span><span class="cover-duration">04:44</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-butter"><span class="date-tile__md">08.26</span><span class="date-tile__wd">周三</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夜听雨0628</span></div><span class="replay-title">打上花火「お布団巻き」</span><span class="replay-summary">「夜听雨0628」发布的翻唱投稿，时长 04:44。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：打上花火「お布団巻き」"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：打上花火「お布団巻き」"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：バイ・マイ・サイド (在我身边 By My Side)「お布団巻き」"><img class="replay-cover__img" src="https://i0.hdslb.com/bfs/archive/9280a3d3616e79b4298d4e7ac378557ad21c646e.jpg" aria-label="バイ・マイ・サイド (在我身边 By My Side)「お布団巻き」的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1Hh8R6vEJZ</span></div><div class="replay-cover__bottom"><span class="cover-author">夜听雨0628</span><span class="cover-duration">04:43</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-butter"><span class="date-tile__md">08.26</span><span class="date-tile__wd">周三</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夜听雨0628</span></div><span class="replay-title">バイ・マイ・サイド (在我身边 By My Side)「お布団巻き」</span><span class="replay-summary">「夜听雨0628」发布的翻唱投稿，时长 04:43。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：バイ・マイ・サイド (在我身边 By My Side)「お布団巻き」"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：バイ・マイ・サイド (在我身边 By My Side)「お布団巻き」"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：晚餐歌「お布団巻き」"><img class="replay-cover__img" src="https://i0.hdslb.com/bfs/archive/8f7f316c0fc3660fbd5665ffae133363d065ab85.jpg" aria-label="晚餐歌「お布団巻き」的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1Hh8R6vEZA</span></div><div class="replay-cover__bottom"><span class="cover-author">夜听雨0628</span><span class="cover-duration">03:35</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-butter"><span class="date-tile__md">08.26</span><span class="date-tile__wd">周三</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夜听雨0628</span></div><span class="replay-title">晚餐歌「お布団巻き」</span><span class="replay-summary">「夜听雨0628」发布的翻唱投稿，时长 03:35。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：晚餐歌「お布団巻き」"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：晚餐歌「お布団巻き」"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：夏が終わったら（当夏天结束时）「お布団巻き」"><img class="replay-cover__img" src="https://i1.hdslb.com/bfs/archive/a86def8f38ef545b5f8a8685af34cb740adc17a4.jpg" aria-label="夏が終わったら（当夏天结束时）「お布団巻き」的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1Hh8R6vEni</span></div><div class="replay-cover__bottom"><span class="cover-author">夜听雨0628</span><span class="cover-duration">04:00</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-peach"><span class="date-tile__md">08.26</span><span class="date-tile__wd">周三</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夜听雨0628</span></div><span class="replay-title">夏が終わったら（当夏天结束时）「お布団巻き」</span><span class="replay-summary">「夜听雨0628」发布的翻唱投稿，时长 04:00。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：夏が終わったら（当夏天结束时）「お布団巻き」"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：夏が終わったら（当夏天结束时）「お布団巻き」"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：花に亡霊 (花上亡灵)「お布団巻き」"><img class="replay-cover__img" src="https://i2.hdslb.com/bfs/archive/00476d378858cd8b1d00a52ddf13e166a31d93bc.jpg" aria-label="花に亡霊 (花上亡灵)「お布団巻き」的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1wh8R6iEP8</span></div><div class="replay-cover__bottom"><span class="cover-author">夜听雨0628</span><span class="cover-duration">04:06</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-sage"><span class="date-tile__md">08.26</span><span class="date-tile__wd">周三</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夜听雨0628</span></div><span class="replay-title">花に亡霊 (花上亡灵)「お布団巻き」</span><span class="replay-summary">「夜听雨0628」发布的翻唱投稿，时长 04:06。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：花に亡霊 (花上亡灵)「お布団巻き」"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：花に亡霊 (花上亡灵)「お布団巻き」"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：GALLOWS BELL「お布団巻き」"><img class="replay-cover__img" src="https://i0.hdslb.com/bfs/archive/8d805d6a695f8387a05dc4671e852bf0004ad409.jpg" aria-label="GALLOWS BELL「お布団巻き」的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1Hh8R6vEQf</span></div><div class="replay-cover__bottom"><span class="cover-author">夜听雨0628</span><span class="cover-duration">03:46</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-sage"><span class="date-tile__md">08.26</span><span class="date-tile__wd">周三</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夜听雨0628</span></div><span class="replay-title">GALLOWS BELL「お布団巻き」</span><span class="replay-summary">「夜听雨0628」发布的翻唱投稿，时长 03:46。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：GALLOWS BELL「お布団巻き」"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：GALLOWS BELL「お布団巻き」"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：ここにいなくていいよ。"><img class="replay-cover__img" src="https://i2.hdslb.com/bfs/archive/ebb9d68a8499b7ad45dca545533e1b9ae1259805.png" aria-label="ここにいなくていいよ。的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1PH8a6VE6M</span></div><div class="replay-cover__bottom"><span class="cover-author">お布団巻き</span><span class="cover-duration">03:58</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-sage"><span class="date-tile__md">08.24</span><span class="date-tile__wd">周一</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · お布団巻き</span></div><span class="replay-title">ここにいなくていいよ。</span><span class="replay-summary">「お布団巻き」发布的翻唱投稿，时长 03:58。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：ここにいなくていいよ。"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：ここにいなくていいよ。"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：サリシノハラ（离去之原）「お布団巻き」"><img class="replay-cover__img" src="https://i0.hdslb.com/bfs/archive/ef88220c84c57be0c6ce89f6d055f6798a11b0e3.jpg" aria-label="サリシノハラ（离去之原）「お布団巻き」的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV12tbr6KEdP</span></div><div class="replay-cover__bottom"><span class="cover-author">夜听雨0628</span><span class="cover-duration">04:27</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-peach"><span class="date-tile__md">08.18</span><span class="date-tile__wd">周二</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夜听雨0628</span></div><span class="replay-title">サリシノハラ（离去之原）「お布団巻き」</span><span class="replay-summary">「夜听雨0628」发布的翻唱投稿，时长 04:27。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：サリシノハラ（离去之原）「お布団巻き」"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：サリシノハラ（离去之原）「お布団巻き」"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：香水「お布団巻き」"><img class="replay-cover__img" src="https://i2.hdslb.com/bfs/archive/f150d314e92d809b55e2a9afe03c7fa1fd016f26.jpg" aria-label="香水「お布団巻き」的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1Ttbr6TECZ</span></div><div class="replay-cover__bottom"><span class="cover-author">夜听雨0628</span><span class="cover-duration">04:12</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-peach"><span class="date-tile__md">08.18</span><span class="date-tile__wd">周二</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夜听雨0628</span></div><span class="replay-title">香水「お布団巻き」</span><span class="replay-summary">「夜听雨0628」发布的翻唱投稿，时长 04:12。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：香水「お布団巻き」"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：香水「お布団巻き」"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：花と記憶（花与记忆）「お布団巻き」"><img class="replay-cover__img" src="https://i0.hdslb.com/bfs/archive/287f3f866083b601335484d7ccc8fe6bcd8d6296.jpg" aria-label="花と記憶（花与记忆）「お布団巻き」的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1Ttbr6TEE5</span></div><div class="replay-cover__bottom"><span class="cover-author">夜听雨0628</span><span class="cover-duration">05:30</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-peach"><span class="date-tile__md">08.18</span><span class="date-tile__wd">周二</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夜听雨0628</span></div><span class="replay-title">花と記憶（花与记忆）「お布団巻き」</span><span class="replay-summary">「夜听雨0628」发布的翻唱投稿，时长 05:30。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：花と記憶（花与记忆）「お布団巻き」"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：花と記憶（花与记忆）「お布団巻き」"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：夏が終わったら（夏日结束之后）「お布団巻き」"><img class="replay-cover__img" src="https://i1.hdslb.com/bfs/archive/131a49c9ec6f7126bd83f74e2004cc9aeed31941.jpg" aria-label="夏が終わったら（夏日结束之后）「お布団巻き」的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1mtbr6KEsw</span></div><div class="replay-cover__bottom"><span class="cover-author">夜听雨0628</span><span class="cover-duration">03:59</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-sage"><span class="date-tile__md">08.18</span><span class="date-tile__wd">周二</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夜听雨0628</span></div><span class="replay-title">夏が終わったら（夏日结束之后）「お布団巻き」</span><span class="replay-summary">「夜听雨0628」发布的翻唱投稿，时长 03:59。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：夏が終わったら（夏日结束之后）「お布団巻き」"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：夏が終わったら（夏日结束之后）「お布団巻き」"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：バイ・マイ・サイド (在我身边 By My Side)「お布団巻き」"><img class="replay-cover__img" src="https://i2.hdslb.com/bfs/archive/bae14355f695e37999ac4b992fb4284a67025638.jpg" aria-label="バイ・マイ・サイド (在我身边 By My Side)「お布団巻き」的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1mtbr6NEuc</span></div><div class="replay-cover__bottom"><span class="cover-author">夜听雨0628</span><span class="cover-duration">04:41</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-butter"><span class="date-tile__md">08.18</span><span class="date-tile__wd">周二</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夜听雨0628</span></div><span class="replay-title">バイ・マイ・サイド (在我身边 By My Side)「お布団巻き」</span><span class="replay-summary">「夜听雨0628」发布的翻唱投稿，时长 04:41。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：バイ・マイ・サイド (在我身边 By My Side)「お布団巻き」"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：バイ・マイ・サイド (在我身边 By My Side)「お布団巻き」"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：Alice「お布団巻き」"><img class="replay-cover__img" src="https://i2.hdslb.com/bfs/archive/32cd0ea4952c734727528b506e74e8d3726b5aa0.jpg" aria-label="Alice「お布団巻き」的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1mtbr6KEiX</span></div><div class="replay-cover__bottom"><span class="cover-author">夜听雨0628</span><span class="cover-duration">03:54</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-sage"><span class="date-tile__md">08.18</span><span class="date-tile__wd">周二</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夜听雨0628</span></div><span class="replay-title">Alice「お布団巻き」</span><span class="replay-summary">「夜听雨0628」发布的翻唱投稿，时长 03:54。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：Alice「お布団巻き」"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：Alice「お布団巻き」"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：99次我爱他「お布団巻き」"><img class="replay-cover__img" src="https://i1.hdslb.com/bfs/archive/b03bd4ff325479a22b8b4b271258faf56d82147b.jpg" aria-label="99次我爱他「お布団巻き」的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1Ttbr6TE2H</span></div><div class="replay-cover__bottom"><span class="cover-author">夜听雨0628</span><span class="cover-duration">03:31</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-rose"><span class="date-tile__md">08.18</span><span class="date-tile__wd">周二</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夜听雨0628</span></div><span class="replay-title">99次我爱他「お布団巻き」</span><span class="replay-summary">「夜听雨0628」发布的翻唱投稿，时长 03:31。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：99次我爱他「お布団巻き」"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：99次我爱他「お布団巻き」"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：銀色飛行船「お布団巻き」"><img class="replay-cover__img" src="https://i0.hdslb.com/bfs/archive/6fae831de500555d42f28b88f5a03ed6cfb5ebdf.jpg" aria-label="銀色飛行船「お布団巻き」的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1bEu467EHC</span></div><div class="replay-cover__bottom"><span class="cover-author">夜听雨0628</span><span class="cover-duration">06:56</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-butter"><span class="date-tile__md">08.07</span><span class="date-tile__wd">周五</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夜听雨0628</span></div><span class="replay-title">銀色飛行船「お布団巻き」</span><span class="replay-summary">「夜听雨0628」发布的翻唱投稿，时长 06:56。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：銀色飛行船「お布団巻き」"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：銀色飛行船「お布団巻き」"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：夏霞「お布団巻き」"><img class="replay-cover__img" src="https://i1.hdslb.com/bfs/archive/962e721d51938fe3e5b442788fa7bfa1783ef25b.jpg" aria-label="夏霞「お布団巻き」的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1SEu467EiZ</span></div><div class="replay-cover__bottom"><span class="cover-author">夜听雨0628</span><span class="cover-duration">03:46</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-butter"><span class="date-tile__md">08.07</span><span class="date-tile__wd">周五</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夜听雨0628</span></div><span class="replay-title">夏霞「お布団巻き」</span><span class="replay-summary">「夜听雨0628」发布的翻唱投稿，时长 03:46。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：夏霞「お布団巻き」"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：夏霞「お布団巻き」"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：春泥棒「お布団巻き」"><img class="replay-cover__img" src="https://i0.hdslb.com/bfs/archive/fefff11279171caa3cef1b6d436fee988a3a92ff.jpg" aria-label="春泥棒「お布団巻き」的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1gEu46EEgt</span></div><div class="replay-cover__bottom"><span class="cover-author">夜听雨0628</span><span class="cover-duration">04:47</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-peach"><span class="date-tile__md">08.07</span><span class="date-tile__wd">周五</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夜听雨0628</span></div><span class="replay-title">春泥棒「お布団巻き」</span><span class="replay-summary">「夜听雨0628」发布的翻唱投稿，时长 04:47。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：春泥棒「お布団巻き」"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：春泥棒「お布団巻き」"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：爆弾魔「お布団巻き」"><img class="replay-cover__img" src="https://i2.hdslb.com/bfs/archive/7924653f4a892378524e243ebe6b3278328854ee.jpg" aria-label="爆弾魔「お布団巻き」的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1bEu467EpK</span></div><div class="replay-cover__bottom"><span class="cover-author">夜听雨0628</span><span class="cover-duration">03:35</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-sage"><span class="date-tile__md">08.07</span><span class="date-tile__wd">周五</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夜听雨0628</span></div><span class="replay-title">爆弾魔「お布団巻き」</span><span class="replay-summary">「夜听雨0628」发布的翻唱投稿，时长 03:35。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：爆弾魔「お布団巻き」"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：爆弾魔「お布団巻き」"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：シリウスの心臓（天狼星的心脏）「お布団巻き」"><img class="replay-cover__img" src="https://i0.hdslb.com/bfs/archive/06e15d326c0effbefcb406761f527db737817c85.jpg" aria-label="シリウスの心臓（天狼星的心脏）「お布団巻き」的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1bEu467EzZ</span></div><div class="replay-cover__bottom"><span class="cover-author">夜听雨0628</span><span class="cover-duration">04:53</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-butter"><span class="date-tile__md">08.07</span><span class="date-tile__wd">周五</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夜听雨0628</span></div><span class="replay-title">シリウスの心臓（天狼星的心脏）「お布団巻き」</span><span class="replay-summary">「夜听雨0628」发布的翻唱投稿，时长 04:53。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：シリウスの心臓（天狼星的心脏）「お布団巻き」"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：シリウスの心臓（天狼星的心脏）「お布団巻き」"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：あたしを彼女にしたいなら（如果想要我做你女朋友的话）「お布団巻き」"><img class="replay-cover__img" src="https://i0.hdslb.com/bfs/archive/c9645fdc9ff3107f9466f48819de72e2bb166513.jpg" aria-label="あたしを彼女にしたいなら（如果想要我做你女朋友的话）「お布団巻き」的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1bEu467Exm</span></div><div class="replay-cover__bottom"><span class="cover-author">夜听雨0628</span><span class="cover-duration">04:03</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-rose"><span class="date-tile__md">08.07</span><span class="date-tile__wd">周五</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夜听雨0628</span></div><span class="replay-title">あたしを彼女にしたいなら（如果想要我做你女朋友的话）「お布団巻き」</span><span class="replay-summary">「夜听雨0628」发布的翻唱投稿，时长 04:03。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：あたしを彼女にしたいなら（如果想要我做你女朋友的话）「お布団巻き」"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：あたしを彼女にしたいなら（如果想要我做你女朋友的话）「お布団巻き」"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：Letter Song「お布団巻き」"><img class="replay-cover__img" src="https://i2.hdslb.com/bfs/archive/4a08407eee45177e07b1eb43e2c9b726e55848b8.jpg" aria-label="Letter Song「お布団巻き」的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1bEu467EWc</span></div><div class="replay-cover__bottom"><span class="cover-author">夜听雨0628</span><span class="cover-duration">05:37</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-sage"><span class="date-tile__md">08.07</span><span class="date-tile__wd">周五</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夜听雨0628</span></div><span class="replay-title">Letter Song「お布団巻き」</span><span class="replay-summary">「夜听雨0628」发布的翻唱投稿，时长 05:37。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：Letter Song「お布団巻き」"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：Letter Song「お布団巻き」"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：Refrain「お布団巻き」"><img class="replay-cover__img" src="https://i1.hdslb.com/bfs/archive/7f93a076de160bd4ced3e05878c2a4f2b8a046c3.jpg" aria-label="Refrain「お布団巻き」的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1SEu467EkJ</span></div><div class="replay-cover__bottom"><span class="cover-author">夜听雨0628</span><span class="cover-duration">04:47</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-butter"><span class="date-tile__md">08.07</span><span class="date-tile__wd">周五</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夜听雨0628</span></div><span class="replay-title">Refrain「お布団巻き」</span><span class="replay-summary">「夜听雨0628」发布的翻唱投稿，时长 04:47。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：Refrain「お布団巻き」"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：Refrain「お布団巻き」"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：【神回】【お布団巻き】【灵琉栖翎】銀色飛行船"><img class="replay-cover__img" src="https://i1.hdslb.com/bfs/archive/09a6efd81b759280bf0b1c8aa762bb6ab3bc1327.jpg" aria-label="【神回】【お布団巻き】【灵琉栖翎】銀色飛行船的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV18D3x6WEq5</span></div><div class="replay-cover__bottom"><span class="cover-author">夕涼見三</span><span class="cover-duration">05:41</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-sage"><span class="date-tile__md">07.30</span><span class="date-tile__wd">周四</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夕涼見三</span></div><span class="replay-title">【神回】【お布団巻き】【灵琉栖翎】銀色飛行船</span><span class="replay-summary">「夕涼見三」发布的翻唱投稿，时长 05:41。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：【神回】【お布団巻き】【灵琉栖翎】銀色飛行船"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：【神回】【お布団巻き】【灵琉栖翎】銀色飛行船"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：兔子先生「お布団巻き」"><img class="replay-cover__img" src="https://i1.hdslb.com/bfs/archive/b404d12ea233db5dc526ec0c3cc599578194bde3.jpg" aria-label="兔子先生「お布団巻き」的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1nB3r6mERF</span></div><div class="replay-cover__bottom"><span class="cover-author">夜听雨0628</span><span class="cover-duration">03:25</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-peach"><span class="date-tile__md">07.29</span><span class="date-tile__wd">周三</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夜听雨0628</span></div><span class="replay-title">兔子先生「お布団巻き」</span><span class="replay-summary">「夜听雨0628」发布的翻唱投稿，时长 03:25。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：兔子先生「お布団巻き」"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：兔子先生「お布団巻き」"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：憂一乗「お布団巻き」"><img class="replay-cover__img" src="https://i0.hdslb.com/bfs/archive/45a569a7d7d72d778266987337ebaae1c74e9771.jpg" aria-label="憂一乗「お布団巻き」的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1nB3r6mEHR</span></div><div class="replay-cover__bottom"><span class="cover-author">夜听雨0628</span><span class="cover-duration">04:25</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-sage"><span class="date-tile__md">07.29</span><span class="date-tile__wd">周三</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夜听雨0628</span></div><span class="replay-title">憂一乗「お布団巻き」</span><span class="replay-summary">「夜听雨0628」发布的翻唱投稿，时长 04:25。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：憂一乗「お布団巻き」"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：憂一乗「お布団巻き」"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：音楽室「お布団巻き」"><img class="replay-cover__img" src="https://i1.hdslb.com/bfs/archive/9c865befe4292cbdaab6426611127fb5f0cb8c61.jpg" aria-label="音楽室「お布団巻き」的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1nB3r6mEHd</span></div><div class="replay-cover__bottom"><span class="cover-author">夜听雨0628</span><span class="cover-duration">04:55</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-rose"><span class="date-tile__md">07.29</span><span class="date-tile__wd">周三</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夜听雨0628</span></div><span class="replay-title">音楽室「お布団巻き」</span><span class="replay-summary">「夜听雨0628」发布的翻唱投稿，时长 04:55。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：音楽室「お布団巻き」"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：音楽室「お布団巻き」"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：普通朋友「お布団巻き」"><img class="replay-cover__img" src="https://i0.hdslb.com/bfs/archive/024d30564e751daf202b3b1ea52577f503c03941.jpg" aria-label="普通朋友「お布団巻き」的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1rB3r6mEb2</span></div><div class="replay-cover__bottom"><span class="cover-author">夜听雨0628</span><span class="cover-duration">04:24</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-butter"><span class="date-tile__md">07.29</span><span class="date-tile__wd">周三</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夜听雨0628</span></div><span class="replay-title">普通朋友「お布団巻き」</span><span class="replay-summary">「夜听雨0628」发布的翻唱投稿，时长 04:24。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：普通朋友「お布団巻き」"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：普通朋友「お布団巻き」"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：金色野原「お布団巻き」"><img class="replay-cover__img" src="https://i2.hdslb.com/bfs/archive/76bbc43c87c60c0f2ca561f3ecf9644b576e2b11.jpg" aria-label="金色野原「お布団巻き」的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1nB3r6UEDC</span></div><div class="replay-cover__bottom"><span class="cover-author">夜听雨0628</span><span class="cover-duration">03:43</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-peach"><span class="date-tile__md">07.29</span><span class="date-tile__wd">周三</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夜听雨0628</span></div><span class="replay-title">金色野原「お布団巻き」</span><span class="replay-summary">「夜听雨0628」发布的翻唱投稿，时长 03:43。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：金色野原「お布団巻き」"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：金色野原「お布団巻き」"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：君はロックを聴かない (不听摇滚的你)「お布団巻き」"><img class="replay-cover__img" src="https://i1.hdslb.com/bfs/archive/8f3f2fb9b08ad396e04b864bc39b6ce2cfae3fdf.jpg" aria-label="君はロックを聴かない (不听摇滚的你)「お布団巻き」的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1HB3r6mENx</span></div><div class="replay-cover__bottom"><span class="cover-author">夜听雨0628</span><span class="cover-duration">04:03</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-peach"><span class="date-tile__md">07.29</span><span class="date-tile__wd">周三</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夜听雨0628</span></div><span class="replay-title">君はロックを聴かない (不听摇滚的你)「お布団巻き」</span><span class="replay-summary">「夜听雨0628」发布的翻唱投稿，时长 04:03。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：君はロックを聴かない (不听摇滚的你)「お布団巻き」"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：君はロックを聴かない (不听摇滚的你)「お布団巻き」"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：不可解「お布団巻き」"><img class="replay-cover__img" src="https://i0.hdslb.com/bfs/archive/b26da659ed5914c7fd0376b3134f27690ecd94ae.jpg" aria-label="不可解「お布団巻き」的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1Z23r6GENS</span></div><div class="replay-cover__bottom"><span class="cover-author">夜听雨0628</span><span class="cover-duration">04:34</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-peach"><span class="date-tile__md">07.29</span><span class="date-tile__wd">周三</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夜听雨0628</span></div><span class="replay-title">不可解「お布団巻き」</span><span class="replay-summary">「夜听雨0628」发布的翻唱投稿，时长 04:34。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：不可解「お布団巻き」"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：不可解「お布団巻き」"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：红豆「お布団巻き」"><img class="replay-cover__img" src="https://i0.hdslb.com/bfs/archive/4a5b043dafb8e83f3e690ffc7038476b1e13093e.jpg" aria-label="红豆「お布団巻き」的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1rB3r6mEB3</span></div><div class="replay-cover__bottom"><span class="cover-author">夜听雨0628</span><span class="cover-duration">04:15</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-butter"><span class="date-tile__md">07.29</span><span class="date-tile__wd">周三</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夜听雨0628</span></div><span class="replay-title">红豆「お布団巻き」</span><span class="replay-summary">「夜听雨0628」发布的翻唱投稿，时长 04:15。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：红豆「お布団巻き」"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：红豆「お布団巻き」"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：匆匆那年「お布団巻き」"><img class="replay-cover__img" src="https://i2.hdslb.com/bfs/archive/684454492275f7e7b04687b8d857df94c9522524.jpg" aria-label="匆匆那年「お布団巻き」的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1rB3r6mEB8</span></div><div class="replay-cover__bottom"><span class="cover-author">夜听雨0628</span><span class="cover-duration">04:11</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-sage"><span class="date-tile__md">07.29</span><span class="date-tile__wd">周三</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夜听雨0628</span></div><span class="replay-title">匆匆那年「お布団巻き」</span><span class="replay-summary">「夜听雨0628」发布的翻唱投稿，时长 04:11。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：匆匆那年「お布団巻き」"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：匆匆那年「お布団巻き」"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：from Y to Y「お布団巻き」"><img class="replay-cover__img" src="https://i2.hdslb.com/bfs/archive/8c7c9f2ba629ae7efe034f2258d45b4584d50ba9.jpg" aria-label="from Y to Y「お布団巻き」的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1B23r6GEcK</span></div><div class="replay-cover__bottom"><span class="cover-author">夜听雨0628</span><span class="cover-duration">05:29</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-rose"><span class="date-tile__md">07.29</span><span class="date-tile__wd">周三</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夜听雨0628</span></div><span class="replay-title">from Y to Y「お布団巻き」</span><span class="replay-summary">「夜听雨0628」发布的翻唱投稿，时长 05:29。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：from Y to Y「お布団巻き」"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：from Y to Y「お布団巻き」"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：たばこ (烟草)「お布団巻き」"><img class="replay-cover__img" src="https://i0.hdslb.com/bfs/archive/80572134b6c13322735367d2ed8c2660efc74307.jpg" aria-label="たばこ (烟草)「お布団巻き」的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1723r6VEXG</span></div><div class="replay-cover__bottom"><span class="cover-author">夜听雨0628</span><span class="cover-duration">06:03</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-rose"><span class="date-tile__md">07.29</span><span class="date-tile__wd">周三</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夜听雨0628</span></div><span class="replay-title">たばこ (烟草)「お布団巻き」</span><span class="replay-summary">「夜听雨0628」发布的翻唱投稿，时长 06:03。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：たばこ (烟草)「お布団巻き」"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：たばこ (烟草)「お布団巻き」"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：【お布団巻き】3341よ"><img class="replay-cover__img" src="https://i2.hdslb.com/bfs/archive/503c9ac2e91f4977e5b62f84ced17f093f48ec6a.jpg" aria-label="【お布団巻き】3341よ的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1K3Kp6dEDq</span></div><div class="replay-cover__bottom"><span class="cover-author">unyako</span><span class="cover-duration">03:27</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-peach"><span class="date-tile__md">07.20</span><span class="date-tile__wd">周一</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · unyako</span></div><span class="replay-title">【お布団巻き】3341よ</span><span class="replay-summary">非常好深夜治愈卷 喜欢请关注お布団巻き 歌切自2026年07月14日录播</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：【お布団巻き】3341よ"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：【お布団巻き】3341よ"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：別の人の彼女になったよ（成为了别人的女朋友）「お布団巻き」"><img class="replay-cover__img" src="https://i2.hdslb.com/bfs/archive/b3001d4d2eb0cb5e8e89ba5749475f023f5a0a3e.jpg" aria-label="別の人の彼女になったよ（成为了别人的女朋友）「お布団巻き」的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1viND6EECD</span></div><div class="replay-cover__bottom"><span class="cover-author">夜听雨0628</span><span class="cover-duration">05:08</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-peach"><span class="date-tile__md">07.14</span><span class="date-tile__wd">周二</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夜听雨0628</span></div><span class="replay-title">別の人の彼女になったよ（成为了别人的女朋友）「お布団巻き」</span><span class="replay-summary">「夜听雨0628」发布的翻唱投稿，时长 05:08。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：別の人の彼女になったよ（成为了别人的女朋友）「お布団巻き」"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：別の人の彼女になったよ（成为了别人的女朋友）「お布団巻き」"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：言って。 (说吧。)「お布団巻き」"><img class="replay-cover__img" src="https://i2.hdslb.com/bfs/archive/8bae9c2e4a3fc68dff41e702c22d7903f061218a.jpg" aria-label="言って。 (说吧。)「お布団巻き」的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1aCND6CEEm</span></div><div class="replay-cover__bottom"><span class="cover-author">夜听雨0628</span><span class="cover-duration">04:01</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-peach"><span class="date-tile__md">07.14</span><span class="date-tile__wd">周二</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夜听雨0628</span></div><span class="replay-title">言って。 (说吧。)「お布団巻き」</span><span class="replay-summary">「夜听雨0628」发布的翻唱投稿，时长 04:01。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：言って。 (说吧。)「お布団巻き」"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：言って。 (说吧。)「お布団巻き」"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：下个，路口，见「お布団巻き」"><img class="replay-cover__img" src="https://i0.hdslb.com/bfs/archive/4f74bc06a698614efdbfd207af989673ba56bba1.jpg" aria-label="下个，路口，见「お布団巻き」的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1aCND6CEqC</span></div><div class="replay-cover__bottom"><span class="cover-author">夜听雨0628</span><span class="cover-duration">03:29</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-peach"><span class="date-tile__md">07.14</span><span class="date-tile__wd">周二</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夜听雨0628</span></div><span class="replay-title">下个，路口，见「お布団巻き」</span><span class="replay-summary">「夜听雨0628」发布的翻唱投稿，时长 03:29。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：下个，路口，见「お布団巻き」"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：下个，路口，见「お布団巻き」"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：不是因为寂寞才想你「お布団巻き」"><img class="replay-cover__img" src="https://i1.hdslb.com/bfs/archive/eec8ac550626d97b9082b3cc50ab0d796bd30980.jpg" aria-label="不是因为寂寞才想你「お布団巻き」的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1aCND6CEPR</span></div><div class="replay-cover__bottom"><span class="cover-author">夜听雨0628</span><span class="cover-duration">04:13</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-sage"><span class="date-tile__md">07.14</span><span class="date-tile__wd">周二</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 夜听雨0628</span></div><span class="replay-title">不是因为寂寞才想你「お布団巻き」</span><span class="replay-summary">「夜听雨0628」发布的翻唱投稿，时长 04:13。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：不是因为寂寞才想你「お布団巻き」"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：不是因为寂寞才想你「お布団巻き」"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：温柔的低声在唱『シリウスの心臓（天狼星的心脏）』 - お布団巻き"><img class="replay-cover__img" src="https://i0.hdslb.com/bfs/archive/801454d2ad0ec64faedc4ccb8ba7b6ad9e7af1c4.jpg" aria-label="温柔的低声在唱『シリウスの心臓（天狼星的心脏）』 - お布団巻き的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1N7MN61Eg4</span></div><div class="replay-cover__bottom"><span class="cover-author">海蓝时不见神海</span><span class="cover-duration">04:49</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-peach"><span class="date-tile__md">07.05</span><span class="date-tile__wd">周日</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 海蓝时不见神海</span></div><span class="replay-title">温柔的低声在唱『シリウスの心臓（天狼星的心脏）』 - お布団巻き</span><span class="replay-summary">「海蓝时不见神海」发布的翻唱投稿，时长 04:49。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：温柔的低声在唱『シリウスの心臓（天狼星的心脏）』 - お布団巻き"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：温柔的低声在唱『シリウスの心臓（天狼星的心脏）』 - お布団巻き"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：[oftmk][お布団巻き] Birthday"><img class="replay-cover__img" src="https://i0.hdslb.com/bfs/archive/d8157dbee0dfc3a07a875a7d99273b363227244b.jpg" aria-label="[oftmk][お布団巻き] Birthday的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV11BJH6sE4o</span></div><div class="replay-cover__bottom"><span class="cover-author">Copomelo_</span><span class="cover-duration">04:59</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-butter"><span class="date-tile__md">06.14</span><span class="date-tile__wd">周日</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · Copomelo_</span></div><span class="replay-title">[oftmk][お布団巻き] Birthday</span><span class="replay-summary">「Copomelo_」发布的翻唱投稿，时长 04:59。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：[oftmk][お布団巻き] Birthday"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：[oftmk][お布団巻き] Birthday"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：【卷歌|お布団巻き】《丸之内虐待狂》"><img class="replay-cover__img" src="https://i1.hdslb.com/bfs/archive/904bbf8cc9b1dcc8d94f7ce05a8a0f8a6c26d588.jpg" aria-label="【卷歌|お布団巻き】《丸之内虐待狂》的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1iU5j6yEkw</span></div><div class="replay-cover__bottom"><span class="cover-author">久而山流海</span><span class="cover-duration">03:56</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-sage"><span class="date-tile__md">05.10</span><span class="date-tile__wd">周日</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 久而山流海</span></div><span class="replay-title">【卷歌|お布団巻き】《丸之内虐待狂》</span><span class="replay-summary">切自2026.5.2凌晨播 布団缠身萌态满 软声入梦 卷萌时光 可爱小卷的 以及</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：【卷歌|お布団巻き】《丸之内虐待狂》"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：【卷歌|お布団巻き】《丸之内虐待狂》"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：君の代わり/你的替代品【お布団巻き】"><img class="replay-cover__img" src="https://i0.hdslb.com/bfs/archive/5b63fcb982f170b28c7f3fa8c79b5b406b77bc33.jpg" aria-label="君の代わり/你的替代品【お布団巻き】的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV16cdNBpEfW</span></div><div class="replay-cover__bottom"><span class="cover-author">物述有栖_Official</span><span class="cover-duration">04:54</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-rose"><span class="date-tile__md">05.08</span><span class="date-tile__wd">周五</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 物述有栖_Official</span></div><span class="replay-title">君の代わり/你的替代品【お布団巻き】</span><span class="replay-summary">「物述有栖_Official」发布的翻唱投稿，时长 04:54。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：君の代わり/你的替代品【お布団巻き】"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：君の代わり/你的替代品【お布団巻き】"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：なまえのないうた/无名之歌【お布団巻き】"><img class="replay-cover__img" src="https://i2.hdslb.com/bfs/archive/f662d251676e1a459539400f2f4ad0f09d16d8c8.jpg" aria-label="なまえのないうた/无名之歌【お布団巻き】的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1FAo1BME9t</span></div><div class="replay-cover__bottom"><span class="cover-author">物述有栖_Official</span><span class="cover-duration">04:20</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-sage"><span class="date-tile__md">04.28</span><span class="date-tile__wd">周二</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 物述有栖_Official</span></div><span class="replay-title">なまえのないうた/无名之歌【お布団巻き】</span><span class="replay-summary">把说话跟最后少的Nm稍微补了一下 2026.4.24 【お布団巻き】</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：なまえのないうた/无名之歌【お布団巻き】"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：なまえのないうた/无名之歌【お布団巻き】"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：【卷歌|お布団巻き】《倚醉》"><img class="replay-cover__img" src="https://i2.hdslb.com/bfs/archive/8991f30ee4dce19a31fe21eca81a27a86deb24f7.jpg" aria-label="【卷歌|お布団巻き】《倚醉》的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1YgddBJEuL</span></div><div class="replay-cover__bottom"><span class="cover-author">久而山流海</span><span class="cover-duration">03:55</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-rose"><span class="date-tile__md">04.19</span><span class="date-tile__wd">周日</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 久而山流海</span></div><span class="replay-title">【卷歌|お布団巻き】《倚醉》</span><span class="replay-summary">「久而山流海」发布的翻唱投稿，时长 03:55。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：【卷歌|お布団巻き】《倚醉》"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：【卷歌|お布団巻き】《倚醉》"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：しろつめくさ/白车轴草【お布団巻き】"><img class="replay-cover__img" src="https://i2.hdslb.com/bfs/archive/805cb6626089e8ae98cdeffc7ab427c969f02dfb.jpg" aria-label="しろつめくさ/白车轴草【お布団巻き】的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1AudeB6EEW</span></div><div class="replay-cover__bottom"><span class="cover-author">物述有栖_Official</span><span class="cover-duration">02:48</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-butter"><span class="date-tile__md">04.17</span><span class="date-tile__wd">周五</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 物述有栖_Official</span></div><span class="replay-title">しろつめくさ/白车轴草【お布団巻き】</span><span class="replay-summary">「物述有栖_Official」发布的翻唱投稿，时长 02:48。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：しろつめくさ/白车轴草【お布団巻き】"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：しろつめくさ/白车轴草【お布団巻き】"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：Secret【お布団巻き】"><img class="replay-cover__img" src="https://i0.hdslb.com/bfs/archive/4127d80d46292da4b113ac12ff7dc3c9966357de.jpg" aria-label="Secret【お布団巻き】的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV19aDqBXEpz</span></div><div class="replay-cover__bottom"><span class="cover-author">物述有栖_Official</span><span class="cover-duration">04:22</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-butter"><span class="date-tile__md">04.08</span><span class="date-tile__wd">周三</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 物述有栖_Official</span></div><span class="replay-title">Secret【お布団巻き】</span><span class="replay-summary">把之前前面后边哼哼的加了进去 2026.4.8 【お布団巻き】</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：Secret【お布団巻き】"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：Secret【お布団巻き】"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：クルマレテ/覆盖【お布団巻き】"><img class="replay-cover__img" src="https://i1.hdslb.com/bfs/archive/ad152efa28471a8e6c1cbde650d295dd1e45c627.jpg" aria-label="クルマレテ/覆盖【お布団巻き】的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1WWQ6BSEvD</span></div><div class="replay-cover__bottom"><span class="cover-author">物述有栖_Official</span><span class="cover-duration">04:36</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-butter"><span class="date-tile__md">03.24</span><span class="date-tile__wd">周二</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 物述有栖_Official</span></div><span class="replay-title">クルマレテ/覆盖【お布団巻き】</span><span class="replay-summary">「物述有栖_Official」发布的翻唱投稿，时长 04:36。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：クルマレテ/覆盖【お布団巻き】"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：クルマレテ/覆盖【お布団巻き】"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：「每当迷惘迈出一步，生命既已发出光辉」【そこに空があるから∣《宝可梦超世代》ED1】Cover：お布団巻き"><img class="replay-cover__img" src="https://i2.hdslb.com/bfs/archive/a70fe055c7235b6c31fa0594b52c42f10aca241c.jpg" aria-label="「每当迷惘迈出一步，生命既已发出光辉」【そこに空があるから∣《宝可梦超世代》ED1】Cover：お布団巻き的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1AMA3ztEHM</span></div><div class="replay-cover__bottom"><span class="cover-author">速冻布団</span><span class="cover-duration">04:07</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-butter"><span class="date-tile__md">03.22</span><span class="date-tile__wd">周日</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 速冻布団</span></div><span class="replay-title">「每当迷惘迈出一步，生命既已发出光辉」【そこに空があるから∣《宝可梦超世代》ED1】Cover：お布団巻き</span><span class="replay-summary">お布団巻き的 お布団巻き的 小记：因为卷说对ED里小智和皮卡丘一起靠着树的画面印象很深，所以就加了一点ED画面进去 另外，感觉如果卷在知道会被做成歌切的情…</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：「每当迷惘迈出一步，生命既已发出光辉」【そこに空があるから∣《宝可梦超世代》ED1】Cover：お布団巻き"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：「每当迷惘迈出一步，生命既已发出光辉」【そこに空があるから∣《宝可梦超世代》ED1】Cover：お布団巻き"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：「春天的雪，飘飘然地将微不足道的思念包裹起来」【春雪∣ハルノユキ】Cover：お布団巻き"><img class="replay-cover__img" src="https://i2.hdslb.com/bfs/archive/bcfdabafb21fac1f482a4115389376bfb03ad4cf.jpg" aria-label="「春天的雪，飘飘然地将微不足道的思念包裹起来」【春雪∣ハルノユキ】Cover：お布団巻き的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV17EA3zDEx9</span></div><div class="replay-cover__bottom"><span class="cover-author">速冻布団</span><span class="cover-duration">12:32</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-butter"><span class="date-tile__md">03.22</span><span class="date-tile__wd">周日</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 速冻布団</span><span class="meta-badge">2 个分 P</span></div><span class="replay-title">「春天的雪，飘飘然地将微不足道的思念包裹起来」【春雪∣ハルノユキ】Cover：お布団巻き</span><span class="replay-summary">「速冻布団」发布的翻唱投稿，时长 12:32。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：「春天的雪，飘飘然地将微不足道的思念包裹起来」【春雪∣ハルノユキ】Cover：お布団巻き"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：「春天的雪，飘飘然地将微不足道的思念包裹起来」【春雪∣ハルノユキ】Cover：お布団巻き"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：啄木鳥。"><img class="replay-cover__img" src="https://i1.hdslb.com/bfs/archive/dd641c81a98eeb0886c56765a8f943332a3d2265.png" aria-label="啄木鳥。的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1Ejc9zNEPt</span></div><div class="replay-cover__bottom"><span class="cover-author">お布団巻き</span><span class="cover-duration">03:36</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-sage"><span class="date-tile__md">03.11</span><span class="date-tile__wd">周三</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · お布団巻き</span></div><span class="replay-title">啄木鳥。</span><span class="replay-summary">「お布団巻き」发布的翻唱投稿，时长 03:36。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：啄木鳥。"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：啄木鳥。"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：花人局【お布団巻き】"><img class="replay-cover__img" src="https://i0.hdslb.com/bfs/archive/4d149eace4a4d5bad405ff38844c4eb5cb287042.jpg" aria-label="花人局【お布団巻き】的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1EbP2z9E3H</span></div><div class="replay-cover__bottom"><span class="cover-author">物述有栖_Official</span><span class="cover-duration">05:12</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-peach"><span class="date-tile__md">03.06</span><span class="date-tile__wd">周五</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 物述有栖_Official</span></div><span class="replay-title">花人局【お布団巻き】</span><span class="replay-summary">「物述有栖_Official」发布的翻唱投稿，时长 05:12。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：花人局【お布団巻き】"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：花人局【お布団巻き】"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：泣くなよ。"><img class="replay-cover__img" src="https://i2.hdslb.com/bfs/archive/2a816a34a22af3133f80aa007f80d16d4436f3f7.png" aria-label="泣くなよ。的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1bYr8BqEHC</span></div><div class="replay-cover__bottom"><span class="cover-author">お布団巻き</span><span class="cover-duration">01:44</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-rose"><span class="date-tile__md">01.12</span><span class="date-tile__wd">周一</span><span class="date-tile__yr">2026</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · お布団巻き</span></div><span class="replay-title">泣くなよ。</span><span class="replay-summary">「お布団巻き」发布的翻唱投稿，时长 01:44。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：泣くなよ。"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：泣くなよ。"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：【お布団巻き】粛聖!! ロリ神レクイエム☆（第三次）"><img class="replay-cover__img" src="https://i2.hdslb.com/bfs/archive/e95cd8ee7d56325cd75489d5397e2bdb3cae956d.jpg" aria-label="【お布団巻き】粛聖!! ロリ神レクイエム☆（第三次）的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1d8B4BcErL</span></div><div class="replay-cover__bottom"><span class="cover-author">天华鑫瑞</span><span class="cover-duration">04:50</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-sage"><span class="date-tile__md">12.22</span><span class="date-tile__wd">周一</span><span class="date-tile__yr">2025</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 天华鑫瑞</span></div><span class="replay-title">【お布団巻き】粛聖!! ロリ神レクイエム☆（第三次）</span><span class="replay-summary">切自卷的2025年12月22日晚的录播 卷的 ﻿﻿ ﻿: 卷的 ﻿﻿ : 快速地进行一个切，卷难得的萝莉神必须好好品尝</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：【お布団巻き】粛聖!! ロリ神レクイエム☆（第三次）"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：【お布団巻き】粛聖!! ロリ神レクイエム☆（第三次）"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：10月無口な君を忘れる。"><img class="replay-cover__img" src="https://i0.hdslb.com/bfs/archive/36bb619fc5bf275e8965ab932912d0d77f0ed12e.jpg" aria-label="10月無口な君を忘れる。的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1dHWEzWEKV</span></div><div class="replay-cover__bottom"><span class="cover-author">お布団巻き</span><span class="cover-duration">05:35</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-butter"><span class="date-tile__md">10.17</span><span class="date-tile__wd">周五</span><span class="date-tile__yr">2025</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · お布団巻き</span></div><span class="replay-title">10月無口な君を忘れる。</span><span class="replay-summary">好久沒有切過..!也許可能幾天就會刪。 直播一刀切產物，沒有聲卡比較低質量請包容..!&gt;&lt;</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：10月無口な君を忘れる。"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：10月無口な君を忘れる。"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：【お布団巻き】金曲三连了说是（还好不会日语差点听懂了"><img class="replay-cover__img" src="https://i1.hdslb.com/bfs/archive/0d2dae964b70503e9d9bcec55bd47b76ae0d60ad.jpg" aria-label="【お布団巻き】金曲三连了说是（还好不会日语差点听懂了的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1YMeMzUECJ</span></div><div class="replay-cover__bottom"><span class="cover-author">物述有栖_Official</span><span class="cover-duration">08:07</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-sage"><span class="date-tile__md">08.20</span><span class="date-tile__wd">周三</span><span class="date-tile__yr">2025</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 物述有栖_Official</span><span class="meta-badge">5 个分 P</span></div><span class="replay-title">【お布団巻き】金曲三连了说是（还好不会日语差点听懂了</span><span class="replay-summary">条件有限，渣画质；；（我看这 也是五字神人啊 【お布団巻き】</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：【お布団巻き】金曲三连了说是（还好不会日语差点听懂了"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：【お布団巻き】金曲三连了说是（还好不会日语差点听懂了"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：【百天纪念】“いつか そのいつかの明かりを見るために...”"><img class="replay-cover__img" src="https://i2.hdslb.com/bfs/archive/015fd743c92fd77d2f3068be46adb9f975556e0e.jpg" aria-label="【百天纪念】“いつか そのいつかの明かりを見るために...”的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1EgGHzuEoa</span></div><div class="replay-cover__bottom"><span class="cover-author">雨の歌Ame</span><span class="cover-duration">08:40</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-rose"><span class="date-tile__md">07.08</span><span class="date-tile__wd">周二</span><span class="date-tile__yr">2025</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 雨の歌Ame</span></div><span class="replay-title">【百天纪念】“いつか そのいつかの明かりを見るために...”</span><span class="replay-summary">いつか そのいつかの明かりを見るために， 总有一天 为了能亲眼看到那盏照亮自己的明灯， 今を生きよう～生きよう， 现在就努力的生活吧， 繋ごう， 认真的生…</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：【百天纪念】“いつか そのいつかの明かりを見るために...”"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：【百天纪念】“いつか そのいつかの明かりを見るために...”"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：ふわふわ"><img class="replay-cover__img" src="https://i0.hdslb.com/bfs/archive/56714569e57a8e5a757b6ba00bbab88c119c935b.png" aria-label="ふわふわ的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV12YM6zhEqJ</span></div><div class="replay-cover__bottom"><span class="cover-author">お布団巻き</span><span class="cover-duration">02:01</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-rose"><span class="date-tile__md">06.14</span><span class="date-tile__wd">周六</span><span class="date-tile__yr">2025</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · お布団巻き</span></div><span class="replay-title">ふわふわ</span><span class="replay-summary">「お布団巻き」发布的翻唱投稿，时长 02:01。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：ふわふわ"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：ふわふわ"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：雜音。"><img class="replay-cover__img" src="https://i0.hdslb.com/bfs/archive/56714569e57a8e5a757b6ba00bbab88c119c935b.png" aria-label="雜音。的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1i4421f78n</span></div><div class="replay-cover__bottom"><span class="cover-author">お布団巻き</span><span class="cover-duration">02:48</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-sage"><span class="date-tile__md">05.24</span><span class="date-tile__wd">周六</span><span class="date-tile__yr">2025</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · お布団巻き</span></div><span class="replay-title">雜音。</span><span class="replay-summary">最近いつも思う、もう歌えないならどうしようって。 全然声に、歌にならないけど。 まだ声が出せて、良かった</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：雜音。"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：雜音。"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：什麼，你怎麼知道一發十連出兩個聯動角色^^"><img class="replay-cover__img" src="https://i1.hdslb.com/bfs/archive/7ff42a930d9194a6541e7949605e5249e359296b.png" aria-label="什麼，你怎麼知道一發十連出兩個聯動角色^^的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1ttLbzDEqi</span></div><div class="replay-cover__bottom"><span class="cover-author">お布団巻き</span><span class="cover-duration">01:02</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-peach"><span class="date-tile__md">04.23</span><span class="date-tile__wd">周三</span><span class="date-tile__yr">2025</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · お布団巻き</span></div><span class="replay-title">什麼，你怎麼知道一發十連出兩個聯動角色^^</span><span class="replay-summary">這時候有人要問了，這麼歐嗎? 不歐的沒放出來。代抽了兩個群友的只有一個這麼歐，另一個二十抽就出了一個角色還歪了。^^</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：什麼，你怎麼知道一發十連出兩個聯動角色^^"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：什麼，你怎麼知道一發十連出兩個聯動角色^^"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：【お布団巻き】ソラゴト"><img class="replay-cover__img" src="https://i0.hdslb.com/bfs/archive/77d39c396fe5bc8cb93b767864b8223995934db4.jpg" aria-label="【お布団巻き】ソラゴト的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1Hn5yzmEoV</span></div><div class="replay-cover__bottom"><span class="cover-author">天华鑫瑞</span><span class="cover-duration">03:19</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-rose"><span class="date-tile__md">04.21</span><span class="date-tile__wd">周一</span><span class="date-tile__yr">2025</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 天华鑫瑞</span></div><span class="replay-title">【お布団巻き】ソラゴト</span><span class="replay-summary">切自卷的2025年04月20日录播 卷的 ﻿﻿﻿﻿﻿ ﻿: 卷的 ﻿﻿﻿﻿﻿ ﻿: 本来约这个过场动画的时候还没想到，卷一唱了就感觉挺适合的遂做 不要在意…</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：【お布団巻き】ソラゴト"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：【お布団巻き】ソラゴト"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：声にならない。"><img class="replay-cover__img" src="https://i0.hdslb.com/bfs/archive/1d5b05c91b66b4a2b1163c6a58b928541d9789a0.png" aria-label="声にならない。的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1WqoAYeEys</span></div><div class="replay-cover__bottom"><span class="cover-author">お布団巻き</span><span class="cover-duration">01:25</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-rose"><span class="date-tile__md">04.16</span><span class="date-tile__wd">周三</span><span class="date-tile__yr">2025</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · お布団巻き</span></div><span class="replay-title">声にならない。</span><span class="replay-summary">「お布団巻き」发布的翻唱投稿，时长 01:25。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：声にならない。"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：声にならない。"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：呟く。"><img class="replay-cover__img" src="https://i2.hdslb.com/bfs/archive/2a816a34a22af3133f80aa007f80d16d4436f3f7.png" aria-label="呟く。的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1t69pYpEeJ</span></div><div class="replay-cover__bottom"><span class="cover-author">お布団巻き</span><span class="cover-duration">01:41</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-sage"><span class="date-tile__md">03.05</span><span class="date-tile__wd">周三</span><span class="date-tile__yr">2025</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · お布団巻き</span></div><span class="replay-title">呟く。</span><span class="replay-summary">「お布団巻き」发布的翻唱投稿，时长 01:41。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：呟く。"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：呟く。"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：「live2D模型展示」冷的話就裹緊被子吧"><img class="replay-cover__img" src="https://i2.hdslb.com/bfs/archive/404f69b09f1a73f6af7e219b1b0d13ed443b9813.jpg" aria-label="「live2D模型展示」冷的話就裹緊被子吧的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">投稿</span><span class="cover-bvid">BV1xSFTeXELi</span></div><div class="replay-cover__bottom"><span class="cover-author">お布団巻き</span><span class="cover-duration">01:29</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-butter"><span class="date-tile__md">01.29</span><span class="date-tile__wd">周三</span><span class="date-tile__yr">2025</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · お布団巻き</span></div><span class="replay-title">「live2D模型展示」冷的話就裹緊被子吧</span><span class="replay-summary">立繪： 建模： 封面&amp;視頻： *感謝各位老師!大家辛苦了! 呃...捲起來的被子大概會長這樣吧。 標題好難想...希望作為 能給大家帶來一點溫暖。</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：「live2D模型展示」冷的話就裹緊被子吧"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：「live2D模型展示」冷的話就裹緊被子吧"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：【お布団巻き】小さな恋のうた | 999日の幸せ | 自用"><img class="replay-cover__img" src="https://i2.hdslb.com/bfs/archive/c4e82a9e94195b47106ea845447fd4cf2f1dd3f6.jpg" aria-label="【お布団巻き】小さな恋のうた | 999日の幸せ | 自用的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV191wzeaEdX</span></div><div class="replay-cover__bottom"><span class="cover-author">BBQ_God</span><span class="cover-duration">06:17</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-peach"><span class="date-tile__md">01.19</span><span class="date-tile__wd">周日</span><span class="date-tile__yr">2025</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · BBQ_God</span></div><span class="replay-title">【お布団巻き】小さな恋のうた | 999日の幸せ | 自用</span><span class="replay-summary">切自 的2025年1月19日凌晨的录播 歌曲名：小さな恋のうた 借卷宝唱的这首歌，纪念我和 恋爱的第999天，和你在一起真的很幸福！</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：【お布団巻き】小さな恋のうた | 999日の幸せ | 自用"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：【お布団巻き】小さな恋のうた | 999日の幸せ | 自用"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：【お布団巻き】我爱洗澡（我感觉这首值得我单独发）"><img class="replay-cover__img" src="https://i2.hdslb.com/bfs/archive/cc856021b6e94b9cdde3f1395b161044fb91c52b.jpg" aria-label="【お布団巻き】我爱洗澡（我感觉这首值得我单独发）的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1A7wceMEU6</span></div><div class="replay-cover__bottom"><span class="cover-author">天华鑫瑞</span><span class="cover-duration">02:47</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-rose"><span class="date-tile__md">01.18</span><span class="date-tile__wd">周六</span><span class="date-tile__yr">2025</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 天华鑫瑞</span></div><span class="replay-title">【お布団巻き】我爱洗澡（我感觉这首值得我单独发）</span><span class="replay-summary">切自卷的2024年11月27日晚的录播 卷的 ﻿ : 卷的 ﻿ : 在切歌切合集24年的切完就先发了，但是切到这首感觉这首可以单独发一个于是发了 说出来可…</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：【お布団巻き】我爱洗澡（我感觉这首值得我单独发）"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：【お布団巻き】我爱洗澡（我感觉这首值得我单独发）"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div><div class="replay-card card"><div class="replay-cover" role="button" aria-label="播放投稿：【お布団巻き】粛聖!! ロリ神レクイエム☆（超级无敌口胡加本人羞耻的想似版）"><img class="replay-cover__img" src="https://i2.hdslb.com/bfs/archive/f98fec03a1257980d9e148e38e9450ef097e7ddb.jpg" aria-label="【お布団巻き】粛聖!! ロリ神レクイエム☆（超级无敌口胡加本人羞耻的想似版）的封面"></img><div class="replay-cover__shade"></div><div class="replay-cover__top"><span class="cover-pill">翻唱</span><span class="cover-bvid">BV1w7zwYmEXq</span></div><div class="replay-cover__bottom"><span class="cover-author">天华鑫瑞</span><span class="cover-duration">03:54</span></div><div class="replay-cover__play"><span class="replay-cover__play-icon">▶</span></div></div><div class="replay-main"><div class="date-tile tone-sage"><span class="date-tile__md">11.25</span><span class="date-tile__wd">周一</span><span class="date-tile__yr">2024</span></div><div class="replay-info"><div class="replay-meta"><span class="replay-source">投稿 · 天华鑫瑞</span></div><span class="replay-title">【お布団巻き】粛聖!! ロリ神レクイエム☆（超级无敌口胡加本人羞耻的想似版）</span><span class="replay-summary">切自卷的2024年11月24日晚的录播 卷的 ﻿ ﻿: 卷的 ﻿ ﻿: 是公皮x 响应本人十分强烈的要求，故上传（雾）</span></div></div><div class="replay-foot"><div class="copy-btn copy-btn--solid replay-play-btn" role="button" aria-label="站内播放：【お布団巻き】粛聖!! ロリ神レクイエム☆（超级无敌口胡加本人羞耻的想似版）"><span class="copy-btn__icon">▶</span><span>站内播放</span></div><div class="copy-btn copy-btn--ghost" role="button" aria-label="复制投稿链接：【お布団巻き】粛聖!! ロリ神レクイエム☆（超级无敌口胡加本人羞耻的想似版）"><span class="copy-btn__icon">↗</span><span>复制链接</span></div></div></div></div><div class="end-note"><span>投稿是 UP 主认真做的内容</span><span class="end-note__mark">·</span><span>点开就能看；喜欢的话，记得去 B 站点个赞</span></div></div>
+    </main>
+    <div class="tabbar"><div class="tabbar__inner"><div class="tab-item " role="button" aria-label="切换到首页"><div class="tab-icon"><span class="tab-icon__char">窝</span></div><span class="tab-label">首页</span></div><div class="tab-item " role="button" aria-label="切换到回放"><div class="tab-icon"><span class="tab-icon__char">播</span></div><span class="tab-label">回放</span></div><div class="tab-item is-active" role="button" aria-label="切换到投稿"><div class="tab-icon"><span class="tab-icon__char">稿</span></div><span class="tab-label">投稿</span></div><div class="tab-item " role="button" aria-label="切换到歌切"><div class="tab-icon"><span class="tab-icon__char">创</span></div><span class="tab-label">歌切</span></div><div class="tab-item " role="button" aria-label="切换到关于"><div class="tab-icon"><span class="tab-icon__char">站</span></div><span class="tab-label">关于</span></div></div></div>
+    
+  </div>
+</div>
+
+</body>
+</html>

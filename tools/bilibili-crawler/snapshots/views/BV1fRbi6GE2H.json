@@ -1,0 +1,37 @@
+{
+  "bvid": "BV1fRbi6GE2H",
+  "aid": 117110923597824,
+  "title": "【录播】【oftmk】20260817-16时06分场-あくびをする",
+  "pic": "http://i1.hdslb.com/bfs/archive/e06bc4fa1305b0e6297ac29623fb6174f45a8535.jpg",
+  "desc": "live.bilibili.com/2136976",
+  "pubdate": 1786971556,
+  "ctime": null,
+  "duration": 11822,
+  "cid": "40998931781",
+  "videos": 1,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 29182486,
+    "name": "゚゚゚",
+    "face": "https://i1.hdslb.com/bfs/face/7283ff0a3204eef47b6d3d8fa5a7b7fdef3c75cd.webp"
+  },
+  "stat": {
+    "view": 11,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 0,
+    "coin": 0,
+    "share": 0,
+    "like": 6
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "40998931781",
+      "part": "【录播】【oftmk】20260817-16时06分场-あくびをする",
+      "duration": 11822
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

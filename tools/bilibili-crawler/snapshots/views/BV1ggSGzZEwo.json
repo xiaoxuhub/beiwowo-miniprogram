@@ -1,0 +1,37 @@
+{
+  "bvid": "BV1ggSGzZEwo",
+  "aid": 117849339200296,
+  "title": "小卷录播2026-12-25 メリークリスマス。",
+  "pic": "http://i1.hdslb.com/bfs/archive/155454d32ebe5d529a46d3eac9e9a22e4db253c3.jpg",
+  "desc": "主播：お布団巻き\nhttps://live.bilibili.com/2136976\n备用直播录像_征得同意\n天下第一可爱的卷卷",
+  "pubdate": 1798238795,
+  "ctime": 1798238795,
+  "duration": 18230,
+  "cid": "44780489844",
+  "videos": 1,
+  "tname": "",
+  "copyright": 2,
+  "owner": {
+    "mid": 3546956309728005,
+    "name": "陽だまりにて和む猫_",
+    "face": "https://i0.hdslb.com/bfs/face/2cf38612650414a582e9086f5c819f5063e9d4df.jpg"
+  },
+  "stat": {
+    "view": 10,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 1,
+    "coin": 0,
+    "share": 0,
+    "like": 3
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "44780489844",
+      "part": "小卷录播2026-12-25T23_17_52_720p",
+      "duration": 18230
+    }
+  ],
+  "_fetchedAt": 1798284036
+}

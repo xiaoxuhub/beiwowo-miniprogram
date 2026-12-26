@@ -1,0 +1,67 @@
+{
+  "bvid": "BV1KuHM6RERF",
+  "aid": 117496749234857,
+  "title": "【お布団巻き】和大家一起玩:3-2026.10.24",
+  "pic": "http://i2.hdslb.com/bfs/archive/77f55401cddc29c04db997ee42693beacf93f418.jpg",
+  "desc": "https://live.bilibili.com/2136976\n主播お布団巻き\n直播录像_征得同意\n直播间：https://live.bilibili.com/2136976",
+  "pubdate": 1792858699,
+  "ctime": null,
+  "duration": 38258,
+  "cid": "43026088185",
+  "videos": 6,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 2094570193,
+    "name": "直播留档员",
+    "face": "https://i1.hdslb.com/bfs/face/8420cf56316982427b4f6a81f40156865f8780d1.jpg"
+  },
+  "stat": {
+    "view": 34,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 1,
+    "coin": 0,
+    "share": 0,
+    "like": 0
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "43026088185",
+      "part": "1_弹幕版_1024_2057",
+      "duration": 7007
+    },
+    {
+      "page": 2,
+      "cid": "43028384104",
+      "part": "2_弹幕版_1024_2254",
+      "duration": 12003
+    },
+    {
+      "page": 3,
+      "cid": "43028450757",
+      "part": "3_弹幕版_1025_0214",
+      "duration": 119
+    },
+    {
+      "page": 4,
+      "cid": "43022880701",
+      "part": "1_纯享版_1024_2057",
+      "duration": 7007
+    },
+    {
+      "page": 5,
+      "cid": "43027074488",
+      "part": "2_纯享版_1024_2254",
+      "duration": 12003
+    },
+    {
+      "page": 6,
+      "cid": "43027139617",
+      "part": "3_纯享版_1025_0214",
+      "duration": 119
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

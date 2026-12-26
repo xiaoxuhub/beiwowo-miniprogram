@@ -1,0 +1,37 @@
+{
+  "bvid": "BV1Z23r6GENS",
+  "aid": 117001133626617,
+  "title": "不可解「お布団巻き」",
+  "pic": "http://i0.hdslb.com/bfs/archive/b26da659ed5914c7fd0376b3134f27690ecd94ae.jpg",
+  "desc": "お布団巻き\n主页https://space.bilibili.com/19206492\n直播间https://live.bilibili.com/2136976",
+  "pubdate": 1785295917,
+  "ctime": null,
+  "duration": 274,
+  "cid": "40395149105",
+  "videos": 1,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 37888958,
+    "name": "夜听雨0628",
+    "face": "https://i2.hdslb.com/bfs/face/a1adbd112d0723e99cd4a5191e8c5e5b64ccd988.jpg"
+  },
+  "stat": {
+    "view": 31,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 1,
+    "coin": 0,
+    "share": 0,
+    "like": 1
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "40395149105",
+      "part": "不可解「お布団巻き」",
+      "duration": 274
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

@@ -1,0 +1,37 @@
+{
+  "bvid": "BV1zReW6pE6M",
+  "aid": 117276347013069,
+  "title": "【录播】【oftmk】20260915-21时59分场-きかせたいのは",
+  "pic": "http://i1.hdslb.com/bfs/archive/ee3578da105c739e7d43f87617a99a1164491c40.jpg",
+  "desc": "live.bilibili.com/2136976",
+  "pubdate": 1789495768,
+  "ctime": null,
+  "duration": 11282,
+  "cid": "41927116197",
+  "videos": 1,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 29182486,
+    "name": "゚゚゚",
+    "face": "https://i1.hdslb.com/bfs/face/7283ff0a3204eef47b6d3d8fa5a7b7fdef3c75cd.webp"
+  },
+  "stat": {
+    "view": 5,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 0,
+    "coin": 0,
+    "share": 0,
+    "like": 3
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "41927116197",
+      "part": "【录播】【oftmk】20260915-21时59分场-きかせたいのは",
+      "duration": 11282
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

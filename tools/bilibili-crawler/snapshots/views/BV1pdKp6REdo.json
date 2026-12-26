@@ -1,0 +1,37 @@
+{
+  "bvid": "BV1pdKp6REdo",
+  "aid": 116952194353448,
+  "title": "【お布団巻き/歌切】Letter Song - doriko",
+  "pic": "http://i2.hdslb.com/bfs/archive/8a0051e4521d8617c9fed5052c8c8b73191069c4.jpg",
+  "desc": "2026.07.20:BV1n6Kk6qELs\n\nお布団巻き\noftmk的主页：https://space.bilibili.com/19206492\noftmk的直播间：https://live.bilibili.com/2136976",
+  "pubdate": 1784548961,
+  "ctime": null,
+  "duration": 339,
+  "cid": "40133659647",
+  "videos": 1,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 446204827,
+    "name": "钅太",
+    "face": "https://i1.hdslb.com/bfs/face/0318dd16e4b9dc816292ee01cbe7613c30c8929e.jpg"
+  },
+  "stat": {
+    "view": 10,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 0,
+    "coin": 0,
+    "share": 0,
+    "like": 4
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "40133659647",
+      "part": "letter song",
+      "duration": 339
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

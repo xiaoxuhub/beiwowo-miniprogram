@@ -1,0 +1,37 @@
+{
+  "bvid": "BV1B23r6GEcK",
+  "aid": 117001133560255,
+  "title": "from Y to Y「お布団巻き」",
+  "pic": "http://i2.hdslb.com/bfs/archive/8c7c9f2ba629ae7efe034f2258d45b4584d50ba9.jpg",
+  "desc": "お布団巻き\n主页https://space.bilibili.com/19206492\n直播间https://live.bilibili.com/2136976",
+  "pubdate": 1785295872,
+  "ctime": null,
+  "duration": 329,
+  "cid": "40395148220",
+  "videos": 1,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 37888958,
+    "name": "夜听雨0628",
+    "face": "https://i2.hdslb.com/bfs/face/a1adbd112d0723e99cd4a5191e8c5e5b64ccd988.jpg"
+  },
+  "stat": {
+    "view": 104,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 1,
+    "coin": 0,
+    "share": 0,
+    "like": 0
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "40395148220",
+      "part": "from Y to Y「お布団巻き」",
+      "duration": 329
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

@@ -1,0 +1,37 @@
+{
+  "bvid": "BV1bEu467EWc",
+  "aid": 117052404670004,
+  "title": "Letter Song「お布団巻き」",
+  "pic": "http://i2.hdslb.com/bfs/archive/4a08407eee45177e07b1eb43e2c9b726e55848b8.jpg",
+  "desc": "お布団巻き\n主页https://space.bilibili.com/19206492\n直播间https://live.bilibili.com/2136976",
+  "pubdate": 1786078036,
+  "ctime": null,
+  "duration": 337,
+  "cid": "40675050003",
+  "videos": 1,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 37888958,
+    "name": "夜听雨0628",
+    "face": "https://i2.hdslb.com/bfs/face/a1adbd112d0723e99cd4a5191e8c5e5b64ccd988.jpg"
+  },
+  "stat": {
+    "view": 116,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 0,
+    "coin": 0,
+    "share": 0,
+    "like": 3
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "40675050003",
+      "part": "Letter Song「お布団巻き」",
+      "duration": 337
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

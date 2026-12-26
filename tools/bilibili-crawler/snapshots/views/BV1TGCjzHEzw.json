@@ -1,0 +1,43 @@
+{
+  "bvid": "BV1TGCjzHEzw",
+  "aid": 117759430165753,
+  "title": "oftmk录播2026-12-10 初期測試",
+  "pic": "http://i0.hdslb.com/bfs/archive/f9014bb4ab12e931bda20b690b05ece6e4824207.jpg",
+  "desc": "stream_title\n主播：お布団巻き\nhttps://live.bilibili.com/2136976\n备用直播录像_征得同意\n天下第一可爱的卷卷",
+  "pubdate": 1796866837,
+  "ctime": null,
+  "duration": 11241,
+  "cid": "44320885084",
+  "videos": 2,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 3546956309728005,
+    "name": "陽だまりにて和む猫_",
+    "face": "https://i0.hdslb.com/bfs/face/2cf38612650414a582e9086f5c819f5063e9d4df.jpg"
+  },
+  "stat": {
+    "view": 16,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 0,
+    "coin": 0,
+    "share": 0,
+    "like": 1
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "44320885084",
+      "part": "卷录播2026-12-10T00_14_48",
+      "duration": 9889
+    },
+    {
+      "page": 2,
+      "cid": "44322455705",
+      "part": "卷录播2026-12-10T02_59_38",
+      "duration": 1352
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

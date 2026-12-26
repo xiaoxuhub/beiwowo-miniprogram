@@ -1,0 +1,37 @@
+{
+  "bvid": "BV1WqoAYeEys",
+  "aid": 114343974798529,
+  "title": "声にならない。",
+  "pic": "http://i0.hdslb.com/bfs/archive/1d5b05c91b66b4a2b1163c6a58b928541d9789a0.png",
+  "desc": "-",
+  "pubdate": 1744750859,
+  "ctime": 1744750859,
+  "duration": 85,
+  "cid": "29437266238",
+  "videos": 1,
+  "tname": "",
+  "copyright": 1,
+  "owner": {
+    "mid": 19206492,
+    "name": "お布団巻き",
+    "face": "https://i0.hdslb.com/bfs/face/8e3603dce4caa1dba2aea948c9faf323623175ea.jpg"
+  },
+  "stat": {
+    "view": 1473,
+    "danmaku": 0,
+    "reply": 87,
+    "favorite": 39,
+    "coin": 89,
+    "share": 6,
+    "like": 113
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "29437266238",
+      "part": "For フルーツバスケット。",
+      "duration": 85
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

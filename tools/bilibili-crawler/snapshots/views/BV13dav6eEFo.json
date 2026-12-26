@@ -1,0 +1,55 @@
+{
+  "bvid": "BV13dav6eEFo",
+  "aid": 117345250971920,
+  "title": "【お布団巻き】穏やかな時間。-2026.09.28",
+  "pic": "http://i2.hdslb.com/bfs/archive/77f55401cddc29c04db997ee42693beacf93f418.jpg",
+  "desc": "https://live.bilibili.com/2136976\n主播お布団巻き\n直播录像_征得同意\n直播间：https://live.bilibili.com/2136976",
+  "pubdate": 1790547056,
+  "ctime": null,
+  "duration": 51064,
+  "cid": "42259579463",
+  "videos": 4,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 2094570193,
+    "name": "直播留档员",
+    "face": "https://i1.hdslb.com/bfs/face/8420cf56316982427b4f6a81f40156865f8780d1.jpg"
+  },
+  "stat": {
+    "view": 256,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 3,
+    "coin": 0,
+    "share": 1,
+    "like": 3
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "42259579463",
+      "part": "1_弹幕版_0928_0051",
+      "duration": 18002
+    },
+    {
+      "page": 2,
+      "cid": "42260563074",
+      "part": "2_弹幕版_0928_0551",
+      "duration": 7530
+    },
+    {
+      "page": 3,
+      "cid": "42259451084",
+      "part": "1_纯享版_0928_0051",
+      "duration": 18002
+    },
+    {
+      "page": 4,
+      "cid": "42260498348",
+      "part": "2_纯享版_0928_0551",
+      "duration": 7530
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

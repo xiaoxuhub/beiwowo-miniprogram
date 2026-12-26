@@ -1,0 +1,37 @@
+{
+  "bvid": "BV1Ttbr6TECZ",
+  "aid": 117114581095899,
+  "title": "香水「お布団巻き」",
+  "pic": "http://i2.hdslb.com/bfs/archive/f150d314e92d809b55e2a9afe03c7fa1fd016f26.jpg",
+  "desc": "お布団巻き\n主页https://space.bilibili.com/19206492\n直播间https://live.bilibili.com/2136976",
+  "pubdate": 1787026978,
+  "ctime": null,
+  "duration": 252,
+  "cid": "41016298978",
+  "videos": 1,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 37888958,
+    "name": "夜听雨0628",
+    "face": "https://i2.hdslb.com/bfs/face/a1adbd112d0723e99cd4a5191e8c5e5b64ccd988.jpg"
+  },
+  "stat": {
+    "view": 13,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 0,
+    "coin": 0,
+    "share": 0,
+    "like": 0
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "41016298978",
+      "part": "香水「お布団巻き」",
+      "duration": 252
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

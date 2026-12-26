@@ -1,0 +1,43 @@
+{
+  "bvid": "BV184Yf6vERe",
+  "aid": 117260123444892,
+  "title": "【录播】【oftmk】20260913-00时50分场-祝你今天也開心。",
+  "pic": "http://i2.hdslb.com/bfs/archive/6db9a4e26fc34da8ae162279d1376f7537236184.jpg",
+  "desc": "live.bilibili.com/2136976",
+  "pubdate": 1789247968,
+  "ctime": null,
+  "duration": 14388,
+  "cid": "41839427958",
+  "videos": 2,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 29182486,
+    "name": "゚゚゚",
+    "face": "https://i1.hdslb.com/bfs/face/7283ff0a3204eef47b6d3d8fa5a7b7fdef3c75cd.webp"
+  },
+  "stat": {
+    "view": 17,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 0,
+    "coin": 0,
+    "share": 0,
+    "like": 3
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "41839427958",
+      "part": "录制-2136976-20260913-005005-696-祝你今天也開心。",
+      "duration": 14026
+    },
+    {
+      "page": 2,
+      "cid": "41839559580",
+      "part": "录制-2136976-20260913-044537-384-祝你今天也開心。",
+      "duration": 362
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

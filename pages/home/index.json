@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "被窝卷的小窝",
+  "usingComponents": {
+    "warm-tabbar": "/components/warm-tabbar/index"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "bvid": "BV1Mcb76qE77",
+  "aid": 117219958725888,
+  "title": "【录播】【oftmk】20260906-01时53分场-代抽一下",
+  "pic": "http://i0.hdslb.com/bfs/archive/270913c665de5bdc10e39f360654735c68733a69.jpg",
+  "desc": "live.bilibili.com/2136976",
+  "pubdate": 1788634896,
+  "ctime": null,
+  "duration": 3167,
+  "cid": "41620210719",
+  "videos": 1,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 29182486,
+    "name": "゚゚゚",
+    "face": "https://i1.hdslb.com/bfs/face/7283ff0a3204eef47b6d3d8fa5a7b7fdef3c75cd.webp"
+  },
+  "stat": {
+    "view": 20,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 0,
+    "coin": 0,
+    "share": 0,
+    "like": 5
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "41620210719",
+      "part": "【录播】【oftmk】20260906-01时53分场-代抽一下",
+      "duration": 3167
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

@@ -1,0 +1,43 @@
+{
+  "bvid": "BV1tqUzzcE5q",
+  "aid": 117809996636127,
+  "title": "【お布団巻き】早安今天也好冷-2026.12.19",
+  "pic": "http://i2.hdslb.com/bfs/archive/fdf227513aeff4d8c3795f3045f47f93770a854e.jpg",
+  "desc": "https://live.bilibili.com/2136976\n主播お布団巻き\n直播录像_征得同意\n直播间：https://live.bilibili.com/2136976",
+  "pubdate": 1797638215,
+  "ctime": null,
+  "duration": 6484,
+  "cid": "44570970464",
+  "videos": 2,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 2094570193,
+    "name": "直播留档员",
+    "face": "https://i1.hdslb.com/bfs/face/8420cf56316982427b4f6a81f40156865f8780d1.jpg"
+  },
+  "stat": {
+    "view": 31,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 2,
+    "coin": 0,
+    "share": 0,
+    "like": 0
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "44570970464",
+      "part": "1_弹幕版_1219_0700早安今天也好冷",
+      "duration": 3242
+    },
+    {
+      "page": 2,
+      "cid": "44570968889",
+      "part": "1_纯享版_1219_0700早安今天也好冷",
+      "duration": 3242
+    }
+  ],
+  "_fetchedAt": 1798101191
+}

@@ -1,0 +1,43 @@
+{
+  "bvid": "BV1byYd6xEDW",
+  "aid": 117260089823522,
+  "title": "【お布団巻き】祝你今天也開心。-2026.09.13",
+  "pic": "http://i2.hdslb.com/bfs/archive/f7a8994b48f70bd0aadacd5fba6bf6e90b74fb0d.jpg",
+  "desc": "https://live.bilibili.com/2136976\n主播お布団巻き\n直播录像_征得同意\n直播间：https://live.bilibili.com/2136976",
+  "pubdate": 1789247530,
+  "ctime": null,
+  "duration": 28982,
+  "cid": "41839757087",
+  "videos": 2,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 2094570193,
+    "name": "直播留档员",
+    "face": "https://i1.hdslb.com/bfs/face/8420cf56316982427b4f6a81f40156865f8780d1.jpg"
+  },
+  "stat": {
+    "view": 90,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 4,
+    "coin": 0,
+    "share": 0,
+    "like": 2
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "41839757087",
+      "part": "1_弹幕版_0913_0048",
+      "duration": 14491
+    },
+    {
+      "page": 2,
+      "cid": "41839364818",
+      "part": "1_纯享版_0913_0048",
+      "duration": 14491
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

@@ -1,0 +1,55 @@
+{
+  "bvid": "BV1o1hM6aEJK",
+  "aid": 117153806162035,
+  "title": "【录播】【oftmk】20260825-00时48分场-wobushijuan",
+  "pic": "http://i2.hdslb.com/bfs/archive/dd416854bf798bf2aa135ca2c403ace3a14170d3.jpg",
+  "desc": "live.bilibili.com/2136976",
+  "pubdate": 1787625721,
+  "ctime": null,
+  "duration": 10251,
+  "cid": "41238137169",
+  "videos": 4,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 29182486,
+    "name": "゚゚゚",
+    "face": "https://i1.hdslb.com/bfs/face/7283ff0a3204eef47b6d3d8fa5a7b7fdef3c75cd.webp"
+  },
+  "stat": {
+    "view": 6,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 0,
+    "coin": 0,
+    "share": 0,
+    "like": 5
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "41238137169",
+      "part": "录制-2136976-20260825-004801-753-wobushijuan",
+      "duration": 213
+    },
+    {
+      "page": 2,
+      "cid": "41238137278",
+      "part": "录制-2136976-20260825-004824-657-wobushijuan",
+      "duration": 9700
+    },
+    {
+      "page": 3,
+      "cid": "41238728278",
+      "part": "录制-2136976-20260825-033022-217-wobushijuan",
+      "duration": 229
+    },
+    {
+      "page": 4,
+      "cid": "41238790706",
+      "part": "录制-2136976-20260825-033410-887-wobushijuan",
+      "duration": 109
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

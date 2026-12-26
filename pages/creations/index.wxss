@@ -1,0 +1,692 @@
+/* ========== 歌切 / 二创专属样式：推荐卡 + 两列网格 + 约稿位 ========== */
+.creations-page {
+  padding-top: 20rpx;
+}
+
+/* ---------- 今晚的被窝推荐 ---------- */
+.random-card {
+  position: relative;
+  margin-top: 28rpx;
+  overflow: hidden;
+  border-radius: 38rpx;
+  background-image: linear-gradient(140deg, #FFF3DB 0%, #F9DFBA 58%, #F3CDA0 100%);
+  border: 2rpx solid #F0D3AA;
+  box-shadow: 0 16rpx 38rpx rgba(167, 110, 56, 0.11);
+}
+
+.random-card__glow {
+  position: absolute;
+  top: -74rpx;
+  right: -64rpx;
+  width: 230rpx;
+  height: 230rpx;
+  border-radius: 50%;
+  background-color: rgba(255, 251, 243, 0.42);
+}
+
+.random-card__inner {
+  position: relative;
+  z-index: 1;
+  padding: 30rpx 28rpx 24rpx;
+  border: 2rpx dashed rgba(170, 119, 67, 0.22);
+  border-radius: 36rpx;
+  margin: 12rpx;
+}
+
+.random-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.random-head__copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.random-eyebrow {
+  display: block;
+  color: #A97849;
+  font-size: 18rpx;
+  line-height: 1.5;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+}
+
+.random-heading {
+  display: block;
+  margin-top: 2rpx;
+  color: #543A27;
+  font-size: 36rpx;
+  line-height: 1.35;
+  font-weight: 800;
+  letter-spacing: 1rpx;
+}
+
+.random-seal {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 68rpx;
+  height: 68rpx;
+  border-radius: 24rpx;
+  background-color: rgba(255, 251, 243, 0.62);
+  border: 2rpx solid rgba(255, 251, 243, 0.78);
+  color: #C77D36;
+  font-size: 32rpx;
+  line-height: 1;
+  transform: rotate(5deg);
+}
+
+.random-pick {
+  position: relative;
+  margin-top: 22rpx;
+  padding: 22rpx 24rpx 20rpx;
+  border-radius: 26rpx;
+  background-color: rgba(255, 252, 246, 0.67);
+  border: 2rpx solid rgba(255, 251, 243, 0.72);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.random-pick--hover {
+  opacity: 0.9;
+  transform: scale(0.992);
+}
+
+.random-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8rpx 14rpx;
+}
+
+.random-cat {
+  display: inline-flex;
+  align-items: center;
+  padding: 3rpx 16rpx;
+  border-radius: 999rpx;
+  background-color: #F4D7B0;
+  color: #845527;
+  font-size: 20rpx;
+  line-height: 1.55;
+  font-weight: 700;
+}
+
+.random-duration {
+  color: #98754F;
+  font-size: 21rpx;
+  line-height: 1.4;
+}
+
+.random-no {
+  margin-left: auto;
+  color: #AD8B64;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20rpx;
+  line-height: 1.4;
+  letter-spacing: 1rpx;
+}
+
+.random-title {
+  display: block;
+  margin-top: 12rpx;
+  color: #4C3423;
+  font-size: 34rpx;
+  line-height: 1.48;
+  font-weight: 800;
+}
+
+.random-note {
+  display: block;
+  margin-top: 8rpx;
+  color: #76583E;
+  font-size: 24rpx;
+  line-height: 1.72;
+}
+
+.random-author {
+  display: block;
+  margin-top: 12rpx;
+  color: #A1815F;
+  font-size: 20rpx;
+  line-height: 1.5;
+}
+
+/* 推荐卡里的播放入口提示：整张卡都可以点 */
+.random-pick__play {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin-top: 14rpx;
+  padding-top: 13rpx;
+  border-top: 2rpx dashed rgba(214, 185, 148, 0.62);
+  color: #8A5B32;
+  font-size: 22rpx;
+  line-height: 1.5;
+  font-weight: 700;
+}
+
+.random-pick__play-icon {
+  margin-right: 9rpx;
+  color: #D9873A;
+  font-size: 18rpx;
+  line-height: 1;
+}
+
+.random-empty {
+  margin-top: 20rpx;
+  padding: 22rpx 24rpx 20rpx;
+  border-radius: 26rpx;
+  background-color: rgba(255, 252, 246, 0.46);
+  border: 2rpx solid rgba(255, 251, 243, 0.62);
+}
+
+.random-empty__title {
+  display: block;
+  color: #5D412D;
+  font-size: 29rpx;
+  line-height: 1.5;
+  font-weight: 700;
+}
+
+.random-empty__desc {
+  display: block;
+  margin-top: 4rpx;
+  color: #866849;
+  font-size: 23rpx;
+  line-height: 1.65;
+}
+
+.random-actions {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  margin-top: 22rpx;
+}
+
+.random-btn {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  border-radius: 28rpx;
+  background-color: #5B4030;
+  color: #FFF8EB;
+  font-size: 27rpx;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+  box-shadow: 0 10rpx 22rpx rgba(89, 61, 43, 0.2);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.random-btn--hover {
+  opacity: 0.88;
+  transform: scale(0.985);
+}
+
+.random-btn__star {
+  margin-right: 10rpx;
+  color: #F6C17E;
+  font-size: 28rpx;
+  line-height: 1;
+}
+
+.random-copy {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  padding: 0 22rpx;
+  border-radius: 28rpx;
+  background-color: rgba(255, 252, 246, 0.68);
+  border: 2rpx solid rgba(139, 96, 58, 0.18);
+  color: #76532F;
+  font-size: 23rpx;
+  line-height: 1;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.random-hint {
+  display: block;
+  margin-top: 14rpx;
+  color: #987956;
+  font-size: 20rpx;
+  line-height: 1.55;
+  text-align: center;
+}
+
+/* ---------- 两列网格卡片 ---------- */
+.creation-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: space-between;
+  row-gap: 20rpx;
+}
+
+.creation-card {
+  display: flex;
+  flex-direction: column;
+  width: 334rpx;
+  overflow: hidden;
+  border-radius: 30rpx;
+  background-color: #FFFCF6;
+  border: 2rpx solid #F0E2CF;
+  box-shadow: 0 12rpx 30rpx rgba(111, 77, 46, 0.055);
+}
+
+/* 封面：真实外链图；无图时退回纯色块 + 文字 */
+.creation-cover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 240rpx;
+  padding: 16rpx 16rpx 14rpx;
+  overflow: hidden;
+}
+
+.creation-cover--hover {
+  opacity: 0.92;
+}
+
+.creation-cover__img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #F3DFC9;
+}
+
+.creation-cover__shade {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-image: linear-gradient(180deg, rgba(42, 27, 18, 0.42) 0%, rgba(42, 27, 18, 0.02) 36%, rgba(42, 27, 18, 0) 54%, rgba(42, 27, 18, 0.66) 100%);
+  pointer-events: none;
+}
+
+.creation-cover__top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8rpx;
+}
+
+.creation-cover__tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3rpx 13rpx;
+  border-radius: 999rpx;
+  background-color: rgba(255, 248, 235, 0.94);
+  color: #80592F;
+  font-size: 19rpx;
+  line-height: 1.5;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 3rpx 8rpx rgba(50, 30, 15, 0.12);
+}
+
+.creation-cover__no {
+  color: inherit;
+  font-size: 17rpx;
+  line-height: 1.4;
+  letter-spacing: 1rpx;
+  opacity: 0.7;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  letter-spacing: 0.5rpx;
+}
+
+.creation-cover__center {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.creation-cover__glyph {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 44rpx;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.creation-cover__cat {
+  font-size: 35rpx;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: 4rpx;
+}
+
+.creation-cover__ring {
+  position: absolute;
+  right: -34rpx;
+  bottom: -46rpx;
+  width: 150rpx;
+  height: 150rpx;
+  border-radius: 50%;
+  background-color: rgba(255, 251, 243, 0.3);
+}
+
+.creation-cover__foot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8rpx;
+  color: inherit;
+  font-size: 16rpx;
+  line-height: 1.4;
+  letter-spacing: 1.6rpx;
+  opacity: 0.64;
+}
+
+/* 真实封面中央的播放小圆：暗示点封面可以直接看 */
+.creation-cover__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64rpx;
+  height: 64rpx;
+  margin-top: -32rpx;
+  margin-left: -32rpx;
+  border-radius: 50%;
+  background-color: rgba(255, 249, 239, 0.92);
+  color: #6B442B;
+  box-shadow: 0 8rpx 20rpx rgba(36, 21, 12, 0.28);
+}
+
+.creation-cover__play-icon {
+  margin-left: 5rpx;
+  font-size: 22rpx;
+  line-height: 1;
+}
+
+/* 有真实封面时，编号、BV 号与时长改为压在照片上的浅色浮层 */
+.creation-cover--photo .creation-cover__no,
+.creation-cover--photo .creation-cover__foot {
+  color: #FFF9EF;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18rpx;
+  line-height: 1.5;
+  font-weight: 700;
+  letter-spacing: 0.5rpx;
+  opacity: 1;
+  text-shadow: 0 2rpx 6rpx rgba(36, 21, 12, 0.55);
+}
+
+.creation-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 18rpx 18rpx 16rpx;
+}
+
+.creation-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8rpx;
+}
+
+.creation-cat {
+  display: inline-flex;
+  align-items: center;
+  padding: 2rpx 13rpx;
+  border-radius: 999rpx;
+  background-color: #F9EEDC;
+  color: #9C6B37;
+  font-size: 20rpx;
+  line-height: 1.55;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.creation-duration {
+  color: #A98F77;
+  font-size: 20rpx;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.creation-title {
+  display: -webkit-box;
+  margin-top: 10rpx;
+  overflow: hidden;
+  color: #503829;
+  font-size: 27rpx;
+  line-height: 1.5;
+  font-weight: 800;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.creation-author {
+  display: block;
+  margin-top: 8rpx;
+  color: #A68B73;
+  font-size: 20rpx;
+  line-height: 1.45;
+}
+
+.creation-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8rpx;
+  margin-top: auto;
+  padding-top: 16rpx;
+}
+
+.creation-link {
+  color: #AD927A;
+  font-size: 19rpx;
+  line-height: 1.4;
+}
+
+/* 网格卡底部的「站内播放」小按钮：与右侧复制按钮并排 */
+.creation-play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 50rpx;
+  padding: 0 16rpx;
+  border-radius: 999rpx;
+  background-color: #5B3F31;
+  color: #FFF9EF;
+  font-size: 21rpx;
+  line-height: 1;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.creation-play__icon {
+  margin-right: 7rpx;
+  font-size: 17rpx;
+  line-height: 1;
+}
+
+.mini-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 50rpx;
+  padding: 0 18rpx;
+  border-radius: 999rpx;
+  background-color: #F7E8D5;
+  color: #7A5535;
+  font-size: 21rpx;
+  line-height: 1;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.mini-copy--hover {
+  opacity: 0.8;
+  transform: scale(0.96);
+}
+
+.mini-copy__arrow {
+  margin-left: 5rpx;
+  font-size: 19rpx;
+}
+
+/* ---------- 粉丝约稿展示位 ---------- */
+.fanart-head {
+  margin-top: 46rpx;
+}
+
+.section-mark--rose {
+  background-color: #DCA394;
+}
+
+.fanart-guide {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 20rpx;
+  padding: 18rpx 22rpx;
+  border-radius: 24rpx;
+  background-color: #FFF8EC;
+  border: 2rpx dashed #EAD5B8;
+}
+
+.fanart-guide__pin {
+  flex-shrink: 0;
+  margin-right: 10rpx;
+  color: #C8884F;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
+.fanart-guide__text {
+  color: #977754;
+  font-size: 22rpx;
+  line-height: 1.68;
+}
+
+.fanart-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  row-gap: 22rpx;
+}
+
+.fanart-card {
+  width: 334rpx;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.fanart-card--hover {
+  opacity: 0.88;
+  transform: scale(0.985);
+}
+
+.fanart-frame {
+  position: relative;
+  width: 100%;
+  height: 238rpx;
+  overflow: hidden;
+  border-radius: 28rpx;
+  border: 2rpx solid rgba(255, 252, 246, 0.7);
+  box-shadow: 0 10rpx 24rpx rgba(111, 77, 46, 0.06);
+}
+
+.fanart-img {
+  width: 100%;
+  height: 100%;
+}
+
+.fanart-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 18rpx;
+  text-align: center;
+}
+
+.fanart-placeholder__kicker {
+  font-size: 17rpx;
+  line-height: 1.4;
+  letter-spacing: 2rpx;
+  opacity: 0.6;
+}
+
+.fanart-placeholder__flower {
+  margin-top: 8rpx;
+  font-size: 40rpx;
+  line-height: 1.2;
+  opacity: 0.78;
+}
+
+.fanart-placeholder__main {
+  margin-top: 4rpx;
+  font-size: 29rpx;
+  line-height: 1.4;
+  font-weight: 800;
+  letter-spacing: 1rpx;
+}
+
+.fanart-placeholder__sub {
+  margin-top: 2rpx;
+  font-size: 20rpx;
+  line-height: 1.5;
+  opacity: 0.7;
+}
+
+.fanart-status {
+  position: absolute;
+  top: 14rpx;
+  right: 14rpx;
+  padding: 2rpx 12rpx;
+  border-radius: 999rpx;
+  background-color: rgba(255, 251, 243, 0.62);
+  color: #8F735B;
+  font-size: 18rpx;
+  line-height: 1.55;
+  font-weight: 600;
+}
+
+.fanart-caption {
+  padding: 12rpx 6rpx 0;
+}
+
+.fanart-name {
+  display: block;
+  color: #5B4230;
+  font-size: 26rpx;
+  line-height: 1.45;
+  font-weight: 700;
+}
+
+.fanart-sub {
+  display: block;
+  margin-top: 2rpx;
+  color: #A78C74;
+  font-size: 20rpx;
+  line-height: 1.5;
+}

@@ -1,0 +1,73 @@
+{
+  "bvid": "BV1bnqQBnEqH",
+  "aid": 115741080688022,
+  "title": "【直播回放】【お布団巻き】... 2025年12月18日20点53分",
+  "pic": "http://i1.hdslb.com/bfs/archive/cf54eeb4062902b0130439211e6d9f7e894ff973.jpg",
+  "desc": "直播间: https://live.bilibili.com/2136976  稿件直播源\n直播录像_卷宝同意了！\nお布団巻き直播间：https://live.bilibili.com/2136976",
+  "pubdate": 1766069339,
+  "ctime": null,
+  "duration": 5206,
+  "cid": "34823471698",
+  "videos": 7,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 2094570193,
+    "name": "直播留档员",
+    "face": "https://i1.hdslb.com/bfs/face/8420cf56316982427b4f6a81f40156865f8780d1.jpg"
+  },
+  "stat": {
+    "view": 206,
+    "danmaku": 45,
+    "reply": 1,
+    "favorite": 2,
+    "coin": 1,
+    "share": 0,
+    "like": 3
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "34823471698",
+      "part": "P1-唱见电台-12月18日20点53分",
+      "duration": 580
+    },
+    {
+      "page": 2,
+      "cid": "34823671293",
+      "part": "P2-唱见电台-12月18日21点05分",
+      "duration": 540
+    },
+    {
+      "page": 3,
+      "cid": "34823932454",
+      "part": "P3-唱见电台-12月18日21点14分",
+      "duration": 730
+    },
+    {
+      "page": 4,
+      "cid": "34824196083",
+      "part": "P4-唱见电台-12月18日21点29分",
+      "duration": 728
+    },
+    {
+      "page": 5,
+      "cid": "34824390415",
+      "part": "P5-唱见电台-12月18日21点41分",
+      "duration": 478
+    },
+    {
+      "page": 6,
+      "cid": "34824848020",
+      "part": "P6-唱见电台-12月18日21点52分",
+      "duration": 1230
+    },
+    {
+      "page": 7,
+      "cid": "34825111822",
+      "part": "P7-唱见电台-12月18日22点13分",
+      "duration": 920
+    }
+  ],
+  "_fetchedAt": 1798101191
+}

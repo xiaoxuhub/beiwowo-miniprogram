@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "直播回放",
+  "usingComponents": {
+    "warm-tabbar": "/components/warm-tabbar/index"
+  }
+}

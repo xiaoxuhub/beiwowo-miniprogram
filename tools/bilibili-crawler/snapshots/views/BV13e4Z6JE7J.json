@@ -1,0 +1,61 @@
+{
+  "bvid": "BV13e4Z6JE7J",
+  "aid": 117169140535642,
+  "title": "【录播】【oftmk】20260828-00时13分场-zzZ",
+  "pic": "http://i1.hdslb.com/bfs/archive/6f19df835a7c4c6fd5db356d06178bfcb09488b9.jpg",
+  "desc": "live.bilibili.com/2136976",
+  "pubdate": 1787859681,
+  "ctime": null,
+  "duration": 18246,
+  "cid": "41339849122",
+  "videos": 5,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 29182486,
+    "name": "゚゚゚",
+    "face": "https://i1.hdslb.com/bfs/face/7283ff0a3204eef47b6d3d8fa5a7b7fdef3c75cd.webp"
+  },
+  "stat": {
+    "view": 23,
+    "danmaku": 0,
+    "reply": 0,
+    "favorite": 0,
+    "coin": 0,
+    "share": 0,
+    "like": 4
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "41339849122",
+      "part": "录制-2136976-20260828-001307-198-zzZ",
+      "duration": 11056
+    },
+    {
+      "page": 2,
+      "cid": "41340044284",
+      "part": "录制-2136976-20260828-031732-590-zzZ",
+      "duration": 42
+    },
+    {
+      "page": 3,
+      "cid": "41340371876",
+      "part": "录制-2136976-20260828-031825-957-zzZ",
+      "duration": 699
+    },
+    {
+      "page": 4,
+      "cid": "41341684260",
+      "part": "录制-2136976-20260828-033025-792-zzZ",
+      "duration": 3781
+    },
+    {
+      "page": 5,
+      "cid": "41341748311",
+      "part": "录制-2136976-20260828-043327-457-zzZ",
+      "duration": 2668
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

@@ -1,0 +1,37 @@
+{
+  "bvid": "BV1t69pYpEeJ",
+  "aid": 114106442974498,
+  "title": "呟く。",
+  "pic": "http://i2.hdslb.com/bfs/archive/2a816a34a22af3133f80aa007f80d16d4436f3f7.png",
+  "desc": "-",
+  "pubdate": 1741126303,
+  "ctime": 1741126303,
+  "duration": 101,
+  "cid": "28694808121",
+  "videos": 1,
+  "tname": "",
+  "copyright": 1,
+  "owner": {
+    "mid": 19206492,
+    "name": "お布団巻き",
+    "face": "https://i0.hdslb.com/bfs/face/8e3603dce4caa1dba2aea948c9faf323623175ea.jpg"
+  },
+  "stat": {
+    "view": 1955,
+    "danmaku": 0,
+    "reply": 81,
+    "favorite": 46,
+    "coin": 92,
+    "share": 9,
+    "like": 136
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "28694808121",
+      "part": "呟く。",
+      "duration": 101
+    }
+  ],
+  "_fetchedAt": 1798101192
+}

@@ -1,0 +1,37 @@
+{
+  "bvid": "BV1gVa56kEr4",
+  "aid": 117348304424465,
+  "title": "サマータイムレコード",
+  "pic": "http://i1.hdslb.com/bfs/archive/6ccd87228c77307503c58cdcff671592a5ad647a.jpg",
+  "desc": "自用~",
+  "pubdate": 1790593448,
+  "ctime": null,
+  "duration": 374,
+  "cid": "42277013389",
+  "videos": 1,
+  "tname": "",
+  "copyright": null,
+  "owner": {
+    "mid": 545011030,
+    "name": "幽默肥绒",
+    "face": "https://i1.hdslb.com/bfs/face/a36a94b919a324c6c6aac36ce48f9aef7a909128.jpg"
+  },
+  "stat": {
+    "view": 1211,
+    "danmaku": 0,
+    "reply": 1,
+    "favorite": 6,
+    "coin": 4,
+    "share": 1,
+    "like": 11
+  },
+  "pages": [
+    {
+      "page": 1,
+      "cid": "42277013389",
+      "part": "サマータイムレコード",
+      "duration": 374
+    }
+  ],
+  "_fetchedAt": 1798101192
+}
