@@ -184,11 +184,13 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\bilibili-crawler\insta
 
 卸载：在同一条命令末尾加 `-Remove`；日志在 `tools/bilibili-crawler/logs/local-task.log`。它只在你登录 Windows 时运行，并且需要保持网络；依赖已放在不进入 git 的 `_vendor/` 中。
 
-**方式 B：GitHub Actions（仓库推到 GitHub 后可用，公开仓库免费）**
+**方式 B：GitHub Actions（已启用并实测，公开仓库免费）**
 
-工作流在 `.github/workflows/update-crawler.yml`：每天 UTC 20:30（= 北京时间次日 04:30）运行，也可在 Actions 页面点 `Run workflow` 手动触发。用仓库自带 `GITHUB_TOKEN` 提交（无需把 Cookie/密码放进 Secrets），所以需在仓库 Settings → Actions → General → Workflow permissions 选择 **Read and write permissions**；工作流文件必须在**仓库根目录**的 `.github/workflows/` 下。若默认分支有保护规则，要允许 GitHub Actions 推送或改为开 PR。
+仓库：<https://github.com/xiaoxuhub/beiwowo-miniprogram>。工作流在 `.github/workflows/update-crawler.yml`：每天 UTC 20:30（= 北京时间次日 04:30）运行，也可在 Actions 页面点 `Run workflow` 手动触发。用仓库自带 `GITHUB_TOKEN` 提交（无需把 Cookie/密码放进 Secrets）；已在仓库把 Workflow permissions 设为 **Read and write**。
 
-GitHub 托管运行器是境外 IP，B 站搜索接口可能比家用网络更常返回 412；遇到失败工作流会保留旧数据并上传日志，不会把站点改坏。GitHub 的 schedule 也可能延迟，不能保证准点。
+2026-12-26 19:37–19:41（北京时间）已手动触发一次云端验收，run [`51942129446`](https://github.com/xiaoxuhub/beiwowo-miniprogram/actions/runs/51942129446) 为 `completed/success`：工作流完成了云端 checkout、Python 3.12 安装、依赖安装、真实爬取、离线测试和日志上传。本轮搜索得到 55 条相关候选，旧目录已 407 条，新候选 0 条，所以按设计没有修改数据、没有产生提交（自动 commit/push 的“有新作品”分支尚未在云端实际走到，权限与步骤已就绪）。云端日志显示搜索中多次 HTTP 412 重试并被降级跳过，最终 `exit=0`；日志 artifact 保留 14 天。本次验证的是手动 `workflow_dispatch`，还没等到自然 04:30 定时触发。
+
+GitHub 托管运行器是境外 IP，B 站搜索接口可能比家用网络更常返回 412；个别页失败会被跳过，失败候选下次再试，不会删除旧作品。GitHub 的 schedule 也可能延迟，不能保证准点。
 
 **费用**：这两种方式都不用买服务器、数据库或域名。Windows 计划任务免费；GitHub 公开仓库的 GitHub-hosted Actions 免费。若以后放私有仓库会占当月 Actions 额度，若改用付费服务器/固定公网 IP 才会有月费，本项目都没有使用。
 
